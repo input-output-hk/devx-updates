@@ -1,0 +1,36 @@
+## txtop v0.17.0 (cc1ebf82) with gouroboros v0.222.0: go build
+# github.com/blinklabs-io/txtop
+./main.go:295:5: not enough arguments in call to oConn.Close
+	have ()
+	want (context.Context)
+./main.go:303:5: not enough arguments in call to oConn.Close
+	have ()
+	want (context.Context)
+./main.go:307:4: not enough arguments in call to oConn.Close
+	have ()
+	want (context.Context)
+./main.go:524:8: not enough arguments in call to oConn.Close
+	have ()
+	want (context.Context)
+./main.go:736:6: not enough arguments in call to oConn.Close
+	have ()
+	want (context.Context)
+exit 
+## txtop v0.17.0 (cc1ebf82) with gouroboros v0.224.1: go build
+# github.com/blinklabs-io/txtop
+./main.go:295:5: not enough arguments in call to oConn.Close
+	have ()
+	want (context.Context)
+./main.go:303:5: not enough arguments in call to oConn.Close
+	have ()
+	want (context.Context)
+./main.go:307:4: not enough arguments in call to oConn.Close
+	have ()
+	want (context.Context)
+./main.go:524:8: not enough arguments in call to oConn.Close
+	have ()
+	want (context.Context)
+./main.go:736:6: not enough arguments in call to oConn.Close
+	have ()
+	want (context.Context)
+exit 

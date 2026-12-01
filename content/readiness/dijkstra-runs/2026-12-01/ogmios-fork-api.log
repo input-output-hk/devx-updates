@@ -1,0 +1,9 @@
+payment id (cardano-cli): d84182da79e988644f28fa4b7263937c44fd11f66b41f31d1d1f05dd12bd1001
+evaluateTransaction (payment): ok []
+evaluateTransaction (PlutusV4 guard): ok [{"validator":{"index":0,"purpose":"guard"},"budget":{"memory":500,"cpu":64100}}]
+submitTransaction (payment): ok {"transaction":{"id":"d84182da79e988644f28fa4b7263937c44fd11f66b41f31d1d1f05dd12bd1001"}}
+acquireMempool: ok {"acquired":"mempool","slot":9182}
+sizeOfMempool: ok {"maxCapacity":{"bytes":25294848},"currentSize":{"bytes":239},"transactions":{"count":1}}
+nextTransaction: ok {"transaction":{"id":"d84182da79e988644f28fa4b7263937c44fd11f66b41f31d1d1f05dd12bd1001","spends":"inputs","inputs":[{"transaction":{"id":"5b788415367efb1cdfc5010794f4bf4b35149b6bfaa03da3eeae167928110d43"},"index":12}],"outputs":[{"address":"addr_test1vr57fv3v2gzsu9jxlafx603jyyj42a39pl962uvqlu5vgns4fgfq4","value":{"ada":{"lovelace":5000000}}},{"address":"addr_test1vr57fv3v2gzsu9jxlafx603jyyj42a39pl
+releaseMempool: ok {"released":"mempool"}
+submitTransaction (same payment again): ERROR {"code":3173,"message":"All inputs of the transaction are already spent. This usually means that the transaction has already been included in the ledger, so there's no need to submit it again."}

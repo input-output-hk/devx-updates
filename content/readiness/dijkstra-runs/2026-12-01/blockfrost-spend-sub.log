@@ -1,0 +1,3 @@
+Transaction successfully submitted. Transaction hash is:
+{"txhash":"50f6ec594ed4cf1fdf0684333186f6ab71dc84cba32c16d3900c99b037b921a5"}
+sub-transaction 4bc463170c1f572a783e47162498bd9c23ce284e2528d8f197de02f3a5fd7ee2; spent by 50f6ec594ed4cf1fdf0684333186f6ab71dc84cba32c16d3900c99b037b921a5

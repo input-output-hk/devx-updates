@@ -1,0 +1,33 @@
+pycardano 0.19.2
+adv-split                            head 83a3: decoded, 1 inputs, id e006eb5c2732d9ba…, re-encode exact
+conway-legacy-reg                    head 84a4: decoded, 1 inputs, id 4eb50fcbb37bfe02…, re-encode exact
+conway-metadata                      head 84a4: decoded, 1 inputs, id 3ff6b9d655453b85…, re-encode exact
+conway-payment                       head 84a3: decoded, 1 inputs, id d8f2a299bd57b033…, re-encode exact
+conway-reg-with-deposit              head 84a4: decoded, 1 inputs, id 1cd8a80d258b201a…, re-encode exact
+conway-required-signer               head 84a4: decoded, 1 inputs, id ab732978d8c85c45…, re-encode exact
+dijkstra-balance-interval            head 83a4: error: DeserializeException: Unexpected map key 26 in CBOR.
+dijkstra-balance-interval-unmet      head 83a4: error: DeserializeException: Unexpected map key 26 in CBOR.
+dijkstra-direct-deposit              head 83a4: error: DeserializeException: Unexpected map key 25 in CBOR.
+dijkstra-metadata                    head 83a4: error: DeserializeException: Cannot deserialize object: CBORTag(259, {0: {674: {'msg': ['devnet']}}}) in any valid type from (<class 'bool'>, <class 'NoneType'>).
+dijkstra-native-guard                head 83a4: error: DeserializeException: Cannot deserialize object: CBORTag(258, [[1, b'mc6K\x8a\xe1\xf4F\x9a\xbb:\x144\xb184\xa8\xf2\x10\x88\xf5\xbc\xdf0S\x11\xf7\x1f']]) in any valid type from (typin
+dijkstra-payment                     head 83a3: decoded, 1 inputs, id abce17f686b2a356…, re-encode exact
+dijkstra-plutusv4-guard              head 83a6: error: DeserializeException: Cannot deserialize object: CBORTag(258, [[1, b'1\xa7\x87\x86\xb5\x98\x9d\xc6\xfd-J\xb1[)pi\xe9A\x06\xec\xac\xce\xb8\xeb)\xe1\xb6\x81']]) in any valid type from 
+dijkstra-plutusv4-reference-script   head 83a3: error: ValueError: No Plutus script class found for version 4
+dijkstra-reg-with-deposit            head 83a4: decoded, 1 inputs, id 7716fb5838431781…, re-encode exact
+dijkstra-sub-transaction             head 83a4: error: DeserializeException: Unexpected map key 23 in CBOR.
+split                                head 83a3: decoded, 1 inputs, id 6fa61b6956ef105c…, re-encode exact
+mempool-split                        head 83a3: decoded, 1 inputs, id 6fa61b6956ef105c…, re-encode exact
+mempool-conway-payment               head 83a3: decoded, 1 inputs, id d8f2a299bd57b033…, re-encode exact
+mempool-conway-reg-with-deposit      head 83a4: decoded, 1 inputs, id 1cd8a80d258b201a…, re-encode exact
+mempool-conway-required-signer       head 83a4: decoded, 1 inputs, id ab732978d8c85c45…, re-encode exact
+mempool-conway-metadata              head 83a4: error: DeserializeException: Cannot deserialize object: CBORTag(259, {0: {674: {'msg': ['devnet']}}}) in any valid type from (<class 'bool'>, <class 'NoneType'>).
+mempool-dijkstra-payment             head 83a3: decoded, 1 inputs, id abce17f686b2a356…, re-encode exact
+mempool-dijkstra-reg-with-deposit    head 83a4: decoded, 1 inputs, id 7716fb5838431781…, re-encode exact
+mempool-dijkstra-metadata            head 83a4: error: DeserializeException: Cannot deserialize object: CBORTag(259, {0: {674: {'msg': ['devnet']}}}) in any valid type from (<class 'bool'>, <class 'NoneType'>).
+mempool-adv-split                    head 83a3: decoded, 1 inputs, id e006eb5c2732d9ba…, re-encode exact
+mempool-dijkstra-direct-deposit      head 83a4: error: DeserializeException: Unexpected map key 25 in CBOR.
+mempool-dijkstra-sub-transaction     head 83a4: error: DeserializeException: Unexpected map key 23 in CBOR.
+mempool-dijkstra-plutusv4-reference-script head 83a3: error: ValueError: No Plutus script class found for version 4
+mempool-dijkstra-native-guard        head 83a4: error: DeserializeException: Cannot deserialize object: CBORTag(258, [[1, b'mc6K\x8a\xe1\xf4F\x9a\xbb:\x144\xb184\xa8\xf2\x10\x88\xf5\xbc\xdf0S\x11\xf7\x1f']]) in any valid type from (typin
+mempool-dijkstra-plutusv4-guard      head 83a6: error: DeserializeException: Cannot deserialize object: CBORTag(258, [[1, b'1\xa7\x87\x86\xb5\x98\x9d\xc6\xfd-J\xb1[)pi\xe9A\x06\xec\xac\xce\xb8\xeb)\xe1\xb6\x81']]) in any valid type from 
+mempool-dijkstra-balance-interval    head 83a4: error: DeserializeException: Unexpected map key 26 in CBOR.

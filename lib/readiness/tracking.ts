@@ -14,8 +14,14 @@ export interface Dismissal { reason: string; date?: string }
  * was last checked.
  */
 export interface Unreleased { note: string; date?: string }
+/**
+ * A decision by hand that downstream tools can build on this component now, although its Dijkstra support is not in an
+ * upstream release (for example a tested fork from a trusted source). The critical path draws it as ready (green).
+ * `note` says what is ready, where to get it and what is left; `date` when it was decided or last checked.
+ */
+export interface Ready { note: string; date?: string }
 export interface TrackingLink { url: string; note?: string }
-export interface ToolTracking { dismissed?: Dismissal; unreleased?: Unreleased; links: TrackingLink[] }
+export interface ToolTracking { dismissed?: Dismissal; unreleased?: Unreleased; ready?: Ready; links: TrackingLink[] }
 export type TrackingRegister = Map<string, ToolTracking>;
 
 export type LinkState = (typeof TRACKER_STATES)[number];
@@ -54,7 +60,7 @@ export const linkLabel = (url: string) => {
   return fork ? `${fork.fork}@${fork.branch}` : url.replace(/^https?:\/\//, "");
 };
 
-const FIELDS = new Set(["dismissed", "unreleased", "links"]);
+const FIELDS = new Set(["dismissed", "unreleased", "ready", "links"]);
 
 /** An optional YYYY-MM-DD date; an unquoted YAML date arrives as a Date. */
 function dated(value: unknown, label: string): { date?: string } {
@@ -84,6 +90,11 @@ export function parseTracking(raw: unknown, known: ReadonlySet<string>): Trackin
       const u = typeof entry.unreleased === "string" ? { note: entry.unreleased } : object(entry.unreleased, `${at}.unreleased`);
       unreleased = { note: text(u.note, `${at}.unreleased.note`), ...dated(u.date, `${at}.unreleased.date`) };
     }
+    let ready: Ready | undefined;
+    if (entry.ready != null) {
+      const r = typeof entry.ready === "string" ? { note: entry.ready } : object(entry.ready, `${at}.ready`);
+      ready = { note: text(r.note, `${at}.ready.note`), ...dated(r.date, `${at}.ready.date`) };
+    }
     const seen = new Set<string>();
     const links = (entry.links == null ? [] : list(entry.links, `${at}.links`)).map((l, i): TrackingLink => {
       const link = typeof l === "string" ? { url: l } : object(l, `${at}.links[${i}]`);
@@ -93,8 +104,8 @@ export function parseTracking(raw: unknown, known: ReadonlySet<string>): Trackin
       seen.add(url);
       return { url, ...(link.note != null && { note: text(link.note, `${at}.links[${i}].note`) }) };
     });
-    if (!dismissed && !unreleased && !links.length) continue;
-    out.set(id, { ...(dismissed && { dismissed }), ...(unreleased && { unreleased }), links });
+    if (!dismissed && !unreleased && !ready && !links.length) continue;
+    out.set(id, { ...(dismissed && { dismissed }), ...(unreleased && { unreleased }), ...(ready && { ready }), links });
   }
   return out;
 }

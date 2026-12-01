@@ -19,13 +19,15 @@ export interface FixInfo {
   target?: { state: string; own: boolean; color: string };
   /** Dijkstra work done or nearly done that downstream cannot consume yet: drawn as a green dot. */
   unreleased?: string;
+  /** Marked ready by hand although not in an upstream release (tracking.yaml `ready`): why, and where to get it. */
+  ready?: string;
 }
 
 const COL = 240, NODE_W = 196, NODE_H = 46, ROW = 60, HEAD = 28, PAD = 2;
 const WORK: Record<FixWork, { stroke: string; label: string; dash?: string }> = {
   none: { stroke: "var(--status-blocked)", label: "No Dijkstra work tracked" },
   tracked: { stroke: "var(--status-progress)", label: "Dijkstra work tracked (issue, PR or branch)" },
-  done: { stroke: "var(--status-done)", label: "Fixed: Dijkstra support released" },
+  done: { stroke: "var(--status-done)", label: "Ready: Dijkstra support released, or usable now from a tested, trusted fork" },
   retired: { stroke: "var(--muted)", label: "Deprecated provider: tools move off it", dash: "4 3" },
 };
 const COLUMN_TITLE = (c: number) => (c === 0 ? "Can start now" : `After ${c} ${c === 1 ? "fix" : "fixes"} upstream`);
@@ -201,9 +203,12 @@ export default function FixPathGraph({ graph, fixes }: { graph: FixGraph; fixes:
   </figure>;
 }
 
-const UnreleasedLine = ({ info }: { info: FixInfo }) => info.unreleased ? <p className="mt-2 flex items-start gap-2 text-sm">
-  <span className="mt-1.5"><UnreleasedDot /></span><span><span className="font-medium text-status-done">{UNRELEASED_LABEL}:</span> <span className="text-muted">{info.unreleased}</span></span>
-</p> : null;
+const UnreleasedLine = ({ info }: { info: FixInfo }) => <>
+  {info.ready ? <p className="mt-2 text-sm"><span className="font-medium text-status-done">Ready:</span> <span className="text-muted">{info.ready}</span></p> : null}
+  {info.unreleased ? <p className="mt-2 flex items-start gap-2 text-sm">
+    <span className="mt-1.5"><UnreleasedDot /></span><span><span className="font-medium text-status-done">{UNRELEASED_LABEL}:</span> <span className="text-muted">{info.unreleased}</span></span>
+  </p> : null}
+</>;
 
 function FixDetail({ node, fixes, graph, onClose }: { node: FixNode; fixes: Record<string, FixInfo>; graph: FixGraph; onClose: () => void }) {
   const info = fixes[node.id];

@@ -1,0 +1,14 @@
+# branch feat/ledger-cbor model build, account addr_test1qrvmdzeh5res6exvfv28jzfxp50w62rkafna3c0ys4qzfkdswtxuh5lylfcugnazyph65c8gx0y6tm7ernxva7yzx49spjtr7t
+pay            head 83a3, body kept, OK "31cb39bc35c3ce8b8f39fd9c71fafff78873b57564887de9424b4c91efb70b89"
+pay-modelsign  head 83a3, body kept, OK "0b5c13d897ad743ef5b55b2bb60c051afdb707b2425cd25b511ac0f84832daee"
+dd             head 83a4, body kept, OK "f404a727a6a0c8538b62799c550efbec3b957db6899ca5afe29b978707b5038d"
+dd-modelsign   head 83a4, body kept, OK "a827a632fb6af77ee7ca481e4efc78fe40a09821d9b52e9200930524c06b3dfb"
+guard          head 83a4, body kept, OK "c03854dd7d93163fb72244acd1045b0b4dd40f25310bfd9df16a7512c71ca0fd"
+guard-fail     head 83a4, body kept, REJECTED(400) {"contents":{"contents":{"contents":{"era":"ShelleyBasedEraDijkstra","error":["LedgerFailure (DijkstraUtxowFailure (MissingVKeyWitnessesUTXOW (NonEmptySet (fromList [KeyHash {unKeyHash = \"b072cdcbd3e4fa71c44fa2206faa60e833c9a5efd91ccccef882354b\"}]))))"],"kind":"ShelleyTxValidationError"},"tag":"TxValidationErrorInCardanoMode"},"tag":"TxCmdTxSubmitValidationError"},"tag":"TxSubmitFail"}
+v4ref          head 83a3, body kept, OK "4f6c0fd0f166ea00b169b103a58e3b70bd16e7e6a9c066533f35498f210bc0e4"
+lock-v4        head 83a3, body kept, OK "f03d079327bff128a60e106faf37ffe27093fcf8c150f2963e7e9f9d30156c5d"
+spend-v4       head 83a5, body kept, OK "106c9f9423f243499094305658eaf4b9e770e25225e805ff7f6e5a55f39469ae"
+abi-ok         head 83a4, body kept, OK "c014dabe349664f6089e28928cffe6e5698062a0cad79bfc91d85278aff31a2f"
+abi-fail       head 83a4, body kept, REJECTED(400) {"contents":{"contents":{"contents":{"era":"ShelleyBasedEraDijkstra","error":["LedgerFailure (DijkstraEntitiesFailure (BalancesOutsideAccountBalanceIntervals (NonEmptyMap (fromList [(AccountAddress {aaNetworkId = Testnet, aaId = AccountId {unAccountId = KeyHashObj (KeyHash {unKeyHash = \"b072cdcbd3e4fa71c44fa2206faa60e833c9a5efd91ccccef882354b\"})}},(Coin 10000000,AccountBalanceLowerBound (Coin 100000000)))]))))"],"kind":"ShelleyTxValidationError"},"tag":"TxValidationErrorInCardanoMode"},"tag":"TxCmdTxSubmitValidationError"},"tag":"TxSubmitFail"}
+  sub-transaction id e27f4c1a8b8074484b35a5fc4e2bf4061fe47fc2500b8e43d91099e9dc2d4ae0
+sub            head 83a4, body kept, OK "233cae18fd6965776fff56cb11a13704029eb99d9d37170b98c5bb1bf019dd46"

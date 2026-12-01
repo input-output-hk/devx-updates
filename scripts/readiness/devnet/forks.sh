@@ -8,15 +8,20 @@
 #   ./forks.sh ogmios-api                               # live chain or relay: evaluate, submit and watch a fresh payment
 #                                                       # through Ogmios, resubmit it, and evaluate a PlutusV4 guard
 #
+# NODE_CONFIG selects the node configuration both forks read: the flattened legacy file by default, or the node's own
+# versioned $E/configuration.yaml. KUPO_VIA_OGMIOS=1 makes `kupo` follow the chain through the Ogmios fork instead of
+# the node socket (Ogmios runs on OGMIOS_PORT for the length of the run).
+#
 # DEVNET_DIR holds a chain that start.sh, hardfork.sh, transactions.sh and advanced.sh produced. Restarting
 # cardano-testnet on an old chain fails: the wall clock is past the forecast horizon, so no block can be forged and
 # cardano-testnet stops after 60 s. `relay` runs cardano-node directly instead; it serves the chain without extending it,
 # and its mempool still validates submissions. The forks' native builds are on cache.iog.io; the static musl builds are not.
 set -euo pipefail
 . "$(dirname "$0")/env.sh"
-OGMIOS_COMMIT=${OGMIOS_COMMIT:-20c383a280ba7265a471ad6a7127aa63b3be00d8}
-KUPO_COMMIT=${KUPO_COMMIT:-e9ef0be33abe5f702848536e70b75972011a9fa7}
+OGMIOS_COMMIT=${OGMIOS_COMMIT:-a29c05020139a487d3107ce12cc79827e191ccc0}
+KUPO_COMMIT=${KUPO_COMMIT:-52a9bfd57c7acaa244cbc025d8eb0f05791e86a5}
 OUT=$DEVNET_DIR/forks
+NODE_CONFIG=${NODE_CONFIG:-$SERVICE_CONFIG}
 mkdir -p "$OUT"
 here=$(cd "$(dirname "$0")" && pwd)
 
@@ -38,7 +43,7 @@ case "${1:-}" in
     exec "$B/cardano-node" run --config "$E/configuration.yaml" --topology "$E/node-data/node1/topology.json" \
       --database-path "$db" --socket-path "$SOCKET" --host-addr 127.0.0.1 --port 30998 ;;
   ogmios)
-    "$OUT/ogmios-fork/bin/ogmios" --node-socket "$SOCKET" --node-config "$SERVICE_CONFIG" --port "${OGMIOS_PORT:-1337}" > "$OUT/ogmios.log" 2>&1 &
+    "$OUT/ogmios-fork/bin/ogmios" --node-socket "$SOCKET" --node-config "$NODE_CONFIG" --port "${OGMIOS_PORT:-1337}" > "$OUT/ogmios.log" 2>&1 &
     pid=$!; sleep 6
     node "$here/ogmios-probe/probe.mjs" "ws://127.0.0.1:${OGMIOS_PORT:-1337}" "$2" "$OUT/ogmios-txs.json" || true
     kill "$pid"
@@ -61,13 +66,19 @@ case "${1:-}" in
     cli transaction sign --tx-body-file "$W/guard.tx" --signing-key-file "$SKEY" "${M[@]}" --out-file "$W/guard.signed"
     jq -r .cborHex "$W/guard.signed" > "$W/guard.hex"
     echo "payment id (cardano-cli): $(cli transaction txid --tx-file "$W/pay.signed" | jq -r .txhash)"
-    "$OUT/ogmios-fork/bin/ogmios" --node-socket "$SOCKET" --node-config "$SERVICE_CONFIG" --port "${OGMIOS_PORT:-1337}" > "$OUT/ogmios-api.log" 2>&1 &
+    "$OUT/ogmios-fork/bin/ogmios" --node-socket "$SOCKET" --node-config "$NODE_CONFIG" --port "${OGMIOS_PORT:-1337}" > "$OUT/ogmios-api.log" 2>&1 &
     pid=$!; sleep 6
     node "$here/ogmios-probe/api.mjs" "ws://127.0.0.1:${OGMIOS_PORT:-1337}" "$W/pay.hex" "$W/guard.hex" || true
     kill "$pid"
     jq -c 'select(.severity == "Error") | .message' "$OUT/ogmios-api.log" | head -3 ;;
   kupo)
-    "$OUT/kupo-fork/bin/kupo" --node-socket "$SOCKET" --node-config "$SERVICE_CONFIG" --in-memory --since origin --match '*' \
+    source=(--node-socket "$SOCKET" --node-config "$NODE_CONFIG"); opid=
+    if [ "${KUPO_VIA_OGMIOS:-}" = 1 ]; then
+      "$OUT/ogmios-fork/bin/ogmios" --node-socket "$SOCKET" --node-config "$NODE_CONFIG" --port "${OGMIOS_PORT:-1337}" > "$OUT/ogmios-for-kupo.log" 2>&1 &
+      opid=$!; sleep 6
+      source=(--ogmios-host 127.0.0.1 --ogmios-port "${OGMIOS_PORT:-1337}")
+    fi
+    "$OUT/kupo-fork/bin/kupo" "${source[@]}" --in-memory --since origin --match '*' \
       --port "${KUPO_PORT:-1442}" > "$OUT/kupo.log" 2>&1 &
     pid=$!
     tip=$(CARDANO_NODE_SOCKET_PATH=$SOCKET "$B/cardano-cli" query tip "${M[@]}" | jq .slot)
@@ -82,6 +93,7 @@ case "${1:-}" in
       done
     fi
     kill "$pid" 2>/dev/null || true
+    [ -n "$opid" ] && kill "$opid" 2>/dev/null
     echo "last logged roll-forward slot: $(jq -r 'select(.message.Consumer.tag? == "ConsumerRollForward") | .message.Consumer.slotNo' "$OUT/kupo.log" | tail -1)"
     jq -c 'select(.severity == "Error") | .message' "$OUT/kupo.log" | head -3 ;;
   *) sed -n 2,13p "$0"; exit 1 ;;

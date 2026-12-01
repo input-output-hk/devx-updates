@@ -43,8 +43,9 @@ socket paths are limited to 108 bytes.
    upgraded, and exercise them. The upgraded cardano-node-api only builds with the two files in `patches/`; those
    patches are this experiment's, not upstream changes. `./tools.sh txtop-release [GOUROBOROS]` builds txtop's latest
    release v0.17.0 as released and with its gouroboros pin raised (default v0.221.0), puts a Dijkstra payment in the
-   mempool and records what each build draws.
-9. Codecs (rerun 2026-11-23). `build-pallas-probe.sh <revision> $DEVNET_DIR/pallas-probe-<name> [dijkstra]` for Pallas
+   mempool and records what each build draws. v0.17.0 does not build with gouroboros v0.222.0 or later
+   (`Connection.Close` takes a context there), so the 2026-12-01 run kept the raised pin at v0.221.0.
+9. Codecs (rerun 2026-11-23 and 2026-12-01: Pallas v1.5.1 `2b111ca8`, gouroboros probe v0.224.1). `build-pallas-probe.sh <revision> $DEVNET_DIR/pallas-probe-<name> [dijkstra]` for Pallas
    v1.5.0-rc.3 (`0e187bc5`) and main (`0b17c8f6`), both with `dijkstra`, which turns on Pallas's unstable feature. Pass
    a commit, not a tag object: Cargo resolves an annotated tag's object id, but the lock then names the commit. Build
    inside `nix shell nixpkgs#cargo nixpkgs#rustc nixpkgs#gcc`; a bare rustup shim has no default toolchain. `pallas-probe-<name> chain <socket>` decodes every block the way Oura and Dolos do;
@@ -93,14 +94,16 @@ socket paths are limited to 108 bytes.
     for Yaci 0.5.x (`nix shell nixpkgs#jdk25 nixpkgs#maven`).
 
 13. Forks (added 2026-11-10). `forks.sh build` builds the IntersectMBO forks of Ogmios and Kupo at pinned commits
-    (Ogmios `20c383a2`, Kupo `e9ef0be3`, rerun on 2026-11-24; the 2026-11-23 run used `54bb8c1c` and `ee51691d`, which
-    `OGMIOS_COMMIT` and `KUPO_COMMIT` select. Native builds come from cache.iog.io; Ogmios is fetched with its git submodules). `forks.sh relay [BLOCK]` serves an existing chain with a plain node, which
+    (Ogmios `a29c0502`, Kupo `52a9bfd5`, the 2026-12-01 run; earlier runs used `20c383a2`/`e9ef0be3` and
+    `54bb8c1c`/`ee51691d`, which `OGMIOS_COMMIT` and `KUPO_COMMIT` select. Native builds come from cache.iog.io; Ogmios is fetched with its git submodules). `forks.sh relay [BLOCK]` serves an existing chain with a plain node, which
     does not extend it: cardano-testnet stops when an old chain cannot grow. With BLOCK, the chain is first truncated
     after that block. `forks.sh ogmios <transaction-ids.json>` syncs from origin through Ogmios with
     `ogmios-probe/probe.mjs` and runs the ledger queries. `forks.sh kupo [<transaction-ids.json>]` indexes from origin;
     with the ids, and once Kupo reaches the tip, it lists how many outputs Kupo indexed for each test transaction.
     `forks.sh ogmios-api` (added 2026-11-23; live chain, or under `forks.sh relay`, whose mempool still validates) builds a fresh payment and a PlutusV4 guard spend, then
     runs `ogmios-probe/api.mjs`: evaluate both, submit the payment, follow it in the mempool and submit it again.
+    `NODE_CONFIG=$E/configuration.yaml` (added 2026-12-01) runs either fork with the node's versioned configuration
+    instead of the flattened one, and `KUPO_VIA_OGMIOS=1 forks.sh kupo` makes Kupo follow the chain through the Ogmios fork.
 
 14. Blockfrost (added 2026-11-11). On the live chain, after `advanced.sh`, `blockfrost.sh spend-sub` spends the
     sub-transaction's output in an ordinary payment. Then (live, or under `forks.sh relay`) run `service-layer.sh` with
@@ -122,11 +125,14 @@ socket paths are limited to 108 bytes.
     direct deposit, the guards, the balance interval, the pool BLS key and the values of the new parameters against the
     node, using the Dijkstra tables when the build has them. `db-sync.sh stop NAME` removes the container. Optionally,
     before `report`, `pool-bls.sh` re-registers pool1 with its current parameters and a fresh BLS key. Runs:
-    `content/readiness/dijkstra-runs/2026-11-27-db-sync/` (master, leios-w42) and `2026-11-27-db-sync-dijkstra-0-0/`.
+    `content/readiness/dijkstra-runs/2026-11-27-db-sync/` (master, leios-w42), `2026-11-27-db-sync-dijkstra-0-0/`, and
+    dijkstra-0-0 again in `2026-12-01/` (`nix build github:IntersectMBO/cardano-db-sync/8b548af1…#cardano-db-sync`, `schema/`
+    from the same commit), where `db-sync-dijkstra-0-0-redeemer-fees.log` also lists every redeemer's stored fee.
 
 ## Retained evidence and determinism
 
-The current run is in `content/readiness/dijkstra-runs/2026-11-23/` (node 11.2.1); the 11.2.0 runs are in
+The current run is in `content/readiness/dijkstra-runs/2026-12-01/` (node 11.2.1, every check rerun on a fresh chain); the
+first 11.2.1 run is in `content/readiness/dijkstra-runs/2026-11-23/`, and the 11.2.0 runs are in
 `content/readiness/dijkstra-runs/2026-11-09/` to `2026-11-11-*/` and `2026-11-01/`, and the complete previous assessments are in
 `content/readiness/dijkstra-history/`. The site's `/map/dijkstra/history` compares them.
 Ogmios and Kupo were also tried with the generated versioned configuration: both reject its nested genesis paths.
@@ -140,6 +146,6 @@ The run retains dependency locks/module lists and toolchain versions; an unconst
 
 `blocks.txt.gz` contains **unwrapped** block bytes for CSL. `blocks-hfc.txt.gz` contains **HFC-wrapped** bytes for CML,
 including one Conway positive control. Do not feed the unwrapped file into the CML probe: it expects `[era-tag, block]`.
-`transactions-labeled.txt` has 32 encodings in the 2026-11-23 run and can be fed directly to the transaction probes. The retained checksums
+`transactions-labeled.txt` has 32 encodings in the 2026-11-23 and 2026-12-01 runs and can be fed directly to the transaction probes. The retained checksums
 cover the fixtures and logs, not private testnet keys. Stop the local testnet after collecting evidence; use
 `./service-layer.sh stop` to stop its db-sync process and remove its two containers.

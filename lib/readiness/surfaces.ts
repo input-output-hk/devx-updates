@@ -44,7 +44,8 @@ export const RULES: Rule[] = [
   dep("pallas", /^\s*pallas(?:-network2?)?\s*=/m),
   { ...dep("pallas", /^\s*pallas-(?:primitives|traverse|codec|hardano|validate|utxorpc|txbuilder|configs|applying)\s*=/m), id: "dependency:pallas-codecs", excludeSurfaces: ["node-to-client-protocol", "consensus-participation"] },
   dep("gouroboros", /github\.com\/blinklabs-io\/gouroboros\b/),
-  dep("cardano-js-sdk", /["']@cardano-sdk\/[a-z-]+["']/),
+  // cardano-js-sdk's code is maintained in lace-sdk and published as @laceio/cardano since October 2026: the same project.
+  dep("cardano-js-sdk", /["'](?:@cardano-sdk\/[a-z-]+|@laceio\/cardano(?:-ledger|-trezor)?)["']/),
   dep("bloxbean-cardano-client-library", /\bcardano-client-(?:lib|core|backend|quicktx|plutus|transaction-spec|crypto|address|metadata|cip[0-9a-z-]*|supplier|common|function)\b/),
   dep("yaci", /com\.bloxbean\.cardano["']?\s*[:,]\s*(?:name\s*[:=]\s*)?["']?yaci(?:-core|-helper)?\b|<artifactId>yaci(?:-core|-helper)?<\/artifactId>/),
   dep("yaci-store", /\byaci-store(?:-[a-z-]+)?\b/),

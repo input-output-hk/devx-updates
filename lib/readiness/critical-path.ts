@@ -16,7 +16,8 @@ export interface CriticalPath {
 }
 
 /**
- * `done`: the component's own Dijkstra support is released (every surface released or verified); `tracked`: Dijkstra
+ * `done`: the component's own Dijkstra support is released (every surface released or verified), or tracking.yaml marks
+ * it `ready` by hand (for example a tested fork from a trusted source); `tracked`: Dijkstra
  * work on record (an issue, PR, branch or unreleased work) but not released; `none`: no work on record; `retired`: a
  * deprecated provider that tools move off.
  */
@@ -73,7 +74,8 @@ export function pathStatus(site: DijkstraSite, path: CriticalPath): Map<string, 
     const own = componentStatus(site, n.id);
     const tool = site.classification.tools.get(n.id);
     const state = tool ? toolState(site, tool) : undefined;
-    const done = own ? own === "released" || own === "verified" : state?.state === "ready";
+    const ready = Boolean(site.tracking.get(n.id)?.ready);
+    const done = ready || (own ? own === "released" || own === "verified" : state?.state === "ready");
     const work = toolLinks(site, n.id).length > 0 || Boolean(state?.unreleased) || own === "in-progress" || own === "tracked";
     out.set(n.id, done ? "done" : work ? "tracked" : "none");
   }

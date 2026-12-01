@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "retrieved": "2026-11-23",
+  "retrieved": "2026-12-01",
   "method": [
     "Components are catalog tools that implement a surface from changes.json directly: ledger codecs, node-to-client clients, chain indexers and query services, nodes, script toolchains, transaction builders, hardware signing and devnet tooling.",
     "Each repository was cloned at its default-branch head (observed.revision) and searched case-insensitively for Dijkstra; GitHub issues and pull requests mentioning Dijkstra were retrieved the same day.",
@@ -34,7 +34,7 @@
       "observed": {
         "branch": "master",
         "revision": "6b4253814f1831fee06cda2718fd47174960ace1",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "17.0.0",
           "date": "2026-08-07"
@@ -191,7 +191,7 @@
       "observed": {
         "branch": "develop",
         "revision": "69b8664c84931cd6632e0d951c2795019597527f",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "6.2.0",
           "date": "2025-04-07"
@@ -346,11 +346,11 @@
       ],
       "observed": {
         "branch": "main",
-        "revision": "0b17c8f6e73a584bf460bcd7d2dacf7a0be31f7a",
-        "date": "2026-11-23",
+        "revision": "2b111ca808d259510856d180272a7641d60e9cd2",
+        "date": "2026-12-01",
         "release": {
-          "tag": "v1.5.0-rc.2",
-          "date": "2026-11-12"
+          "tag": "v1.5.1",
+          "date": "2026-11-28"
         }
       },
       "dependsOn": [],
@@ -402,7 +402,7 @@
             "stake-pool-registration"
           ],
           "status": "in-progress",
-          "summary": "The Dijkstra era is on main behind the unstable feature (PR #849) and in the v1.5.0-rc.3 prerelease. Its primitives are still generated from ledger commit 1587f21a, not the 11.2 component set: they lack protocol-parameter keys 49-56 and witness-set key 8 (PlutusV4); open PR #875 moves them to a later ledger CDDL. decode_for_era(Dijkstra) reads all 32 encodings of the 2026-11-23 devnet, guards and balance intervals included; MultiEraTx::decode still cannot detect their era (devnet check pallas-transactions).",
+          "summary": "The Dijkstra era is behind the unstable feature on main (PR #849) and, since 2026-11-26, in the stable v1.5.0 and v1.5.1 releases. Its primitives are still generated from ledger commit 1587f21a, not the 11.2 component set: they lack protocol-parameter keys 49-56 and witness-set key 8 (PlutusV4); open PR #875 moves them to a later ledger CDDL. In v1.5.1 decode_for_era(Dijkstra) reads all 32 encodings of the 2026-12-01 devnet, guards and balance intervals included; MultiEraTx::decode still cannot detect their era (devnet check pallas-transactions).",
           "evidence": [
             {
               "kind": "source",
@@ -429,7 +429,7 @@
             {
               "kind": "devnet",
               "check": "pallas-transactions",
-              "version": "v1.5.0-rc.3"
+              "version": "v1.5.1"
             },
             {
               "kind": "tracker",
@@ -446,7 +446,7 @@
             "block-encoding"
           ],
           "status": "gap",
-          "summary": "Against node 11.2.1 neither v1.5.0-rc.3 nor main (0b17c8f6) decodes a Dijkstra block (devnet check pallas-chain-sync), so multi-era traversal used by Oura, Dolos and Mithril still stops at the fork. The header body requires the twelve fields of the target CDDL, adding block_body_contains_leios_cert and eb_announcement after protocol_version, while the node emits ten. MultiEraTx::decode does not recognise the three-element form (pallas-transactions).",
+          "summary": "Against node 11.2.1, v1.5.1 (the stable release of 2026-11-28 and main's head, built with the unstable feature) decodes no Dijkstra block (devnet check pallas-chain-sync), so multi-era traversal used by Oura, Dolos and Mithril still stops at the fork. The header body requires the twelve fields of the target CDDL, adding block_body_contains_leios_cert and eb_announcement after protocol_version, while the node emits ten. Open PRs #875 (blocks the ledger accepts) and #885 (the header of Dijkstranet) change the decoders. MultiEraTx::decode does not recognise the three-element form (pallas-transactions).",
           "evidence": [
             {
               "kind": "source",
@@ -466,12 +466,21 @@
             {
               "kind": "devnet",
               "check": "pallas-chain-sync",
-              "version": "v1.5.0-rc.3"
+              "version": "v1.5.1"
             },
             {
-              "kind": "devnet",
-              "check": "pallas-chain-sync",
-              "version": "main 0b17c8f6"
+              "kind": "tracker",
+              "url": "https://github.com/txpipe/pallas/pull/875",
+              "title": "fix(primitives): decode Dijkstra blocks the ledger accepts",
+              "state": "open",
+              "date": "2026-12-01"
+            },
+            {
+              "kind": "tracker",
+              "url": "https://github.com/txpipe/pallas/pull/885",
+              "title": "fix(primitives): decode the Dijkstra header of Dijkstranet",
+              "state": "open",
+              "date": "2026-12-01"
             }
           ]
         },
@@ -480,7 +489,7 @@
             "transaction-rules"
           ],
           "status": "in-progress",
-          "summary": "Sub-transaction handling (PRs #817 and #830) is merged and in the v1.5.0-rc.3 prerelease behind the unstable feature; no stable release has it.",
+          "summary": "Sub-transaction handling (PRs #817 and #830) is in the stable v1.5.0 and v1.5.1 releases, behind the unstable feature, on primitives that do not yet match the 11.2 ledger (see transaction encoding).",
           "evidence": [
             {
               "kind": "tracker",
@@ -503,7 +512,7 @@
             "consensus-participation"
           ],
           "status": "in-progress",
-          "summary": "Leios endorser-block reading (PR #816) is in the v1.5.0-rc.3 prerelease; no stable release has it.",
+          "summary": "Leios endorser-block reading (PR #816) is in the stable v1.5.0 and v1.5.1 releases, behind the unstable feature.",
           "evidence": [
             {
               "kind": "tracker",
@@ -536,11 +545,11 @@
       ],
       "observed": {
         "branch": "main",
-        "revision": "24e7534b564f3e8e7c8fe1c585fd9057daac59e1",
-        "date": "2026-11-23",
+        "revision": "a157f9bc9537a3096e90d05eefb27810a888ea59",
+        "date": "2026-12-01",
         "release": {
-          "tag": "v0.221.0",
-          "date": "2026-11-23"
+          "tag": "v0.224.1",
+          "date": "2026-11-30"
         }
       },
       "dependsOn": [],
@@ -550,7 +559,7 @@
             "node-to-client-protocol"
           ],
           "status": "verified",
-          "summary": "Node-to-client V23 was added in v0.213.0; v0.209.0 to v0.212.6 stop at V21 or V22, so consumers pinned below v0.213.0 cannot handshake with 11.2. v0.221.0 completes the handshake with node 11.2.1 on 2026-11-23 (devnet check n2c-handshake).",
+          "summary": "Node-to-client V23 was added in v0.213.0; v0.209.0 to v0.212.6 stop at V21 or V22, so consumers pinned below v0.213.0 cannot handshake with 11.2. v0.224.1 completes the handshake with node 11.2.1 on 2026-12-01 (devnet check n2c-handshake).",
           "releasedIn": {
             "tag": "v0.213.0",
             "date": "2026-10-14"
@@ -573,7 +582,7 @@
             {
               "kind": "devnet",
               "check": "n2c-handshake",
-              "version": "v0.221.0"
+              "version": "v0.224.1"
             }
           ]
         },
@@ -628,7 +637,7 @@
             "block-encoding"
           ],
           "status": "verified",
-          "summary": "From v0.217.0 the Dijkstra decoder accepts the ten-field header the 11.2 node emits as well as the twelve-field one of the target CDDL (PR #2884). v0.221.0 decodes every Dijkstra block of the 11.2.1 devnet (devnet check block-shape).",
+          "summary": "From v0.217.0 the Dijkstra decoder accepts the ten-field header the 11.2 node emits as well as the twelve-field one of the target CDDL (PR #2884). v0.224.1 decodes every Dijkstra block of the 11.2.1 devnet (devnet check block-shape).",
           "releasedIn": {
             "tag": "v0.217.0",
             "date": "2026-11-03"
@@ -652,7 +661,7 @@
             {
               "kind": "devnet",
               "check": "block-shape",
-              "version": "v0.221.0"
+              "version": "v0.224.1"
             }
           ]
         },
@@ -661,12 +670,12 @@
             "era-identity"
           ],
           "status": "gap",
-          "summary": "DetermineTransactionType in v0.221.0 (as in v0.218.2) places a transaction in Dijkstra only when its body has a Dijkstra-only key or guard; an ordinary three-element Dijkstra transaction falls through to the Conway decoder and is reported as Conway (devnet check tx-era-detection). Transactions read from Dijkstra blocks come back from tx.Cbor() in the four-element Conway shape, which its own decoder rejects, so tools that forward transaction bytes from blocks (Adder, indexers) get bytes that are not on chain. LocalTxMonitor's NextTx still drops the era id; PR #2776 adds it to HasTx only.",
+          "summary": "DetermineTransactionType in v0.224.1 (as in v0.221.0 and v0.218.2) places a transaction in Dijkstra only when its body has a Dijkstra-only key or guard; an ordinary three-element Dijkstra transaction falls through to the Conway decoder and is reported as Conway (devnet check tx-era-detection, line for line the same output as v0.221.0). Transactions read from Dijkstra blocks come back from tx.Cbor() in the four-element Conway shape, which its own decoder rejects, so tools that forward transaction bytes from blocks (Adder, indexers) get bytes that are not on chain. LocalTxMonitor's NextTx still drops the era id; PR #2776 adds it to HasTx only. From v0.222.0 Connection.Close takes a context, so tools that raise their pin past v0.221.0 need a code change.",
           "evidence": [
             {
               "kind": "source",
               "repo": "blinklabs-io/gouroboros",
-              "revision": "38b46811eb7304c20af7d22a1a8e623619cc5f61",
+              "revision": "a157f9bc9537a3096e90d05eefb27810a888ea59",
               "path": "ledger/tx.go",
               "line": 187,
               "quote": "\t\tif _, err := NewConwayTransactionFromCbor(data); err == nil {"
@@ -682,7 +691,7 @@
             {
               "kind": "devnet",
               "check": "tx-era-detection",
-              "version": "v0.221.0"
+              "version": "v0.224.1"
             },
             {
               "kind": "tracker",
@@ -713,7 +722,7 @@
       "observed": {
         "branch": "master",
         "revision": "48019e49c826ea77d81be0e2d2907f94406f5e04",
-        "date": "2026-11-25",
+        "date": "2026-12-01",
         "release": {
           "tag": "@cardano-sdk/web-extension@0.39.46",
           "date": "2026-09-25"
@@ -887,8 +896,8 @@
       ],
       "observed": {
         "branch": "master",
-        "revision": "d90602ea1d5c3f95c57192e36b6c1bd87eb857e7",
-        "date": "2026-11-23",
+        "revision": "227b156c3a0806b85628fefb5119a3077ee2ca34",
+        "date": "2026-12-01",
         "release": {
           "tag": "v0.8.0-pre8",
           "date": "2026-11-15"
@@ -1104,7 +1113,7 @@
       "observed": {
         "branch": "main",
         "revision": "02f699be9f0020862141f8fa047e3ad76ed82458",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v0.5.0-pre17",
           "date": "2026-11-21"
@@ -1219,7 +1228,7 @@
       "observed": {
         "branch": "main",
         "revision": "ad026fa45a98e664ec071e23a4ff9f5c48b7578b",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v0.19.2",
           "date": "2026-03-01"
@@ -1328,11 +1337,11 @@
       ],
       "observed": {
         "branch": "main",
-        "revision": "b877ada64418a0c3c2925dc81d72a5b4cab18484",
-        "date": "2026-11-23",
+        "revision": "9ffc4bae78844d628e7ecb9d05fcd826d45130ab",
+        "date": "2026-12-01",
         "release": {
-          "tag": "v2.0.0-rc.6",
-          "date": "2026-11-01"
+          "tag": "v2.0.0-rc.7",
+          "date": "2026-11-26"
         }
       },
       "dependsOn": [],
@@ -1345,7 +1354,7 @@
             "stake-pool-registration"
           ],
           "status": "released",
-          "summary": "The 2.0.0 release candidate contains Dijkstra serialization, sub-transactions, guards, protocol-parameter keys through 56 and witness-set key 8 for PlutusV4. This is a prerelease; stable remains v1.2.1. Source-reviewed, not executed on this devnet.",
+          "summary": "The 2.0.0 release candidate contains Dijkstra serialization, sub-transactions, guards, protocol-parameter keys through 56 and witness-set key 8 for PlutusV4. 2.0.0-rc.7 (2026-11-26) adds the Dijkstra pool-owner witness exemption and CIP-172 reference-script discovery and follows cardano-ledger 74fce164, later than node 11.2.1's 95b36905 (parameter 55 becomes a per-byte cost; its CBOR key is unchanged). These are prereleases; stable remains v1.2.1. Source-reviewed, not executed on this devnet.",
           "evidence": [
             {
               "kind": "source",
@@ -1383,7 +1392,7 @@
             "protocol-parameters"
           ],
           "status": "released",
-          "summary": "The 2.0.0 release candidate contains Dijkstra serialization, sub-transactions, guards, protocol-parameter keys through 56 and witness-set key 8 for PlutusV4. This is a prerelease; stable remains v1.2.1. Source-reviewed, not executed on this devnet.",
+          "summary": "The 2.0.0 release candidate contains Dijkstra serialization, sub-transactions, guards, protocol-parameter keys through 56 and witness-set key 8 for PlutusV4. 2.0.0-rc.7 (2026-11-26) adds the Dijkstra pool-owner witness exemption and CIP-172 reference-script discovery and follows cardano-ledger 74fce164, later than node 11.2.1's 95b36905 (parameter 55 becomes a per-byte cost; its CBOR key is unchanged). These are prereleases; stable remains v1.2.1. Source-reviewed, not executed on this devnet.",
           "evidence": [
             {
               "kind": "source",
@@ -1434,11 +1443,11 @@
       ],
       "observed": {
         "branch": "main",
-        "revision": "ea0379a4eb3d772dbec6231fd15486cfb9a0b58f",
-        "date": "2026-11-23",
+        "revision": "4a3db1207fc328af8784a6470fb8b9979f3ee56f",
+        "date": "2026-12-01",
         "release": {
-          "tag": "v2.0.0-rc.4",
-          "date": "2026-11-01"
+          "tag": "v2.0.0-rc.5",
+          "date": "2026-11-26"
         }
       },
       "dependsOn": [
@@ -1495,12 +1504,12 @@
             "stake-pool-registration"
           ],
           "status": "gap",
-          "summary": "PoolParameters has no BLS key.",
+          "summary": "PoolParameters has no BLS key in 2.0.0-rc.5 either; that release adds pool-state helpers for the Dijkstra pool-owner witness exemption, not the key.",
           "evidence": [
             {
               "kind": "source",
               "repo": "Biglup/cometa.js",
-              "revision": "ea0379a4eb3d772dbec6231fd15486cfb9a0b58f",
+              "revision": "0f7ae70e33ef82392d3503e9392c3f0abfc54524",
               "path": "src/common/PoolParameters.ts",
               "line": 70,
               "quote": "  vrf: string;"
@@ -1566,7 +1575,7 @@
       "observed": {
         "branch": "main",
         "revision": "284672f467a054cd7170d8be13cd581eb19f3987",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": null
       },
       "dependsOn": [],
@@ -1638,7 +1647,7 @@
       "observed": {
         "branch": "main",
         "revision": "708bff9a1c3bcb1bc9edf9cd5e8329353fd35617",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": null
       },
       "dependsOn": [],
@@ -1674,7 +1683,7 @@
       "observed": {
         "branch": "master",
         "revision": "f8b0870b2ce2b60db703c8b78f87b04b7b4d8c1b",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v2.0.0",
           "date": "2026-09-22"
@@ -1707,7 +1716,7 @@
       "observed": {
         "branch": "main",
         "revision": "6b23f7346a93242e1049098e27813f40d7ad0215",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v0.5.0",
           "date": "2026-10-26"
@@ -1778,7 +1787,7 @@
       "observed": {
         "branch": "master",
         "revision": "b099b3d11b009b971f918217bc15a769555be8fb",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": null
       },
       "dependsOn": [],
@@ -1895,8 +1904,8 @@
       ],
       "observed": {
         "branch": "main",
-        "revision": "677441e7e1e5584f324b38dd9610521d186aacbf",
-        "date": "2026-11-23",
+        "revision": "54888cabb97c74b8c260b61d5b598928722acb31",
+        "date": "2026-12-01",
         "release": {
           "tag": "@evolution-sdk/scalus-uplc@2.0.23",
           "date": "2026-10-28"
@@ -2001,7 +2010,7 @@
       "observed": {
         "branch": "main",
         "revision": "cf8f5f5f007e39e741089f6c02c65da1c9fa97af",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": null
       },
       "dependsOn": [],
@@ -2071,7 +2080,7 @@
       "observed": {
         "branch": "master",
         "revision": "7190c3c67e9dc7be284842e89f06ed848b748ed2",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v4.0.0",
           "date": "2026-09-30"
@@ -2158,8 +2167,8 @@
       ],
       "observed": {
         "branch": "master",
-        "revision": "d23a588941e107747abd85f2ef08496f4efeb310",
-        "date": "2026-11-23",
+        "revision": "d03e68cf6e0ad33cc3bb3d3f49edeb877edeea49",
+        "date": "2026-12-01",
         "release": {
           "tag": "v2.2.1",
           "date": "2026-10-28"
@@ -2221,7 +2230,7 @@
       "observed": {
         "branch": "master",
         "revision": "18b019150e33879d3b2d66e29f0bd92397089bb5",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v1.0.28-beta.1",
           "date": "2026-03-16"
@@ -2315,7 +2324,7 @@
       "observed": {
         "branch": "main",
         "revision": "530385f4db18b60b3914b73824ce56f28d8cff58",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v0.8.0",
           "date": "2025-05-22"
@@ -2429,7 +2438,7 @@
       "observed": {
         "branch": "main",
         "revision": "f92d4b801115ec65fa1208917cebd54ea4adc62f",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": null
       },
       "dependsOn": [
@@ -2499,11 +2508,11 @@
       ],
       "observed": {
         "branch": "master",
-        "revision": "9ce065887bfca145f7a2f46df2ea41b1b47b9640",
-        "date": "2026-11-23",
+        "revision": "6b69b0004794c917a31d67db63b3c21a3e48fe3b",
+        "date": "2026-12-01",
         "release": {
-          "tag": "v8.1.0",
-          "date": "2026-10-05"
+          "tag": "v8.2.0",
+          "date": "2026-11-25"
         }
       },
       "dependsOn": [],
@@ -2513,15 +2522,22 @@
             "transaction-encoding"
           ],
           "status": "gap",
-          "summary": "The transaction model ends at the treasury donation (key 22): sub-transactions, guards, direct deposits and balance intervals cannot be expressed for signing. Transactions using only Conway-era fields remain signable.",
+          "summary": "The transaction model ends at the treasury donation (key 22) in v8.2.0 too: sub-transactions, guards, direct deposits and balance intervals cannot be expressed for signing. v8.2.0 (2026-11-25) now rejects a transaction carrying any of them as an unknown field (InvalidData), where v8.1.0 dropped them silently and signed the rest, so the host can no longer sign a different body than the wallet intended; a pool registration's BLS key is still dropped silently. Transactions using only Conway-era fields remain signable.",
           "evidence": [
             {
               "kind": "source",
               "repo": "cardano-foundation/ledgerjs-hw-app-cardano",
-              "revision": "9ce065887bfca145f7a2f46df2ea41b1b47b9640",
+              "revision": "6b69b0004794c917a31d67db63b3c21a3e48fe3b",
               "path": "src/types/public.ts",
-              "line": 1890,
+              "line": 1909,
               "quote": "  donation?: bigint_like | null"
+            },
+            {
+              "kind": "tracker",
+              "url": "https://github.com/cardano-foundation/ledgerjs-hw-app-cardano/issues/58",
+              "title": "Dijkstra (PV12) support: unknown fields dropped, new body fields unsupported",
+              "state": "open",
+              "date": "2026-11-30"
             }
           ]
         },
@@ -2547,7 +2563,7 @@
       "observed": {
         "branch": "develop",
         "revision": "ce8ccc5433302429222921d3fe4ff3f229653e80",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v3.1.0",
           "date": "2026-05-15"
@@ -2610,11 +2626,11 @@
       ],
       "observed": {
         "branch": "main",
-        "revision": "1390962de4797af3f399f3c733daebecf1f3d951",
-        "date": "2026-11-23",
+        "revision": "d703b8aaafb76a4b0e501260a004251b5f21c8a9",
+        "date": "2026-12-01",
         "release": {
-          "tag": "v10.11.20261119",
-          "date": "2026-11-19"
+          "tag": "v10.11.20261127",
+          "date": "2026-11-27"
         }
       },
       "dependsOn": [
@@ -2685,8 +2701,8 @@
       ],
       "observed": {
         "branch": "main",
-        "revision": "e108811e45370007ce95e86a105b328b29cf043c",
-        "date": "2026-11-23",
+        "revision": "7fcfb7c1a4dfed99bf505525c93cc0939823afce",
+        "date": "2026-12-01",
         "release": {
           "tag": "v0.94.2",
           "date": "2026-11-16"
@@ -2763,7 +2779,7 @@
       "observed": {
         "branch": "master",
         "revision": "435189aea2d9a047dc395a6f1cdef737d52f1cbe",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v7.0.0",
           "date": "2026-06-20"
@@ -2813,7 +2829,7 @@
             "plutus-language"
           ],
           "status": "in-progress",
-          "summary": "The IntersectMBO fork moves Ogmios to the node 11.2 libraries. On the 11.2.1 devnet, master 54bb8c1c (2026-11-23) and 20c383a2 (2026-11-24) sync every Dijkstra block and return full Dijkstra transactions (direct deposits, guards, balance intervals, sub-transactions, PlutusV4 redeemers and scripts); both evaluate a PlutusV4 guard, submit, follow the mempool and answer a rejected submission with an error (devnet checks fork-chain-sync and fork-ogmios-api). None of it is merged into CardanoSolutions/ogmios or released: v7.0.0, built on node 11.0.1, still exits at the first Dijkstra block.",
+          "summary": "The IntersectMBO fork moves Ogmios to the node 11.2 libraries. On the 11.2.1 devnet on 2026-12-01, master a29c0502 syncs every Dijkstra block and returns full Dijkstra transactions (direct deposits, guards, balance intervals, sub-transactions, PlutusV4 redeemers and scripts), now also with the node's own versioned configuration (fork PR #42); it evaluates a PlutusV4 guard, submits, follows the mempool and answers a rejected submission with an error (devnet checks fork-chain-sync and fork-ogmios-api). Native-script guard clauses carry their origin since fork PR #45. The fork's checklist (issue #21) was closed on 2026-11-28 with every fork item done. None of it is merged into CardanoSolutions/ogmios or released: v7.0.0, built on node 11.0.1, still exits at the first Dijkstra block.",
           "evidence": [
             {
               "kind": "source",
@@ -2831,14 +2847,35 @@
               "date": "2026-11-17"
             },
             {
+              "kind": "tracker",
+              "url": "https://github.com/IntersectMBO/ogmios/pull/42",
+              "title": "Add support for the new configuration file format",
+              "state": "merged",
+              "date": "2026-11-24"
+            },
+            {
+              "kind": "tracker",
+              "url": "https://github.com/IntersectMBO/ogmios/pull/45",
+              "title": "Add origin to the Dijkstra native script guard clause",
+              "state": "merged",
+              "date": "2026-11-30"
+            },
+            {
+              "kind": "tracker",
+              "url": "https://github.com/IntersectMBO/ogmios/issues/21",
+              "title": "Get Ogmios ready for the Dijkstra hard fork",
+              "state": "closed",
+              "date": "2026-11-28"
+            },
+            {
               "kind": "devnet",
               "check": "fork-chain-sync",
-              "version": "IntersectMBO fork 20c383a2"
+              "version": "IntersectMBO fork a29c0502"
             },
             {
               "kind": "devnet",
               "check": "fork-ogmios-api",
-              "version": "IntersectMBO fork 20c383a2"
+              "version": "IntersectMBO fork a29c0502"
             },
             {
               "kind": "devnet",
@@ -2852,20 +2889,20 @@
             "protocol-parameters"
           ],
           "status": "in-progress",
-          "summary": "v7.0.0 exits at the first Dijkstra block. The IntersectMBO fork had no Dijkstra protocol-parameters encoder at 54bb8c1c (\"Query unavailable in the current era\" on the devnet). PR #41, merged in the fork on 2026-11-23 (master 20c383a2), adds it: on the devnet on 2026-11-24 queryLedgerState/protocolParameters returns all 54 node parameters at the node's values, including the Leios and Peras parameters and the PlutusV4 cost model (devnet check fork-ogmios-api). Nothing is merged upstream or released. The governance-proposal queries still answer nothing in Dijkstra (TODO(dijkstra) in Query.hs).",
+          "summary": "v7.0.0 exits at the first Dijkstra block. The IntersectMBO fork answers queryLedgerState/protocolParameters in Dijkstra since PR #41: at a29c0502 on 2026-12-01 its 53 fields carry every one of the node's 54 parameter values, including the Leios and Peras parameters and the 251-entry PlutusV4 cost model (devnet check fork-ogmios-api). Nothing is merged upstream or released. The governance-state queries are still stubbed in Dijkstra (two TODO(dijkstra) in Query.hs at a29c0502).",
           "evidence": [
             {
               "kind": "source",
               "repo": "IntersectMBO/ogmios",
-              "revision": "20c383a280ba7265a471ad6a7127aa63b3be00d8",
+              "revision": "a29c05020139a487d3107ce12cc79827e191ccc0",
               "path": "server/src/Ogmios/Data/Json/Query.hs",
-              "line": 1854,
-              "quote": "                            (eraMismatchOrResult Dijkstra.encodePParams)"
+              "line": 1893,
+              "quote": "                -- TODO(dijkstra): the GovState accessors in Cardano.Ledger.Conway.Governance"
             },
             {
               "kind": "devnet",
               "check": "fork-ogmios-api",
-              "version": "IntersectMBO fork 20c383a2"
+              "version": "IntersectMBO fork a29c0502"
             },
             {
               "kind": "devnet",
@@ -2898,7 +2935,7 @@
       "observed": {
         "branch": "master",
         "revision": "1c7346789188d7a1a05343e7888ad8f08854cbca",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v2.12",
           "date": "2026-07-18"
@@ -2938,7 +2975,7 @@
             "block-encoding"
           ],
           "status": "in-progress",
-          "summary": "The IntersectMBO fork moves Kupo to the node 11.2 libraries. Master ee51691d (2026-11-23) indexed Dijkstra blocks on the devnet up to the first transaction with a sub-transaction; e9ef0be3 (2026-11-24, after PR #19) indexes every block to the tip (devnet check fork-chain-sync), and reads the node's versioned configuration (PR #23). None of it is merged into CardanoSolutions/kupo or released: v2.12, built on node 11.0.1, still stops at the first Dijkstra block.",
+          "summary": "The IntersectMBO fork moves Kupo to the node 11.2 libraries. On the 11.2.1 devnet on 2026-12-01, master 52a9bfd5 indexes every block to the tip connected to the node, with the flattened or the node's versioned configuration (PR #23), and, since PR #28, connected through the Ogmios fork as well (devnet check fork-chain-sync). None of it is merged into CardanoSolutions/kupo or released: v2.12, built on node 11.0.1, still stops at the first Dijkstra block.",
           "evidence": [
             {
               "kind": "source",
@@ -2949,21 +2986,28 @@
               "quote": "  , any.ouroboros-consensus ^>= 5.3"
             },
             {
-              "kind": "devnet",
-              "check": "fork-chain-sync",
-              "version": "IntersectMBO fork e9ef0be3"
-            },
-            {
-              "kind": "devnet",
-              "check": "service-decoding",
-              "version": "v2.12"
-            },
-            {
               "kind": "tracker",
               "url": "https://github.com/IntersectMBO/kupo/pull/19",
               "title": "Index Dijkstra sub-transactions",
               "state": "merged",
               "date": "2026-11-23"
+            },
+            {
+              "kind": "tracker",
+              "url": "https://github.com/IntersectMBO/kupo/pull/28",
+              "title": "Index Dijkstra sub-transactions through Ogmios",
+              "state": "merged",
+              "date": "2026-11-30"
+            },
+            {
+              "kind": "devnet",
+              "check": "fork-chain-sync",
+              "version": "IntersectMBO fork 52a9bfd5"
+            },
+            {
+              "kind": "devnet",
+              "check": "service-decoding",
+              "version": "v2.12"
             }
           ]
         },
@@ -2972,7 +3016,7 @@
             "transaction-encoding"
           ],
           "status": "in-progress",
-          "summary": "v2.12 stops at the first Dijkstra block. The IntersectMBO fork at ee51691d refused any transaction carrying sub-transactions. PR #19, merged in the fork on 2026-11-23 (master e9ef0be3), indexes them: a valid transaction's sub-transactions are applied and an invalid one's discarded, as the ledger does. On the devnet on 2026-11-24 it indexes the whole chain, including a sub-transaction's own output and its later spend (devnet check fork-chain-sync). Nothing is merged upstream or released. Connected through Ogmios instead of directly to a node, the fork still refuses Dijkstra blocks.",
+          "summary": "v2.12 stops at the first Dijkstra block. The IntersectMBO fork indexes sub-transactions since PR #19 (direct node connection) and PR #28 (through Ogmios, merged 2026-11-30): a valid transaction's sub-transactions are applied and an invalid one's discarded, as the ledger does, and guard redeemers and native-script guard clauses decode. At 52a9bfd5 on 2026-12-01 it indexes the whole devnet chain both ways, including a sub-transaction's own output and its later spend (devnet check fork-chain-sync). Nothing is merged upstream or released.",
           "evidence": [
             {
               "kind": "source",
@@ -3013,9 +3057,16 @@
               "date": "2026-11-23"
             },
             {
+              "kind": "tracker",
+              "url": "https://github.com/IntersectMBO/kupo/pull/28",
+              "title": "Index Dijkstra sub-transactions through Ogmios",
+              "state": "merged",
+              "date": "2026-11-30"
+            },
+            {
               "kind": "devnet",
               "check": "fork-chain-sync",
-              "version": "IntersectMBO fork e9ef0be3"
+              "version": "IntersectMBO fork 52a9bfd5"
             },
             {
               "kind": "devnet",
@@ -3042,8 +3093,8 @@
       ],
       "observed": {
         "branch": "master",
-        "revision": "1c8615822956af393486108d269166ea984f06c7",
-        "date": "2026-11-23",
+        "revision": "c49b7268a2f33ed0eb2e3341ad8fa15005fddfad",
+        "date": "2026-12-01",
         "release": {
           "tag": "13.8.0.0",
           "date": "2026-11-04"
@@ -3056,7 +3107,7 @@
             "node-to-client-protocol"
           ],
           "status": "verified",
-          "summary": "Takes its version table from ouroboros-consensus. 13.7.2.1 already handshook with the V23-only node; 13.8.0.0, built on node 11.2.0, does too on 2026-11-09 (devnet check n2c-handshake).",
+          "summary": "Takes its version table from ouroboros-consensus. 13.7.2.1 already handshook with the V23-only node; 13.8.0.0, built on node 11.2.0, does too with node 11.2.1 on 2026-12-01 (devnet check n2c-handshake).",
           "releasedIn": {
             "tag": "13.7.2.1",
             "date": "2026-06-17"
@@ -3113,8 +3164,12 @@
             "protocol-parameters",
             "stake-pool-registration"
           ],
-          "status": "gap",
-          "summary": "13.8.0.0 exits on the first PlutusV4 script: it maps the language to plutusV4, but the database's scripttype enum has no such value (TODO(Dijkstra) in the source), so the insert fails and indexing stops (devnet check db-sync-and-blockfrost). With plutusV4 added to the enum by hand, it reads only top-level transaction bodies: a sub-transaction's inputs and outputs are never recorded, and the first transaction that spends a sub-transaction's output stops indexing with TxId not found. Direct deposits are recorded nowhere, and the Dijkstra protocol parameters have no columns (devnet check blockfrost-dijkstra-data). Pool BLS keys remain unverified. Rerun on node 11.2.1 with the same results; nothing on master addresses it yet.",
+          "status": "verified",
+          "summary": "The db-sync maintainers publish dijkstra-0-0 (8b548af1, 2026-10-30) as the db-sync release for Dijkstra networks, so downstream tools (Blockfrost, Koios, GraphQL and other db-sync consumers) can start their updates on it. On 2026-12-01 it synced the 11.2.1 devnet from genesis and indexed every test transaction, sub-transactions (own rows with their parent) and their spends, direct deposits, guards, balance intervals, PlutusV4 scripts, pool BLS keys and all 24 new protocol parameters at the node's values (devnet check db-sync-dijkstra-tag). Its schema is marked provisional, and two things are still open: a guard redeemer has no script hash, and every Dijkstra-era redeemer is stored with fee 0 because getPrices has no Dijkstra case (db-sync-dijkstra-redeemers; issue #2194). The numbered release 13.8.0.0 and master c49b7268 still stop at the first PlutusV4 script.",
+          "releasedIn": {
+            "tag": "dijkstra-0-0",
+            "date": "2026-10-30"
+          },
           "evidence": [
             {
               "kind": "source",
@@ -3141,14 +3196,32 @@
               "quote": "-- TODO(Dijkstra): the `DijkstraEraPParams` lenses are dropped when this converter"
             },
             {
-              "kind": "devnet",
-              "check": "db-sync-and-blockfrost",
-              "version": "13.8.0.0"
+              "kind": "source",
+              "repo": "IntersectMBO/cardano-db-sync",
+              "revision": "8b548af13f62785ced9fd1daeb6f1dca6e278447",
+              "path": "cardano-db-sync/src/Cardano/DbSync/Ledger/State.hs",
+              "line": 661,
+              "quote": "  _ -> Strict.Nothing"
+            },
+            {
+              "kind": "source",
+              "repo": "IntersectMBO/cardano-db-sync",
+              "revision": "8b548af13f62785ced9fd1daeb6f1dca6e278447",
+              "path": "cardano-db-sync/src/Cardano/DbSync/Era/Shelley/Generic/Tx/Types.hs",
+              "line": 314,
+              "quote": "    DijkstraGuarding _ -> Nothing"
+            },
+            {
+              "kind": "tracker",
+              "url": "https://github.com/IntersectMBO/cardano-db-sync/issues/2194",
+              "title": "Dijkstra hard fork readiness",
+              "state": "open",
+              "date": "2026-12-01"
             },
             {
               "kind": "devnet",
-              "check": "blockfrost-dijkstra-data",
-              "version": "13.8.0.0"
+              "check": "db-sync-dijkstra-tag",
+              "version": "dijkstra-0-0 8b548af1"
             }
           ]
         }
@@ -3171,10 +3244,10 @@
       "observed": {
         "branch": "master",
         "revision": "e0c5ba1763d34d3ca021c242925aec3394f17317",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "nightly",
-          "date": "2026-11-23"
+          "date": "2026-12-01"
         }
       },
       "dependsOn": [],
@@ -3269,8 +3342,8 @@
       ],
       "observed": {
         "branch": "main",
-        "revision": "8535a8129ce45cf03c22a4c121fc7e147876c32a",
-        "date": "2026-11-23",
+        "revision": "c60a8f889527842e7dbc8ed32e41a703b5e24e6b",
+        "date": "2026-12-01",
         "release": {
           "tag": "v2.3.0",
           "date": "2026-11-06"
@@ -3311,15 +3384,15 @@
             "transaction-encoding"
           ],
           "status": "gap",
-          "summary": "Blocks are traversed with Pallas, pinned at 1.5.0-rc.3 on the default branch since November; that prerelease decodes no Dijkstra block from node 11.2.1 (devnet check pallas-chain-sync). Released v2.3.0 predates the pin.",
+          "summary": "Blocks are traversed with Pallas, pinned at 1.5.1 on the default branch without the unstable feature, so the Dijkstra era is not even compiled in; with it, 1.5.1 still decodes no Dijkstra block from node 11.2.1 (devnet check pallas-chain-sync). Released v2.3.0 predates the pin.",
           "evidence": [
             {
               "kind": "source",
               "repo": "txpipe/oura",
-              "revision": "8535a8129ce45cf03c22a4c121fc7e147876c32a",
+              "revision": "c60a8f889527842e7dbc8ed32e41a703b5e24e6b",
               "path": "Cargo.toml",
               "line": 48,
-              "quote": "pallas = { version = \"=1.5.0-rc.3\", features = [\"hardano\"] }"
+              "quote": "pallas = { version = \"1.5.1\", features = [\"hardano\"] }"
             }
           ]
         }
@@ -3341,17 +3414,17 @@
       ],
       "observed": {
         "branch": "main",
-        "revision": "19a32017b01fded5fbd61833ce018e2b6701a4bd",
-        "date": "2026-11-23",
+        "revision": "b1d6184b857a4092cf4790c7de02176f1e026acc",
+        "date": "2026-12-01",
         "release": {
-          "tag": "v1.6.3",
-          "date": "2026-11-03"
+          "tag": "v2.0.0-beta.2",
+          "date": "2026-11-28"
         }
       },
       "dependsOn": [
         {
           "component": "pallas",
-          "version": "1.3.0"
+          "version": "1.5.1"
         }
       ],
       "assessments": [
@@ -3361,15 +3434,15 @@
             "transaction-encoding"
           ],
           "status": "gap",
-          "summary": "Dolos pins Pallas 1.5.0-rc.3 on the default branch (with the unstable feature); that prerelease decodes no Dijkstra block from node 11.2.1 (devnet check pallas-chain-sync).",
+          "summary": "Dolos pins Pallas 1.5.1 on the default branch and in the v2.0.0-beta.2 prerelease, with the unstable feature; that release decodes no Dijkstra block from node 11.2.1 (devnet check pallas-chain-sync).",
           "evidence": [
             {
               "kind": "source",
               "repo": "txpipe/dolos",
-              "revision": "19a32017b01fded5fbd61833ce018e2b6701a4bd",
+              "revision": "b1d6184b857a4092cf4790c7de02176f1e026acc",
               "path": "Cargo.toml",
               "line": 271,
-              "quote": "pallas = { version = \"=1.5.0-rc.3\", features = [\"hardano\", \"phase2\", \"unstable\"] }"
+              "quote": "pallas = { version = \"1.5.1\", features = [\"hardano\", \"phase2\", \"unstable\"] }"
             }
           ]
         },
@@ -3398,7 +3471,7 @@
       "observed": {
         "branch": "main",
         "revision": "61fe5f2034512cb9ef592918e6cb4e833242b16a",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "3.3.0",
           "date": "2024-09-14"
@@ -3448,7 +3521,7 @@
       "observed": {
         "branch": "main",
         "revision": "899be8bf96d3f30df00259f158b2bf81e3cb4c2f",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v0.6.0-alpha.0",
           "date": "2023-12-15"
@@ -3495,11 +3568,11 @@
       ],
       "observed": {
         "branch": "main",
-        "revision": "22b5ab4d426a3720a9c9d44b57ff730aa1ca1d82",
-        "date": "2026-11-23",
+        "revision": "2294967c7bd0e0112dba00f1d22d0095db4b29d9",
+        "date": "2026-12-01",
         "release": {
-          "tag": "v3.0.0-beta5.1",
-          "date": "2026-11-18"
+          "tag": "v2.0.8-rc1",
+          "date": "2026-12-01"
         }
       },
       "dependsOn": [
@@ -3549,7 +3622,7 @@
       "observed": {
         "branch": "main",
         "revision": "c93dc4d81de8f6234811e2f0b43929531ec5905a",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "0.1.2",
           "date": "2025-01-13"
@@ -3598,7 +3671,7 @@
       "observed": {
         "branch": "master",
         "revision": "fcfe3154115ef176788a60b2eae925ee42aabd7c",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "9.1.0",
           "date": "2026-10-02"
@@ -3649,7 +3722,7 @@
       "observed": {
         "branch": "main",
         "revision": "c202fce5c499b117538f1886c7a9a207cfe2707b",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v1.4.2",
           "date": "2026-07-14"
@@ -3759,7 +3832,7 @@
       "observed": {
         "branch": "master",
         "revision": "97ed2674573e9bb2066b7eb64af915643b56af73",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v7.0.1",
           "date": "2026-11-16"
@@ -3971,7 +4044,7 @@
       "observed": {
         "branch": "main",
         "revision": "62aa04e8d13d6cb8415929b6949288db2bd529e6",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "2.4.2",
           "date": "2026-11-18"
@@ -4023,17 +4096,17 @@
       ],
       "observed": {
         "branch": "main",
-        "revision": "5dc169a11692ba664299d5a429ecf16547595ed0",
-        "date": "2026-11-23",
+        "revision": "dacb631e92edce6dc4a286accb17b6c561de8682",
+        "date": "2026-12-01",
         "release": {
           "tag": "unstable",
-          "date": "2026-11-23"
+          "date": "2026-12-01"
         }
       },
       "dependsOn": [
         {
           "component": "pallas",
-          "version": "1.4.0"
+          "version": "1.5.0"
         }
       ],
       "assessments": [
@@ -4042,15 +4115,15 @@
             "block-encoding"
           ],
           "status": "gap",
-          "summary": "The chain reader decodes blocks with pallas-traverse 1.4.0, which has no Dijkstra era in multi-era traversal; Pallas reads Dijkstra only on its dijkstra branch, and no Pallas revision decodes a block from the 11.2 node (R2). PR #3614 (\"support for upcoming Cardano 11.2\") adds node 11.2 configurations and the devnet version only; the Pallas pins are unchanged on main.",
+          "summary": "The chain reader decodes blocks with pallas-traverse, now pinned at 1.5.0 on main without the unstable feature; no Pallas release decodes a block from the 11.2 node (R2). PR #3702 (the Dijkstra era, before Leios) is still open. A dev-dijkstranet Mithril network was deployed on 2026-11-25 (PR #3707), which registers its stake pools with BLS keys; the client's chain reader is unchanged.",
           "evidence": [
             {
               "kind": "source",
               "repo": "IntersectMBO/mithril",
-              "revision": "1f55bfa4725043e454c5a077aa01b36910b85e2e",
+              "revision": "dacb631e92edce6dc4a286accb17b6c561de8682",
               "path": "internal/cardano-node/mithril-cardano-node-chain/Cargo.toml",
-              "line": 27,
-              "quote": "pallas-primitives = { version = \"1.4.0\" }"
+              "line": 28,
+              "quote": "pallas-traverse = { version = \"1.5.0\" }"
             },
             {
               "kind": "source",
@@ -4079,7 +4152,14 @@
               "url": "https://github.com/IntersectMBO/mithril/pull/3702",
               "title": "feat: support the Dijkstra era (before Leios)",
               "state": "open",
-              "date": "2026-11-12"
+              "date": "2026-12-01"
+            },
+            {
+              "kind": "tracker",
+              "url": "https://github.com/IntersectMBO/mithril/pull/3707",
+              "title": "feat: deploy a `dev-dijkstranet` Mithril network",
+              "state": "merged",
+              "date": "2026-11-25"
             }
           ]
         }
@@ -4098,7 +4178,7 @@
       "observed": {
         "branch": "develop",
         "revision": "3b57e68f46a9e0b6dd8ef4de5972bc586f71c803",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v6.8.3",
           "date": "2026-10-18"
@@ -4152,8 +4232,8 @@
       ],
       "observed": {
         "branch": "main",
-        "revision": "4ef0f2714d10fec5243e934c6e4a2f09f2c5755d",
-        "date": "2026-11-23",
+        "revision": "1ef547ca3dfc29b640843a5461cc802457d5f14e",
+        "date": "2026-12-01",
         "release": {
           "tag": "v0.47.0",
           "date": "2026-11-17"
@@ -4215,7 +4295,7 @@
       "observed": {
         "branch": "main",
         "revision": "55fcd41d777085e915486f30e75722ca04c41eb5",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v0.20.0-dev.1",
           "date": "2026-11-17"
@@ -4263,8 +4343,8 @@
       ],
       "observed": {
         "branch": "master",
-        "revision": "f2dec914ec3d7cee030c68ad9ee67ffa8cc8f954",
-        "date": "2026-11-23",
+        "revision": "d8594ebd2974ca0a113ae94666ccb4caee1cfdcf",
+        "date": "2026-12-01",
         "release": {
           "tag": "2.4.2",
           "date": "2026-10-22"
@@ -4322,7 +4402,7 @@
       "observed": {
         "branch": "main",
         "revision": "b298f3fe77a8f4704c79167294ab289f29c191fc",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v1.1.24",
           "date": "2026-09-26"
@@ -4384,8 +4464,8 @@
       ],
       "observed": {
         "branch": "master",
-        "revision": "ef2eb74d836259d11b7f4cc4261851e707cfedb3",
-        "date": "2026-11-23",
+        "revision": "945e978309741d36ceff49ad3d88694ceef1905d",
+        "date": "2026-12-01",
         "release": {
           "tag": "1.72.0.0",
           "date": "2026-10-17"
@@ -4450,7 +4530,7 @@
       "observed": {
         "branch": "dev",
         "revision": "9353152af41a0cfd273ab8060ccffac8aba7be2d",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "0.28.0",
           "date": "2026-09-01"
@@ -4516,7 +4596,7 @@
       "observed": {
         "branch": "main",
         "revision": "7364d795562b96d14b1e177b28c103eb240d0f54",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": null
       },
       "dependsOn": [],
@@ -4562,7 +4642,7 @@
       "observed": {
         "branch": "master",
         "revision": "84f02d544c10d67084c8a0e304758ec8cfbc5dd7",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v1.15.0",
           "date": "2026-10-29"
@@ -4615,8 +4695,8 @@
       ],
       "observed": {
         "branch": "master",
-        "revision": "f207539e658669fcec368112e419df79b427e6fe",
-        "date": "2026-11-23",
+        "revision": "7916363dedd8060a658d362f08228ad08e914bb2",
+        "date": "2026-12-01",
         "release": {
           "tag": "v1.5.0",
           "date": "2026-11-04"
@@ -4680,7 +4760,7 @@
       "observed": {
         "branch": "main",
         "revision": "da3e8c818f6ccc13cdf05821be1bbbc4fc3688ad",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": null
       },
       "dependsOn": [],
@@ -4716,8 +4796,8 @@
       ],
       "observed": {
         "branch": "main",
-        "revision": "af1f9974d47624ad04241dda957670ad7421a6c1",
-        "date": "2026-11-23",
+        "revision": "3ae89c21adca26d3b988959b391e1537bb576cdd",
+        "date": "2026-12-01",
         "release": {
           "tag": "v0.13.1",
           "date": "2026-11-20"
@@ -4782,7 +4862,7 @@
       "observed": {
         "branch": "main",
         "revision": "b782bf4c1858a779c4d2e60ae5273c8c888edfc9",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v0.1.0-pre22",
           "date": "2026-11-19"
@@ -4850,8 +4930,8 @@
       ],
       "observed": {
         "branch": "main",
-        "revision": "482d96cfb18532c6d8390757506a6ad44a6bbad6",
-        "date": "2026-11-23",
+        "revision": "b71d46eb8f3dadd60b993fe8b69d27d47f82740a",
+        "date": "2026-12-01",
         "release": {
           "tag": "1.9.0",
           "date": "2026-06-01"
@@ -4915,14 +4995,14 @@
             "transaction-encoding"
           ],
           "status": "gap",
-          "summary": "Serialization goes through CSL (via Whisky) and cardano-js-sdk, both gaps in R2; the transaction prototype ends at the donation field.",
+          "summary": "Serialization goes through CSL (via Whisky) and cardano-js-sdk, both gaps in R2; the transaction prototype ends at the donation field. 1.9.2 drops @meshsdk/core-csl and parses transactions with core-cst (cardano-js-sdk) only (PR #868), which still fails on balance intervals.",
           "evidence": [
             {
               "kind": "source",
               "repo": "MeshJS/mesh",
-              "revision": "82cc3da2e58f20d4d7367c8eed4640bc434e828d",
+              "revision": "2e0b8de1f3bb382607d6a1ed8a2f0384794f8a12",
               "path": "packages/mesh-common/src/types/tx-prototype/types.ts",
-              "line": 222,
+              "line": 230,
               "quote": "  donation?: string | null;"
             }
           ]
@@ -4939,8 +5019,18 @@
           "surfaces": [
             "transaction-rules"
           ],
-          "status": "in-progress",
-          "summary": "PR #871, merged on 2026-11-13 and not released (1.9.1 is the latest release), writes the deposit-bearing stake registration and deregistration certificates (types 7 and 8) instead of the deposit-less ones Dijkstra removes.",
+          "status": "released",
+          "summary": "PR #871 writes the deposit-bearing stake registration and deregistration certificates (types 7 and 8) instead of the deposit-less ones Dijkstra removes. It is released in 1.9.2 (npm, 2026-11-28, built from 2e0b8de1, which contains the merge); there is no GitHub release or tag for it. Not run on the devnet.",
+          "releasedIn": {
+            "tag": "1.9.2",
+            "date": "2026-11-28"
+          },
+          "firstReleases": [
+            {
+              "tag": "1.9.2",
+              "date": "2026-11-28"
+            }
+          ],
           "evidence": [
             {
               "kind": "tracker",
@@ -4971,7 +5061,7 @@
       "observed": {
         "branch": "main",
         "revision": "8db7d3ce7cf81eea7a6c6c11bb182f1a5232b0a3",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "@lucid-evolution/wallet@0.4.8",
           "date": "2026-10-29"
@@ -5080,7 +5170,7 @@
       "observed": {
         "branch": "main",
         "revision": "9936de18a1c2a6999ae8a341703b1b0e32c5865d",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "@blaze-cardano/wallet@0.6.3",
           "date": "2026-10-14"
@@ -5231,7 +5321,7 @@
       "observed": {
         "branch": "main",
         "revision": "c3adfb416242ea25a244bfaa1614213eecdc55d9",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v0.14.1",
           "date": "2025-05-21"
@@ -5284,7 +5374,7 @@
       "observed": {
         "branch": "develop",
         "revision": "0adb73357f3eaa6f8359e199b563dbb709f81e0d",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v10.0.1",
           "date": "2026-10-28"
@@ -5345,7 +5435,7 @@
       "observed": {
         "branch": "master",
         "revision": "2c559089e394ea7bc8a9bbde968bcdfb2ef7fac5",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v4.2.0",
           "date": "2026-05-22"
@@ -5394,7 +5484,7 @@
       "observed": {
         "branch": "main",
         "revision": "d93538a264cdf3e74d291598f46daa90d0db57b4",
-        "date": "2026-11-23",
+        "date": "2026-12-01",
         "release": {
           "tag": "v0.12.0",
           "date": "2026-10-14"

@@ -1,0 +1,18 @@
+## 0.8.0-pre8
+# cardano-client-lib 0.8.0-pre8  account addr_test1qrvmdzeh5res6exvfv28jzfxp50w62rkafna3c0ys4qzfkdswtxuh5lylfcugnazyph65c8gx0y6tm7ernxva7yzx49spjtr7t  stake stake_test1uzc89nwt60j05uwyf73zqma2vr5r8jd9alv3enxwlzpr2jc0jvz23
+dup-signer     head 84a3 certs - vkeys 1              OK "4ce0581bc7489f3b14adcf18d8920f60bfa4a42a10c505638c931fc85c734b8d"
+lock-hash2     head 84a3 certs - vkeys 1              OK "7387f13cc48dc59e077238367984c331daee26399611351da4863270585ed622"
+  datums in witness set: 1
+spend-hash2    head 84a7 certs - vkeys 1              OK "aa0e77213382085c27e30c175e60ad3d1d2ae9889c78b11f7c70cdd24c85ac71"
+## 0.7.3
+# cardano-client-lib 0.7.3  account addr_test1qrvmdzeh5res6exvfv28jzfxp50w62rkafna3c0ys4qzfkdswtxuh5lylfcugnazyph65c8gx0y6tm7ernxva7yzx49spjtr7t  stake stake_test1uzc89nwt60j05uwyf73zqma2vr5r8jd9alv3enxwlzpr2jc0jvz23
+dup-signer     head 84a3 certs - vkeys 2              REJECTED(400) {"contents":{"contents":{"contents":"EraMismatch {ledgerEraName = \"Dijkstra\", otherEraName = \"Conway\"}","tag":"TxValidationEraMismatch"},"tag":"TxCmdTxSubmitValidationError"},"tag":"TxSubmitFail"}
+lock-hash2     head 84a3 certs - vkeys 1              OK "f1ef7c9d53a158664d4e42a60dee80f445b569eb12cedbe528276d49484673fd"
+spend-hash2    BUILD-ERROR IllegalStateException: need two outputs with datum hash, have 1
+## 0.7.3 spend-hash2 (after the lock confirmed)
+# cardano-client-lib 0.7.3  account addr_test1qrvmdzeh5res6exvfv28jzfxp50w62rkafna3c0ys4qzfkdswtxuh5lylfcugnazyph65c8gx0y6tm7ernxva7yzx49spjtr7t  stake stake_test1uzc89nwt60j05uwyf73zqma2vr5r8jd9alv3enxwlzpr2jc0jvz23
+spend-hash2    BUILD-ERROR IllegalStateException: need two outputs with datum hash, have 1
+## 0.7.3 second lock (its QuickTx merged the two 10 and 11 ADA outputs of the first lock into one 21 ADA output), then spend-hash2
+lock-hash2     head 84a3 certs - vkeys 1              OK "0eb310c874cd58d5e4bdd4a095e0123a13466a50bafbb23e582d9bb9f4c4630f"
+  datums in witness set: 1
+spend-hash2    head 84a7 certs - vkeys 1              REJECTED(400) {"contents":{"contents":{"contents":{"era":"ShelleyBasedEraDijkstra","error":["LedgerFailure (DijkstraUtxowFailure (ScriptIntegrityHashMismatch Mismatch (RelEQ) {supplied: SJust (SafeHash \"810d77b8f9a03221cb88454819dc99ecc2043160b3739c4f0466e45d6085c04e\"), expected: SJust (SafeHash \"2a9d4631a0c54a95c6632c314a7ddea413e7b87a2c34518124eb339f4f84bf16\")} (SJust \"\\162\\130\\NUL\\NUL\\130\\SOH\\130\\SUB\\NUL\\RS\\132\\128\\SUB/\\175\\b\\NUL\\130\\NUL\\SOH\\130\\SOH\\130\\SUB\\NUL\\RS\\132\\128\\SUB/\\175\\b\\NUL\\217\\SOH\\STX\\129\\a\\161\\STX\\152\\251\\SUB\\NUL\\SOH\\137\\180\\EM\\SOH\\164\\SOH\\SOH\\EM\\ETX\\232\\CAN\\173\\NUL\\SOH\\EM\\ETX\\232\\EM\\234\\&5\\EOT\\SOH\\EM+\\175\\CAN \\SUB…

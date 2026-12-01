@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-11-09",
+  "reviewed": "2026-12-01",
   "method": [
     "Every bump-ready tool was read at its classified revision for era-specific code in shipped paths: fixed era types, exhaustive era cases, era tables and per-era parameter or schema handling.",
     "own-work needs a quoted line that stops before Dijkstra; prepared and generic need the quoted lines that make the era handling Dijkstra-aware or era-generic; undetermined records what a run must settle.",
@@ -47,27 +47,27 @@
     },
     {
       "tool": "bursa",
-      "revision": "cc78a181403974d12beb63dc64901cd944736ad9",
+      "revision": "6e23c5a46fefdf25bf6787718b086aa8e60cce13",
       "eraHandling": "prepared",
       "summary": "Already names the Dijkstra transaction type and decides witness-set tagging with a forward-open comparison; transactions are decoded through gouroboros's era-generic entry points.",
       "evidence": [
         {
           "repo": "blinklabs-io/bursa",
-          "revision": "cc78a181403974d12beb63dc64901cd944736ad9",
+          "revision": "6e23c5a46fefdf25bf6787718b086aa8e60cce13",
           "path": "transaction.go",
           "line": 154,
           "quote": "\treturn txType >= ledger.TxTypeConway"
         },
         {
           "repo": "blinklabs-io/bursa",
-          "revision": "cc78a181403974d12beb63dc64901cd944736ad9",
+          "revision": "6e23c5a46fefdf25bf6787718b086aa8e60cce13",
           "path": "transaction.go",
           "line": 719,
           "quote": "\tcase ledger.TxTypeDijkstra:"
         },
         {
           "repo": "blinklabs-io/bursa",
-          "revision": "cc78a181403974d12beb63dc64901cd944736ad9",
+          "revision": "6e23c5a46fefdf25bf6787718b086aa8e60cce13",
           "path": "transaction.go",
           "line": 182,
           "quote": "\ttxType, err := ledger.DetermineTransactionType(txCbor)"
@@ -76,20 +76,20 @@
     },
     {
       "tool": "cardano-ibc-incubator",
-      "revision": "1e7d67b217b0649e7135e7f90b943307780d770c",
+      "revision": "f74d57595108ecffec9339116f21c526ef072e73",
       "eraHandling": "own-work",
-      "summary": "The light client decodes every block header as a Babbage header and tries only the Conway and Babbage block types, then switches on those two; it needs a Dijkstra case besides the bump. Its Babbage header decoding matches the ten-field header node 11.2.1 emits (devnet check block-shape), which gouroboros accepts from v0.217.0 (block-shape with v0.221.0).",
+      "summary": "The light client decodes every block header as a Babbage header and tries only the Conway and Babbage block types, then switches on those two; it needs a Dijkstra case besides the bump. Its Babbage header decoding matches the ten-field header node 11.2.1 emits (devnet check block-shape), which gouroboros accepts from v0.217.0 (block-shape with v0.224.1).",
       "evidence": [
         {
           "repo": "cardano-foundation/cardano-ibc-incubator",
-          "revision": "1e7d67b217b0649e7135e7f90b943307780d770c",
+          "revision": "f74d57595108ecffec9339116f21c526ef072e73",
           "path": "cosmos/cardano-probabilistic-light-client-core/cardano_block.go",
           "line": 208,
           "quote": "func DecodeLedgerHeader(headerCbor []byte) (decoded *ledger.BabbageBlockHeader, err error) {"
         },
         {
           "repo": "cardano-foundation/cardano-ibc-incubator",
-          "revision": "1e7d67b217b0649e7135e7f90b943307780d770c",
+          "revision": "f74d57595108ecffec9339116f21c526ef072e73",
           "path": "cosmos/cardano-probabilistic-light-client-core/cardano_block.go",
           "line": 248,
           "quote": "\tcase *ledger.ConwayBlock:"
@@ -324,22 +324,22 @@
     },
     {
       "tool": "txtop",
-      "revision": "2373f467a39192c343a318307aab87c1aa9be69a",
+      "revision": "f538cae0003663447acefe49d08f949027327a78",
       "eraHandling": "generic",
-      "summary": "Decodes mempool transactions through gouroboros's era-generic entry points and names no era itself. Its latest release v0.17.0 connects and shows mempool sizes, as released and with gouroboros v0.221.0; that gouroboros still reports ordinary Dijkstra transactions as Conway, so a listed transaction would carry the wrong era (devnet checks tool-upgrades, tx-era-detection).",
+      "summary": "Decodes mempool transactions through gouroboros's era-generic entry points and names no era itself. Its latest release v0.17.0 connects and shows mempool sizes as released; raised to gouroboros v0.221.0 it also lists a Dijkstra payment (devnet check tool-upgrades, 2026-12-01). That gouroboros still reports ordinary Dijkstra transactions as Conway, so a listed transaction carries the wrong era (tx-era-detection). Main pins gouroboros v0.222.0, which v0.17.0 cannot build with unchanged: Connection.Close takes a context from v0.222.0.",
       "evidence": [
         {
           "repo": "blinklabs-io/txtop",
-          "revision": "2373f467a39192c343a318307aab87c1aa9be69a",
+          "revision": "f538cae0003663447acefe49d08f949027327a78",
           "path": "main.go",
-          "line": 1258,
+          "line": 1274,
           "quote": "\ttxType, err := ledger.DetermineTransactionType(raw)"
         },
         {
           "repo": "blinklabs-io/txtop",
-          "revision": "2373f467a39192c343a318307aab87c1aa9be69a",
+          "revision": "f538cae0003663447acefe49d08f949027327a78",
           "path": "main.go",
-          "line": 1262,
+          "line": 1278,
           "quote": "\tltx, err := ledger.NewTransactionFromCbor(txType, raw)"
         }
       ]

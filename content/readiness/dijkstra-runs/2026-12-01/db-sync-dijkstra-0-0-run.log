@@ -1,0 +1,8 @@
+cardano-db-sync 13.8.0.0 - linux-x86_64 - ghc-9.6
+git revision 8b548af13f62785ced9fd1daeb6f1dca6e278447
+node tip: {"epoch":124,"era":"Dijkstra","block":1235,"slot":24904}
+db-sync still running after 240s
+blocks indexed: 1236, highest block_no: 1235, highest slot: 24904
+schema_version: 17 53 6
+decoder failures: 0
+error/exception lines: 0

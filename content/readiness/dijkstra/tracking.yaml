@@ -15,6 +15,11 @@
 #                         Dijkstra gaps, give or take a small remainder named
 #                         in the note; not for one fix among several open gaps.
 #                         Remove it once a stable release has the work.
+#   ready:                optional. Draws the tool as ready (green) on the critical
+#     note: <text>        path although its Dijkstra support is not in an upstream
+#     date: YYYY-MM-DD    release: a decision that downstream tools can build on it
+#                         now, e.g. a fork from a trusted source that passed the
+#                         devnet checks. Say where to get it and what is left.
 #   links:                optional. Issues, PRs or any other https URL.
 #     - url: <url>
 #       note: <text>      optional, shown next to the link
@@ -191,9 +196,13 @@ tools:
       date: 2026-11-27
   pallas:
     unreleased:
-      note: "v1.5.0-rc.3 (release candidate) decodes every Dijkstra encoding of the 11.2.1 devnet behind the unstable feature; open PR #875 moves its definitions to the 11.2 ledger. The newest stable release, v1.4.0, has none of it."
-      date: 2026-11-24
+      note: "The stable v1.5.0 and v1.5.1 releases (2026-11-26 and 2026-11-28) decode every Dijkstra transaction of the 11.2.1 devnet behind the unstable feature, but no Dijkstra block. Block decoding and the 11.2 ledger definitions are in open PRs #875 and #885."
+      date: 2026-12-01
     links:
+      - url: https://github.com/txpipe/pallas/pull/875
+        note: Decode Dijkstra blocks the ledger accepts, on the 11.2 ledger definitions
+      - url: https://github.com/txpipe/pallas/pull/885
+        note: Decode the Dijkstra header of Dijkstranet
       - url: https://github.com/txpipe/pallas/pull/849
         note: Dijkstra era on main behind the unstable feature
       - url: https://github.com/txpipe/pallas/releases/tag/v1.5.0-rc.1
@@ -219,10 +228,17 @@ tools:
       - url: https://github.com/txpipe/pallas/pull/831
       - url: https://github.com/txpipe/pallas/pull/823
   ogmios:
+    ready:
+      note: "Use the IntersectMBO fork (IntersectMBO/ogmios, built at a29c0502): it passed every Ogmios check on the 2026-12-01 devnet run, so downstream tools can build on it until the work is merged into CardanoSolutions/ogmios and released. Left: governance-state queries in Dijkstra."
+      date: 2026-12-01
     unreleased:
-      note: "IntersectMBO fork on the node 11.2 libraries: at 20c383a2 (after PR #41) it returns full Dijkstra transactions, Dijkstra protocol parameters matching the node's, submits and follows the mempool on the 11.2.1 devnet. Left: governance-proposal queries in Dijkstra, and the node's versioned configuration. Not merged upstream."
-      date: 2026-11-24
+      note: "IntersectMBO fork on the node 11.2 libraries: at a29c0502 it returns full Dijkstra transactions and Dijkstra protocol parameters matching the node's, submits, follows the mempool and reads the node's versioned configuration on the 11.2.1 devnet. Its Dijkstra checklist (issue #21) is closed. Left: governance-state queries in Dijkstra. Not merged upstream or released."
+      date: 2026-12-01
     links:
+      - url: https://github.com/IntersectMBO/ogmios/pull/45
+        note: Fork; native-script guard clauses carry their origin, which Kupo needs
+      - url: https://github.com/IntersectMBO/ogmios/pull/42
+        note: Fork; reads the node's versioned configuration, as on our 2026-12-01 devnet rerun
       - url: https://github.com/IntersectMBO/ogmios/pull/41
         note: Fork; Dijkstra protocol parameters, matching the node's on our 2026-11-24 devnet rerun
       - url: https://github.com/IntersectMBO/ogmios/pull/24
@@ -274,6 +290,10 @@ tools:
       - url: https://github.com/IntersectMBO/cardano-cli/pull/1478
   cardano-db-sync:
     links:
+      - url: https://github.com/IntersectMBO/cardano-db-sync/issues/2194
+        note: Checklist of what's left for Dijkstra, from our 2026-11-27 devnet runs; the maintainers point Dijkstra networks at dijkstra-0-0
+      - url: https://github.com/IntersectMBO/cardano-db-sync/tree/dijkstra-0-0
+        note: "The db-sync release for Dijkstra networks (8b548af1), for downstream tools to update on. Passed our 2026-12-01 devnet run apart from guard script hashes and redeemer fees (both on #2194); provisional schema"
       - url: https://github.com/IntersectMBO/cardano-db-sync/releases/tag/13.8.0.0
         note: Release built on node 11.2.0
       - url: https://github.com/IntersectMBO/cardano-db-sync/issues/2115
@@ -369,6 +389,8 @@ tools:
       - url: https://github.com/input-output-hk/cardano-js-sdk/issues/1736
   mithril:
     links:
+      - url: https://github.com/IntersectMBO/mithril/pull/3707
+        note: Deploys a dev-dijkstranet Mithril network; the client still reads blocks with Pallas 1.5.0
       - url: https://github.com/IntersectMBO/mithril/pull/3702
         note: Draft; Dijkstra era support, before Leios
       - url: https://github.com/IntersectMBO/mithril/issues/3673
@@ -391,6 +413,8 @@ tools:
         note: Dijkstra genesis only
   blaze:
     links:
+      - url: https://github.com/butaneprotocol/blaze-cardano/pull/382
+        note: Removes the Maestro provider, which breaks after Dijkstra
       - url: https://github.com/butaneprotocol/blaze-cardano/pull/370
         note: Cardano SDK 0.47.1 with Dijkstra types
       - url: https://github.com/butaneprotocol/blaze-cardano/pull/379
@@ -414,6 +438,16 @@ tools:
       - url: https://github.com/cardano-foundation/cardano-wallet/issues/5408
   yaci-store:
     links:
+      - url: https://github.com/bloxbean/yaci-store/pull/1426
+        note: Index the script hash of a Dijkstra guard redeemer
+      - url: https://github.com/bloxbean/yaci-store/issues/1437
+        note: Index nested transactions (CIP-118)
+      - url: https://github.com/bloxbean/yaci-store/issues/1438
+        note: Direct deposits and account balance intervals (CIP-159)
+      - url: https://github.com/bloxbean/yaci-store/issues/1439
+        note: Guard scripts (CIP-112)
+      - url: https://github.com/bloxbean/yaci-store/issues/1427
+        note: Read Dijkstra genesis parameters on the era transition
       - url: https://github.com/bloxbean/yaci-store/pull/1274
         note: Store Plutus V4 reference scripts
       - url: https://github.com/bloxbean/yaci-store/issues/1273
@@ -422,10 +456,17 @@ tools:
       - url: https://github.com/bloxbean/yaci-store/pull/1299
       - url: https://github.com/bloxbean/yaci-store/tree/next-leios
   kupo:
+    ready:
+      note: "Use the IntersectMBO fork (IntersectMBO/kupo, built at 52a9bfd5): it indexed the whole 2026-12-01 devnet chain, from the node and through the Ogmios fork, so downstream tools can build on it until the work is merged into CardanoSolutions/kupo and released."
+      date: 2026-12-01
     unreleased:
-      note: "IntersectMBO fork on the node 11.2 libraries: at e9ef0be3 (after PR #19) it indexes the whole 11.2.1 devnet chain, sub-transaction outputs and their spends included. Left: connected through Ogmios instead of a node, it still refuses Dijkstra blocks. Not merged upstream."
-      date: 2026-11-24
+      note: "IntersectMBO fork on the node 11.2 libraries: at 52a9bfd5 it indexes the whole 11.2.1 devnet chain, sub-transaction outputs and their spends included, connected to the node or, since PR #28, through the Ogmios fork. Left: merging upstream and releasing."
+      date: 2026-12-01
     links:
+      - url: https://github.com/IntersectMBO/kupo/pull/28
+        note: Fork; indexes Dijkstra sub-transactions through Ogmios, accepted on our 2026-12-01 devnet rerun
+      - url: https://github.com/IntersectMBO/kupo/pull/23
+        note: Fork; reads the node's versioned configuration
       - url: https://github.com/IntersectMBO/kupo/pull/19
         note: Fork; indexes sub-transactions, accepted on our 2026-11-24 devnet rerun
       - url: https://github.com/CardanoSolutions/kupo/compare/master...IntersectMBO:kupo:master
@@ -443,6 +484,7 @@ tools:
   ledgerjs-hw-app-cardano:
     links:
       - url: https://github.com/cardano-foundation/ledgerjs-hw-app-cardano/issues/58
+        note: "v8.2.0 (2026-11-25) rejects transactions with Dijkstra-only fields instead of silently dropping them; the fields themselves are still unsupported, and a pool BLS key is still dropped"
   hydra:
     links:
       - url: https://github.com/cardano-scaling/hydra/issues/2645
@@ -457,7 +499,7 @@ tools:
       - url: https://github.com/MeshJS/mesh/issues/870
         note: Checklist of what's left for Dijkstra
       - url: https://github.com/MeshJS/mesh/pull/871
-        note: Deposit-bearing stake certificates; merged, not released yet
+        note: Deposit-bearing stake certificates; released in 1.9.2 (npm, 2026-11-28)
   cardano-multiplatform-lib-cml:
     links:
       - url: https://github.com/dcSpark/cardano-multiplatform-lib/issues/377
@@ -482,5 +524,17 @@ tools:
         note: "v1.20.0 parses user-supplied transactions with cardano-hw-interop-lib, not CSL. CSL is used only for addresses and key hashes and, for Keystone, native scripts, key derivation and reading the device's vkey witnesses."
   cometa-js:
     unreleased:
-      note: "2.0.0-rc.4 (release candidate) has Dijkstra builders, sub-transactions, PlutusV4 and the new protocol parameters; the pool BLS key is missing."
-      date: 2026-11-24
+      note: "2.0.0-rc.5 (release candidate, on cardano-c 2.0.0-rc.7) has Dijkstra builders, sub-transactions, PlutusV4 and the new protocol parameters; the pool BLS key is missing."
+      date: 2026-12-01
+  evolution-sdk:
+    links:
+      - url: https://github.com/IntersectMBO/evolution-sdk/pull/749
+        note: Removes the Maestro provider, which breaks after Dijkstra
+  whisky:
+    links:
+      - url: https://github.com/sidan-lab/whisky/pull/41
+        note: Removes the Maestro provider, which breaks after Dijkstra
+  amaru:
+    links:
+      - url: https://github.com/pragma-org/amaru/issues/1694
+        note: Dijkstra scope, with one issue per change (CIP-118, CIP-112, CIP-159, PlutusV4 and others)
