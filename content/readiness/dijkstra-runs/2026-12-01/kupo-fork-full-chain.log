@@ -1,0 +1,19 @@
+## direct, flattened legacy configuration
+adv-split: 8 outputs indexed
+conway-legacy-reg: 0 outputs indexed
+conway-metadata: 1 outputs indexed
+conway-payment: 1 outputs indexed
+conway-reg-with-deposit: 1 outputs indexed
+conway-required-signer: 1 outputs indexed
+dijkstra-balance-interval: 1 outputs indexed
+dijkstra-balance-interval-unmet: 0 outputs indexed
+dijkstra-direct-deposit: 1 outputs indexed
+dijkstra-metadata: 1 outputs indexed
+dijkstra-native-guard: 1 outputs indexed
+dijkstra-payment: 1 outputs indexed
+dijkstra-plutusv4-guard: 1 outputs indexed
+dijkstra-plutusv4-reference-script: 1 outputs indexed
+dijkstra-reg-with-deposit: 1 outputs indexed
+dijkstra-sub-transaction: 1 outputs indexed
+split: 10 outputs indexed
+last logged roll-forward slot: 10600

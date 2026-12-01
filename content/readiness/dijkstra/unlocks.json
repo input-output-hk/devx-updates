@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-11-26T19:49:25.510Z",
+ "generatedAt": "2026-12-01T14:16:00.064Z",
  "bumpReady": [
   {
    "tool": "kupo",
@@ -82,6 +82,603 @@
  ],
  "components": [
   {
+   "component": "blockfrost",
+   "unlocks": [
+    {
+     "tool": "blockfrost-cardano-cli",
+     "depth": 1,
+     "path": [
+      "blockfrost",
+      "blockfrost-cardano-cli"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "blockfrost-go",
+     "depth": 1,
+     "path": [
+      "blockfrost",
+      "blockfrost-go"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "blockfrost-js",
+     "depth": 1,
+     "path": [
+      "blockfrost",
+      "blockfrost-js"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "blockfrost-python",
+     "depth": 1,
+     "path": [
+      "blockfrost",
+      "blockfrost-python"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "cardano-ctf",
+     "depth": 1,
+     "path": [
+      "blockfrost",
+      "cardano-ctf"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "cardano-go",
+     "depth": 1,
+     "path": [
+      "blockfrost",
+      "cardano-go"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "cardano-mcp",
+     "depth": 1,
+     "path": [
+      "blockfrost",
+      "cardano-mcp"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "cardano-wallet-interface",
+     "depth": 1,
+     "path": [
+      "blockfrost",
+      "cardano-wallet-interface"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "chrysalis",
+     "depth": 1,
+     "path": [
+      "blockfrost",
+      "chrysalis"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "dab",
+     "depth": 1,
+     "path": [
+      "blockfrost",
+      "dab"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "dexter",
+     "depth": 1,
+     "path": [
+      "blockfrost",
+      "dexter"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "epora-wallet",
+     "depth": 1,
+     "path": [
+      "blockfrost",
+      "epora-wallet"
+     ],
+     "bumps": [
+      "meshjs-mesh-sdk@1.9.1<1.9.2"
+     ]
+    },
+    {
+     "tool": "go-cardano-serialization",
+     "depth": 1,
+     "path": [
+      "blockfrost",
+      "go-cardano-serialization"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "intelliada",
+     "depth": 1,
+     "path": [
+      "blockfrost",
+      "intelliada"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "plutus-halo2-verifier-gen",
+     "depth": 1,
+     "path": [
+      "blockfrost",
+      "plutus-halo2-verifier-gen"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "plutus-pioneer-program",
+     "depth": 1,
+     "path": [
+      "blockfrost",
+      "plutus-pioneer-program"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "sc-tools",
+     "depth": 1,
+     "path": [
+      "blockfrost",
+      "sc-tools"
+     ],
+     "bumps": [
+      "cardano-api@11.0.0.0<11.12.0.0"
+     ]
+    },
+    {
+     "tool": "sundae-sdk",
+     "depth": 1,
+     "path": [
+      "blockfrost",
+      "sundae-sdk"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "use-cardano",
+     "depth": 1,
+     "path": [
+      "blockfrost",
+      "use-cardano"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "zhuli",
+     "depth": 1,
+     "path": [
+      "blockfrost",
+      "zhuli"
+     ],
+     "bumps": []
+    }
+   ],
+   "partial": [
+    {
+     "tool": "apollo",
+     "stillBlockedBy": [
+      "koios"
+     ]
+    },
+    {
+     "tool": "atlas",
+     "stillBlockedBy": [
+      "atlas (own gap)"
+     ]
+    },
+    {
+     "tool": "blaze",
+     "stillBlockedBy": [
+      "blaze (own gap)",
+      "service:maestro"
+     ]
+    },
+    {
+     "tool": "bloxbean-cardano-client-library",
+     "stillBlockedBy": [
+      "bloxbean-cardano-client-library (own gap)",
+      "koios"
+     ]
+    },
+    {
+     "tool": "cardano-client-bindings",
+     "stillBlockedBy": [
+      "bloxbean-cardano-client-library"
+     ]
+    },
+    {
+     "tool": "cardano-dev-wallet",
+     "stillBlockedBy": [
+      "cardano-serialization-lib-csl"
+     ]
+    },
+    {
+     "tool": "cardano-ibc-incubator",
+     "stillBlockedBy": [
+      "gouroboros",
+      "cardano-multiplatform-lib-cml"
+     ]
+    },
+    {
+     "tool": "cardano-js-sdk",
+     "stillBlockedBy": [
+      "ledgerjs-hw-app-cardano"
+     ]
+    },
+    {
+     "tool": "cardano-transaction-lib-ctl",
+     "stillBlockedBy": [
+      "cardano-transaction-lib-ctl (own gap)"
+     ]
+    },
+    {
+     "tool": "cardano-wallet-sdk-dart",
+     "stillBlockedBy": [
+      "cardano-wallet-sdk-dart (own gap)"
+     ]
+    },
+    {
+     "tool": "cometa-js",
+     "stillBlockedBy": [
+      "cometa-js (own gap)",
+      "koios"
+     ]
+    },
+    {
+     "tool": "cquisitor",
+     "stillBlockedBy": [
+      "koios",
+      "cquisitor-lib"
+     ]
+    },
+    {
+     "tool": "cquisitor-lib",
+     "stillBlockedBy": [
+      "cquisitor-lib (own gap)",
+      "cardano-serialization-lib-csl",
+      "koios"
+     ]
+    },
+    {
+     "tool": "evolution-sdk",
+     "stillBlockedBy": [
+      "evolution-sdk (own gap)",
+      "scalus",
+      "koios",
+      "service:maestro"
+     ]
+    },
+    {
+     "tool": "gastronomy",
+     "stillBlockedBy": [
+      "gastronomy (own gap)",
+      "aiken"
+     ]
+    },
+    {
+     "tool": "govtool",
+     "stillBlockedBy": [
+      "koios"
+     ]
+    },
+    {
+     "tool": "hydra",
+     "stillBlockedBy": [
+      "hydra (own gap)"
+     ]
+    },
+    {
+     "tool": "hydra-sdk",
+     "stillBlockedBy": [
+      "cardano-serialization-lib-csl",
+      "whisky"
+     ]
+    },
+    {
+     "tool": "lace",
+     "stillBlockedBy": [
+      "ledgerjs-hw-app-cardano"
+     ]
+    },
+    {
+     "tool": "lucid-evolution",
+     "stillBlockedBy": [
+      "lucid-evolution (own gap)",
+      "scalus",
+      "koios",
+      "cardano-multiplatform-lib-cml"
+     ]
+    },
+    {
+     "tool": "masumi",
+     "stillBlockedBy": [
+      "cardano-serialization-lib-csl"
+     ]
+    },
+    {
+     "tool": "meshjs-mesh-sdk",
+     "stillBlockedBy": [
+      "meshjs-mesh-sdk (own gap)",
+      "cquisitor-lib",
+      "scalus"
+     ]
+    },
+    {
+     "tool": "minswap-sdk",
+     "stillBlockedBy": [
+      "service:maestro"
+     ]
+    },
+    {
+     "tool": "nami",
+     "stillBlockedBy": [
+      "ledgerjs-hw-app-cardano",
+      "cardano-hw-interop-lib",
+      "cardano-multiplatform-lib-cml"
+     ]
+    },
+    {
+     "tool": "odatano",
+     "stillBlockedBy": [
+      "koios"
+     ]
+    },
+    {
+     "tool": "pycardano",
+     "stillBlockedBy": [
+      "pycardano (own gap)"
+     ]
+    },
+    {
+     "tool": "rum",
+     "stillBlockedBy": [
+      "service:maestro"
+     ]
+    },
+    {
+     "tool": "scalus",
+     "stillBlockedBy": [
+      "scalus (own gap)"
+     ]
+    },
+    {
+     "tool": "sutra",
+     "stillBlockedBy": [
+      "koios",
+      "aiken"
+     ]
+    },
+    {
+     "tool": "whisky",
+     "stillBlockedBy": [
+      "whisky (own gap)",
+      "cardano-serialization-lib-csl",
+      "cquisitor-lib",
+      "service:maestro",
+      "aiken"
+     ]
+    }
+   ],
+   "downstream": [],
+   "ownGap": [
+    "era-identity",
+    "transaction-encoding",
+    "protocol-parameters"
+   ]
+  },
+  {
+   "component": "koios",
+   "unlocks": [
+    {
+     "tool": "cardano-web3-js",
+     "depth": 1,
+     "path": [
+      "koios",
+      "cardano-web3-js"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "cf-java-rewards-calculation",
+     "depth": 1,
+     "path": [
+      "koios",
+      "cf-java-rewards-calculation"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "create-evolution-app",
+     "depth": 1,
+     "path": [
+      "koios",
+      "create-evolution-app"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "cscli",
+     "depth": 1,
+     "path": [
+      "koios",
+      "cscli"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "guild-operators-suite",
+     "depth": 1,
+     "path": [
+      "koios",
+      "guild-operators-suite"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "koios-cli",
+     "depth": 1,
+     "path": [
+      "koios",
+      "koios-cli"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "koios-go-client",
+     "depth": 1,
+     "path": [
+      "koios",
+      "koios-go-client"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "koios-java-client",
+     "depth": 1,
+     "path": [
+      "koios",
+      "koios-java-client"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "koios-python",
+     "depth": 1,
+     "path": [
+      "koios",
+      "koios-python"
+     ],
+     "bumps": []
+    }
+   ],
+   "partial": [
+    {
+     "tool": "apollo",
+     "stillBlockedBy": [
+      "blockfrost"
+     ]
+    },
+    {
+     "tool": "bloxbean-cardano-client-library",
+     "stillBlockedBy": [
+      "bloxbean-cardano-client-library (own gap)",
+      "blockfrost"
+     ]
+    },
+    {
+     "tool": "cometa-js",
+     "stillBlockedBy": [
+      "cometa-js (own gap)",
+      "blockfrost"
+     ]
+    },
+    {
+     "tool": "cquisitor",
+     "stillBlockedBy": [
+      "blockfrost",
+      "cquisitor-lib"
+     ]
+    },
+    {
+     "tool": "cquisitor-lib",
+     "stillBlockedBy": [
+      "cquisitor-lib (own gap)",
+      "cardano-serialization-lib-csl",
+      "blockfrost"
+     ]
+    },
+    {
+     "tool": "de-uplc",
+     "stillBlockedBy": [
+      "aiken"
+     ]
+    },
+    {
+     "tool": "de-uplc-web",
+     "stillBlockedBy": [
+      "aiken"
+     ]
+    },
+    {
+     "tool": "evolution-sdk",
+     "stillBlockedBy": [
+      "evolution-sdk (own gap)",
+      "scalus",
+      "blockfrost",
+      "service:maestro"
+     ]
+    },
+    {
+     "tool": "gerolamo",
+     "stillBlockedBy": [
+      "buildooor"
+     ]
+    },
+    {
+     "tool": "govtool",
+     "stillBlockedBy": [
+      "blockfrost"
+     ]
+    },
+    {
+     "tool": "lucid-evolution",
+     "stillBlockedBy": [
+      "lucid-evolution (own gap)",
+      "scalus",
+      "blockfrost",
+      "cardano-multiplatform-lib-cml"
+     ]
+    },
+    {
+     "tool": "nmkr-studio-api",
+     "stillBlockedBy": [
+      "service:maestro"
+     ]
+    },
+    {
+     "tool": "odatano",
+     "stillBlockedBy": [
+      "blockfrost"
+     ]
+    },
+    {
+     "tool": "sutra",
+     "stillBlockedBy": [
+      "blockfrost",
+      "aiken"
+     ]
+    },
+    {
+     "tool": "yoroi",
+     "stillBlockedBy": [
+      "cardano-serialization-lib-csl",
+      "ledgerjs-hw-app-cardano"
+     ]
+    }
+   ],
+   "downstream": [],
+   "ownGap": [
+    "era-identity",
+    "protocol-parameters"
+   ]
+  },
+  {
    "component": "pallas",
    "unlocks": [
     {
@@ -160,118 +757,6 @@
    "ownGap": [
     "era-identity",
     "block-encoding"
-   ]
-  },
-  {
-   "component": "cardano-db-sync",
-   "unlocks": [
-    {
-     "tool": "adapools-xyz",
-     "depth": 1,
-     "path": [
-      "cardano-db-sync",
-      "adapools-xyz"
-     ],
-     "bumps": []
-    },
-    {
-     "tool": "adastat-api",
-     "depth": 1,
-     "path": [
-      "cardano-db-sync",
-      "adastat-api"
-     ],
-     "bumps": []
-    },
-    {
-     "tool": "dandelion-apis",
-     "depth": 1,
-     "path": [
-      "cardano-db-sync",
-      "dandelion-apis"
-     ],
-     "bumps": []
-    },
-    {
-     "tool": "metis",
-     "depth": 1,
-     "path": [
-      "cardano-db-sync",
-      "metis"
-     ],
-     "bumps": []
-    }
-   ],
-   "partial": [
-    {
-     "tool": "blockfrost",
-     "stillBlockedBy": [
-      "blockfrost (own gap)"
-     ]
-    },
-    {
-     "tool": "cardano-graphql",
-     "stillBlockedBy": [
-      "cardano-graphql (own gap)"
-     ]
-    },
-    {
-     "tool": "cardano-js-sdk",
-     "stillBlockedBy": [
-      "blockfrost",
-      "ledgerjs-hw-app-cardano"
-     ]
-    },
-    {
-     "tool": "cardano-rosetta-legacy",
-     "stillBlockedBy": [
-      "cardano-serialization-lib-csl"
-     ]
-    },
-    {
-     "tool": "cardano-web3-js",
-     "stillBlockedBy": [
-      "koios"
-     ]
-    },
-    {
-     "tool": "cf-java-rewards-calculation",
-     "stillBlockedBy": [
-      "koios"
-     ]
-    },
-    {
-     "tool": "govtool",
-     "stillBlockedBy": [
-      "blockfrost",
-      "koios"
-     ]
-    },
-    {
-     "tool": "guild-operators-suite",
-     "stillBlockedBy": [
-      "koios"
-     ]
-    },
-    {
-     "tool": "koios",
-     "stillBlockedBy": [
-      "koios (own gap)"
-     ]
-    },
-    {
-     "tool": "nmkr-studio-api",
-     "stillBlockedBy": [
-      "koios",
-      "service:maestro"
-     ]
-    }
-   ],
-   "downstream": [],
-   "ownGap": [
-    "transaction-encoding",
-    "protocol-parameters",
-    "stake-pool-registration"
    ]
   },
   {
@@ -393,7 +878,6 @@
     {
      "tool": "nmkr-studio-api",
      "stillBlockedBy": [
-      "cardano-db-sync",
       "koios"
      ]
     },
@@ -401,14 +885,6 @@
      "tool": "rum",
      "stillBlockedBy": [
       "blockfrost"
-     ]
-    },
-    {
-     "tool": "sutra",
-     "stillBlockedBy": [
-      "blockfrost",
-      "koios",
-      "aiken"
      ]
     },
     {
@@ -426,36 +902,17 @@
    "ownGap": []
   },
   {
-   "component": "cardano-wallet",
+   "component": "cardano-serialization-lib-csl",
    "unlocks": [
     {
-     "tool": "cardano-wallet-js",
+     "tool": "cardano-rosetta-legacy",
      "depth": 1,
      "path": [
-      "cardano-wallet",
-      "cardano-wallet-js"
+      "cardano-serialization-lib-csl",
+      "cardano-rosetta-legacy"
      ],
      "bumps": []
     },
-    {
-     "tool": "daedalus",
-     "depth": 1,
-     "path": [
-      "cardano-wallet",
-      "daedalus"
-     ],
-     "bumps": []
-    }
-   ],
-   "partial": [],
-   "downstream": [],
-   "ownGap": [
-    "node-to-client-protocol"
-   ]
-  },
-  {
-   "component": "cardano-serialization-lib-csl",
-   "unlocks": [
     {
      "tool": "csl-mobile-bridge",
      "depth": 1,
@@ -471,12 +928,6 @@
      "tool": "cardano-dev-wallet",
      "stillBlockedBy": [
       "blockfrost"
-     ]
-    },
-    {
-     "tool": "cardano-rosetta-legacy",
-     "stillBlockedBy": [
-      "cardano-db-sync"
      ]
     },
     {
@@ -528,6 +979,34 @@
    ]
   },
   {
+   "component": "cardano-wallet",
+   "unlocks": [
+    {
+     "tool": "cardano-wallet-js",
+     "depth": 1,
+     "path": [
+      "cardano-wallet",
+      "cardano-wallet-js"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "daedalus",
+     "depth": 1,
+     "path": [
+      "cardano-wallet",
+      "daedalus"
+     ],
+     "bumps": []
+    }
+   ],
+   "partial": [],
+   "downstream": [],
+   "ownGap": [
+    "node-to-client-protocol"
+   ]
+  },
+  {
    "component": "ledgerjs-hw-app-cardano",
    "unlocks": [],
    "partial": [
@@ -546,7 +1025,6 @@
     {
      "tool": "cardano-js-sdk",
      "stillBlockedBy": [
-      "cardano-db-sync",
       "blockfrost"
      ]
     },
@@ -609,8 +1087,7 @@
      "tool": "sutra",
      "stillBlockedBy": [
       "blockfrost",
-      "koios",
-      "service:maestro"
+      "koios"
      ]
     },
     {
@@ -746,24 +1223,6 @@
    ]
   },
   {
-   "component": "blockfrost",
-   "unlocks": [],
-   "partial": [
-    {
-     "tool": "blockfrost",
-     "stillBlockedBy": [
-      "cardano-db-sync"
-     ]
-    }
-   ],
-   "downstream": [],
-   "ownGap": [
-    "era-identity",
-    "transaction-encoding",
-    "protocol-parameters"
-   ]
-  },
-  {
    "component": "bloxbean-cardano-client-library",
    "unlocks": [],
    "partial": [
@@ -794,23 +1253,6 @@
    "downstream": [],
    "ownGap": [
     "plutus-language",
-    "transaction-encoding"
-   ]
-  },
-  {
-   "component": "cardano-graphql",
-   "unlocks": [],
-   "partial": [
-    {
-     "tool": "cardano-graphql",
-     "stillBlockedBy": [
-      "cardano-db-sync"
-     ]
-    }
-   ],
-   "downstream": [],
-   "ownGap": [
-    "era-identity",
     "transaction-encoding"
    ]
   },
@@ -886,7 +1328,8 @@
     {
      "tool": "cometa-js",
      "stillBlockedBy": [
-      "blockfrost"
+      "blockfrost",
+      "koios"
      ]
     }
    ],
@@ -1005,23 +1448,6 @@
    ]
   },
   {
-   "component": "koios",
-   "unlocks": [],
-   "partial": [
-    {
-     "tool": "koios",
-     "stillBlockedBy": [
-      "cardano-db-sync"
-     ]
-    }
-   ],
-   "downstream": [],
-   "ownGap": [
-    "era-identity",
-    "protocol-parameters"
-   ]
-  },
-  {
    "component": "lucid-evolution",
    "unlocks": [],
    "partial": [
@@ -1049,9 +1475,9 @@
     {
      "tool": "meshjs-mesh-sdk",
      "stillBlockedBy": [
-      "scalus",
-      "whisky",
-      "blockfrost"
+      "blockfrost",
+      "cquisitor-lib",
+      "scalus"
      ]
     }
    ],
@@ -1177,16 +1603,6 @@
  ],
  "fixOrder": [
   {
-   "component": "cardano-db-sync",
-   "added": [
-    "adapools-xyz",
-    "adastat-api",
-    "dandelion-apis",
-    "metis"
-   ],
-   "unlocked": 4
-  },
-  {
    "component": "blockfrost",
    "added": [
     "blockfrost-cardano-cli",
@@ -1210,7 +1626,7 @@
     "use-cardano",
     "zhuli"
    ],
-   "unlocked": 24
+   "unlocked": 20
   },
   {
    "component": "koios",
@@ -1228,7 +1644,7 @@
     "koios-python",
     "odatano"
    ],
-   "unlocked": 36
+   "unlocked": 32
   },
   {
    "component": "service:maestro",
@@ -1240,7 +1656,7 @@
     "nmkr-studio-api",
     "rum"
    ],
-   "unlocked": 42
+   "unlocked": 38
   },
   {
    "component": "pallas",
@@ -1251,7 +1667,7 @@
     "lace-anatomy",
     "mumak"
    ],
-   "unlocked": 47
+   "unlocked": 43
   },
   {
    "component": "cardano-serialization-lib-csl",
@@ -1261,7 +1677,7 @@
     "csl-mobile-bridge",
     "masumi"
    ],
-   "unlocked": 51
+   "unlocked": 47
   },
   {
    "component": "gouroboros",
@@ -1271,7 +1687,7 @@
     "dingo",
     "txtop"
    ],
-   "unlocked": 55
+   "unlocked": 51
   },
   {
    "component": "ledgerjs-hw-app-cardano",
@@ -1281,7 +1697,7 @@
     "lace",
     "yoroi"
    ],
-   "unlocked": 59
+   "unlocked": 55
   },
   {
    "component": "aiken",
@@ -1290,7 +1706,7 @@
     "de-uplc-web",
     "sutra"
    ],
-   "unlocked": 62
+   "unlocked": 58
   },
   {
    "component": "bloxbean-cardano-client-library",
@@ -1298,7 +1714,7 @@
     "cardano-client-bindings",
     "yaci-devkit"
    ],
-   "unlocked": 64
+   "unlocked": 60
   },
   {
    "component": "cardano-wallet",
@@ -1306,35 +1722,35 @@
     "cardano-wallet-js",
     "daedalus"
    ],
-   "unlocked": 66
+   "unlocked": 62
   },
   {
    "component": "cquisitor-lib",
    "added": [
     "cquisitor"
    ],
-   "unlocked": 67
+   "unlocked": 63
   },
   {
    "component": "whisky",
    "added": [
     "hydra-sdk"
    ],
-   "unlocked": 68
+   "unlocked": 64
   },
   {
    "component": "buildooor",
    "added": [
     "gerolamo"
    ],
-   "unlocked": 69
+   "unlocked": 65
   },
   {
    "component": "cardano-hw-interop-lib",
    "added": [
     "cardano-hw-cli"
    ],
-   "unlocked": 70
+   "unlocked": 66
   },
   {
    "component": "cardano-multiplatform-lib-cml",
@@ -1342,21 +1758,21 @@
     "cardano-ibc-incubator",
     "nami"
    ],
-   "unlocked": 72
+   "unlocked": 68
   },
   {
    "component": "scalus",
    "added": [
     "yaci-store"
    ],
-   "unlocked": 73
+   "unlocked": 69
   },
   {
    "component": "julc",
    "added": [
     "yano"
    ],
-   "unlocked": 74
+   "unlocked": 70
   }
  ],
  "blockers": [
@@ -1390,18 +1806,9 @@
   {
    "tool": "adapools-xyz",
    "boundary": false,
-   "blockers": [
-    {
-     "via": "cardano-db-sync",
-     "kind": "upstream-fix",
-     "surfaces": [
-      "transaction-encoding"
-     ]
-    }
-   ],
+   "blockers": [],
    "undetermined": [],
    "cleared": [
-    "cardano-db-sync",
     "meshjs-mesh-sdk"
    ],
    "unread": []
@@ -1409,17 +1816,7 @@
   {
    "tool": "adastat-api",
    "boundary": false,
-   "blockers": [
-    {
-     "via": "cardano-db-sync",
-     "kind": "upstream-fix",
-     "surfaces": [
-      "protocol-parameters",
-      "stake-pool-registration",
-      "transaction-encoding"
-     ]
-    }
-   ],
+   "blockers": [],
    "undetermined": [
     {
      "via": "own",
@@ -1535,7 +1932,6 @@
    "undetermined": [],
    "cleared": [
     "blockfrost",
-    "cardano-db-sync",
     "gouroboros",
     "koios",
     "ogmios"
@@ -1643,15 +2039,6 @@
       "era-identity",
       "transaction-encoding",
       "protocol-parameters"
-     ]
-    },
-    {
-     "via": "cardano-db-sync",
-     "kind": "upstream-fix",
-     "surfaces": [
-      "protocol-parameters",
-      "stake-pool-registration",
-      "transaction-encoding"
      ]
     }
    ],
@@ -1993,24 +2380,6 @@
    "unread": []
   },
   {
-   "tool": "cardano-db-sync",
-   "boundary": true,
-   "blockers": [
-    {
-     "via": "cardano-db-sync",
-     "kind": "own-gap",
-     "surfaces": [
-      "transaction-encoding",
-      "protocol-parameters",
-      "stake-pool-registration"
-     ]
-    }
-   ],
-   "undetermined": [],
-   "cleared": [],
-   "unread": []
-  },
-  {
    "tool": "cardano-dev-wallet",
    "boundary": false,
    "blockers": [
@@ -2068,15 +2437,6 @@
      "kind": "own-gap",
      "surfaces": [
       "era-identity",
-      "transaction-encoding"
-     ]
-    },
-    {
-     "via": "cardano-db-sync",
-     "kind": "upstream-fix",
-     "surfaces": [
-      "protocol-parameters",
-      "stake-pool-registration",
       "transaction-encoding"
      ]
     }
@@ -2174,7 +2534,6 @@
    "cleared": [
     "aiken",
     "blockfrost",
-    "cardano-db-sync",
     "cardano-js-sdk",
     "cardano-multiplatform-lib-cml",
     "cardano-serialization-lib-csl",
@@ -2188,15 +2547,6 @@
    "tool": "cardano-js-sdk",
    "boundary": true,
    "blockers": [
-    {
-     "via": "cardano-db-sync",
-     "kind": "upstream-fix",
-     "surfaces": [
-      "protocol-parameters",
-      "stake-pool-registration",
-      "transaction-encoding"
-     ]
-    },
     {
      "via": "blockfrost",
      "kind": "upstream-fix",
@@ -2338,15 +2688,6 @@
       "stake-pool-registration",
       "transaction-encoding"
      ]
-    },
-    {
-     "via": "cardano-db-sync",
-     "kind": "upstream-fix",
-     "surfaces": [
-      "protocol-parameters",
-      "stake-pool-registration",
-      "transaction-encoding"
-     ]
     }
    ],
    "undetermined": [],
@@ -2426,8 +2767,7 @@
     }
    ],
    "cleared": [
-    "cardano-data-lite",
-    "cardano-db-sync"
+    "cardano-data-lite"
    ],
    "unread": []
   },
@@ -2579,15 +2919,6 @@
      "surfaces": [
       "protocol-parameters"
      ]
-    },
-    {
-     "via": "cardano-db-sync",
-     "kind": "upstream-fix",
-     "surfaces": [
-      "protocol-parameters",
-      "stake-pool-registration",
-      "transaction-encoding"
-     ]
     }
    ],
    "undetermined": [],
@@ -2677,7 +3008,6 @@
    ],
    "undetermined": [],
    "cleared": [
-    "cardano-db-sync",
     "cardano-multiplatform-lib-cml"
    ],
    "unread": []
@@ -2688,7 +3018,6 @@
    "blockers": [],
    "undetermined": [],
    "cleared": [
-    "cardano-db-sync",
     "cardano-serialization-lib-csl"
    ],
    "unread": []
@@ -2708,7 +3037,6 @@
    ],
    "undetermined": [],
    "cleared": [
-    "cardano-db-sync",
     "pycardano"
    ],
    "unread": []
@@ -2717,15 +3045,6 @@
    "tool": "cf-java-rewards-calculation",
    "boundary": false,
    "blockers": [
-    {
-     "via": "cardano-db-sync",
-     "kind": "upstream-fix",
-     "surfaces": [
-      "protocol-parameters",
-      "stake-pool-registration",
-      "transaction-encoding"
-     ]
-    },
     {
      "via": "koios",
      "kind": "upstream-fix",
@@ -2765,7 +3084,6 @@
    "undetermined": [],
    "cleared": [
     "bloxbean-cardano-client-library",
-    "cardano-db-sync",
     "ogmios"
    ],
    "unread": []
@@ -2835,11 +3153,19 @@
       "protocol-parameters",
       "transaction-encoding"
      ]
+    },
+    {
+     "via": "koios",
+     "kind": "upstream-fix",
+     "surfaces": [
+      "protocol-parameters"
+     ]
     }
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost"
+    "blockfrost",
+    "koios"
    ],
    "unread": []
   },
@@ -2929,7 +3255,6 @@
    ],
    "cleared": [
     "blockfrost",
-    "cardano-db-sync",
     "cardano-serialization-lib-csl",
     "koios",
     "ogmios",
@@ -3054,18 +3379,15 @@
   {
    "tool": "dandelion-apis",
    "boundary": false,
-   "blockers": [
+   "blockers": [],
+   "undetermined": [
     {
-     "via": "cardano-db-sync",
-     "kind": "upstream-fix",
+     "via": "own",
      "surfaces": [
-      "protocol-parameters",
-      "stake-pool-registration",
-      "transaction-encoding"
+      "node-configuration"
      ]
     }
    ],
-   "undetermined": [],
    "cleared": [],
    "unread": []
   },
@@ -3124,16 +3446,6 @@
    "unread": []
   },
   {
-   "tool": "devx",
-   "boundary": false,
-   "blockers": [],
-   "undetermined": [],
-   "cleared": [
-    "cardano-db-sync"
-   ],
-   "unread": []
-  },
-  {
    "tool": "dexter",
    "boundary": false,
    "blockers": [
@@ -3166,7 +3478,6 @@
    "undetermined": [],
    "cleared": [
     "blockfrost",
-    "cardano-db-sync",
     "koios",
     "kupo",
     "ogmios"
@@ -3197,7 +3508,6 @@
    "undetermined": [],
    "cleared": [
     "blockfrost",
-    "cardano-db-sync",
     "kupo",
     "mithril",
     "ogmios"
@@ -3237,6 +3547,14 @@
       "protocol-parameters",
       "transaction-encoding"
      ]
+    },
+    {
+     "via": "meshjs-mesh-sdk",
+     "kind": "own-bump",
+     "surfaces": [
+      "transaction-rules"
+     ],
+     "pin": "meshjs-mesh-sdk@1.9.1<1.9.2"
     }
    ],
    "undetermined": [],
@@ -3311,7 +3629,6 @@
    "undetermined": [],
    "cleared": [
     "blockfrost",
-    "cardano-db-sync",
     "koios"
    ],
    "unread": []
@@ -3384,7 +3701,6 @@
    "undetermined": [],
    "cleared": [
     "blockfrost",
-    "cardano-db-sync",
     "koios",
     "mithril",
     "ogmios",
@@ -3443,15 +3759,6 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "cardano-db-sync",
-     "kind": "upstream-fix",
-     "surfaces": [
-      "protocol-parameters",
-      "stake-pool-registration",
-      "transaction-encoding"
-     ]
-    },
-    {
      "via": "blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
@@ -3488,21 +3795,11 @@
      "surfaces": [
       "protocol-parameters"
      ]
-    },
-    {
-     "via": "cardano-db-sync",
-     "kind": "upstream-fix",
-     "surfaces": [
-      "protocol-parameters",
-      "stake-pool-registration",
-      "transaction-encoding"
-     ]
     }
    ],
    "undetermined": [],
    "cleared": [
-    "koios",
-    "ogmios"
+    "koios"
    ],
    "unread": []
   },
@@ -3705,15 +4002,6 @@
       "era-identity",
       "protocol-parameters"
      ]
-    },
-    {
-     "via": "cardano-db-sync",
-     "kind": "upstream-fix",
-     "surfaces": [
-      "protocol-parameters",
-      "stake-pool-registration",
-      "transaction-encoding"
-     ]
     }
    ],
    "undetermined": [],
@@ -3836,7 +4124,6 @@
    ],
    "undetermined": [],
    "cleared": [
-    "cardano-db-sync",
     "ouroboros-consensus"
    ],
    "unread": []
@@ -4162,24 +4449,26 @@
      ]
     },
     {
+     "via": "blockfrost",
+     "kind": "upstream-fix",
+     "surfaces": [
+      "transaction-encoding"
+     ]
+    },
+    {
+     "via": "cquisitor-lib",
+     "kind": "upstream-fix",
+     "surfaces": [
+      "era-identity",
+      "plutus-language",
+      "transaction-encoding"
+     ]
+    },
+    {
      "via": "scalus",
      "kind": "upstream-fix",
      "surfaces": [
       "plutus-script-context",
-      "transaction-encoding"
-     ]
-    },
-    {
-     "via": "whisky",
-     "kind": "upstream-fix",
-     "surfaces": [
-      "transaction-encoding"
-     ]
-    },
-    {
-     "via": "blockfrost",
-     "kind": "upstream-fix",
-     "surfaces": [
       "transaction-encoding"
      ]
     }
@@ -4189,25 +4478,14 @@
     "aiken",
     "blockfrost",
     "kupo",
-    "ogmios",
-    "whisky"
+    "ogmios"
    ],
    "unread": []
   },
   {
    "tool": "metis",
    "boundary": false,
-   "blockers": [
-    {
-     "via": "cardano-db-sync",
-     "kind": "upstream-fix",
-     "surfaces": [
-      "protocol-parameters",
-      "stake-pool-registration",
-      "transaction-encoding"
-     ]
-    }
-   ],
+   "blockers": [],
    "undetermined": [
     {
      "via": "own",
@@ -4297,8 +4575,7 @@
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
-    "cardano-db-sync"
+    "blockfrost"
    ],
    "unread": []
   },
@@ -4400,15 +4677,6 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "cardano-db-sync",
-     "kind": "upstream-fix",
-     "surfaces": [
-      "protocol-parameters",
-      "stake-pool-registration",
-      "transaction-encoding"
-     ]
-    },
-    {
      "via": "koios",
      "kind": "upstream-fix",
      "surfaces": [
@@ -4456,7 +4724,6 @@
    "cleared": [
     "blockfrost",
     "buildooor",
-    "cardano-db-sync",
     "cardano-serialization-lib-csl",
     "koios"
    ],
@@ -4672,8 +4939,7 @@
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
-    "cardano-db-sync"
+    "blockfrost"
    ],
    "unread": []
   },
@@ -4928,15 +5194,6 @@
      ]
     },
     {
-     "via": "service:maestro",
-     "kind": "upstream-fix",
-     "surfaces": [
-      "era-identity",
-      "protocol-parameters",
-      "transaction-encoding"
-     ]
-    },
-    {
      "via": "aiken",
      "kind": "upstream-fix",
      "surfaces": [
@@ -4950,16 +5207,6 @@
     "blockfrost",
     "koios",
     "ogmios"
-   ],
-   "unread": []
-  },
-  {
-   "tool": "toolkit-for-cardano",
-   "boundary": false,
-   "blockers": [],
-   "undetermined": [],
-   "cleared": [
-    "cardano-db-sync"
    ],
    "unread": []
   },
@@ -5174,7 +5421,6 @@
    "cleared": [
     "blockfrost",
     "bloxbean-cardano-client-library",
-    "cardano-db-sync",
     "koios",
     "ogmios"
    ],
@@ -5212,7 +5458,6 @@
    "cleared": [
     "blockfrost",
     "bloxbean-cardano-client-library",
-    "cardano-db-sync",
     "julc",
     "koios",
     "ogmios"

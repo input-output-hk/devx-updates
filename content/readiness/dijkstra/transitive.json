@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-11-23T17:06:13.058Z",
+ "generatedAt": "2026-12-01T13:50:49.730Z",
  "method": [
   "Lockfiles committed at each tool's classified revision (package-lock, npm-shrinkwrap, pnpm-lock, yarn.lock, bun.lock, Cargo.lock, go.sum, poetry.lock, uv.lock, gradle.lockfile, packages.lock.json; test, example and vendored paths excluded) are read for packages of boundary components.",
   "A component the tool already declares in a manifest is not repeated. npm lockfile entries marked dev are skipped; other formats do not mark development-only packages, so the lead decision settles whether shipped code reaches the component.",
@@ -18,7 +18,7 @@
   },
   {
    "tool": "amaru",
-   "revision": "1390962de4797af3f399f3c733daebecf1f3d951",
+   "revision": "d703b8aaafb76a4b0e501260a004251b5f21c8a9",
    "component": "aiken",
    "package": "uplc",
    "path": "crates/amaru/Cargo.lock",
@@ -45,7 +45,7 @@
   },
   {
    "tool": "bursa",
-   "revision": "cc78a181403974d12beb63dc64901cd944736ad9",
+   "revision": "6e23c5a46fefdf25bf6787718b086aa8e60cce13",
    "component": "cardano-hw-interop-lib",
    "package": "cardano-hw-interop-lib",
    "path": "ui/web/package-lock.json",
@@ -54,7 +54,7 @@
   },
   {
    "tool": "bursa",
-   "revision": "cc78a181403974d12beb63dc64901cd944736ad9",
+   "revision": "6e23c5a46fefdf25bf6787718b086aa8e60cce13",
    "component": "cardano-serialization-lib-csl",
    "package": "@emurgo/cardano-serialization-lib-browser",
    "path": "ui/web/package-lock.json",
@@ -63,7 +63,7 @@
   },
   {
    "tool": "cardano-ibc-incubator",
-   "revision": "1e7d67b217b0649e7135e7f90b943307780d770c",
+   "revision": "f74d57595108ecffec9339116f21c526ef072e73",
    "component": "cardano-js-sdk",
    "package": "@cardano-sdk/crypto",
    "path": "cardano/gateway/package-lock.json",
@@ -108,7 +108,7 @@
   },
   {
    "tool": "daedalus",
-   "revision": "18e0288d940bfa2e1c9b4b7e3f3bdbef24cfb727",
+   "revision": "8a50fb5f8d33aa402db85e78496ebf7237d94630",
    "component": "cardano-serialization-lib-csl",
    "package": "@emurgo/cardano-serialization-lib-browser",
    "path": "yarn.lock",
@@ -144,11 +144,11 @@
   },
   {
    "tool": "hydra-sdk",
-   "revision": "b3aac416ab9932efecac841435ab71a34d324274",
+   "revision": "59e8af596bf1a8cda18a75fcfd7537614a51f58b",
    "component": "whisky",
    "package": "whisky-evaluator",
    "path": "pnpm-lock.yaml",
-   "line": 15180,
+   "line": 15290,
    "quote": "whisky-evaluator@0.1.1:"
   },
   {
@@ -180,11 +180,11 @@
   },
   {
    "tool": "masumi",
-   "revision": "a68ebbe9f8879c08e9143d53d0c884db7ec0af3f",
+   "revision": "19fcefbe9970ebdfe2e7382f3e5ad767c4d1cce5",
    "component": "blaze",
    "package": "@blaze-cardano/core",
    "path": "pnpm-lock.yaml",
-   "line": 837,
+   "line": 798,
    "quote": "'@blaze-cardano/core@0.8.0':"
   },
   {
@@ -216,7 +216,7 @@
   },
   {
    "tool": "odatano",
-   "revision": "2e57b9dfbbcae8ae7e4c5f26a0560357c6976175",
+   "revision": "37b400c012d2c81d58c1ffee37760f6fe780d487",
    "component": "cardano-serialization-lib-csl",
    "package": "@emurgo/cardano-serialization-lib-nodejs",
    "path": "package-lock.json",
@@ -234,7 +234,7 @@
   },
   {
    "tool": "sutra",
-   "revision": "89d9a4cfd0f2f39e0f627a17818e0ac2a382d604",
+   "revision": "8b70d87a2269a53b99cf05414863d5db0693f076",
    "component": "aiken",
    "package": "uplc",
    "path": "native/sutra_uplc/Cargo.lock",

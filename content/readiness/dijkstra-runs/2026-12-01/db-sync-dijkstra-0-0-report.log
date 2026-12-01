@@ -1,0 +1,50 @@
+scripttype enum: multisig,timelock,plutusV1,plutusV2,plutusV3,plutusV4
+## every submitted transaction
+conway-legacy-reg                    4eb50fcbb37bfe02 MISSING
+conway-metadata                      3ff6b9d655453b85 indexed
+conway-payment                       d8f2a299bd57b033 indexed
+conway-reg-with-deposit              1cd8a80d258b201a indexed
+conway-required-signer               ab732978d8c85c45 indexed
+dijkstra-metadata                    c3e59df0835739bd indexed
+dijkstra-payment                     abce17f686b2a356 indexed
+dijkstra-reg-with-deposit            7716fb5838431781 indexed
+split                                6fa61b6956ef105c indexed
+dijkstra-balance-interval            0ee2261a876b1e53 indexed
+dijkstra-direct-deposit              7700d0999b67f5db indexed
+dijkstra-native-guard                d6cce6188bf306e8 indexed
+dijkstra-plutusv4-guard              70e2b938d4f75774 indexed
+dijkstra-plutusv4-reference-script   133f19b5cfaab150 indexed
+dijkstra-sub-transaction             9029966bb62f50d5 indexed
+split                                e006eb5c2732d9ba indexed
+spend-subtx-output                   50f6ec594ed4cf1f indexed
+(sub-transaction itself)             4bc463170c1f572a indexed
+## sub-transaction
+node: split#1 unspent? false; sub#0 unspent? false
+db-sync: tx_in rows of top-level tx: 1, tx_out rows: 1
+db-sync: split#1 consumed by any tx_in? t
+db-sync: sub-transaction parent is the top-level tx? t; its tx_in rows: 1, tx_out rows: 1
+db-sync: split#1 consumed by the sub-transaction? t; sub#0 consumed by spend-subtx-output? t
+## direct deposit
+node: stake_test1ur2x3z76x8z3vx2fe3fvqu5xfa2dwc5uj0xw0xhyml74r9cmp3js3 rewardAccountBalance 2000000
+db-sync: tx out_sum/fee/deposit 47700000 300000 0; inputs 50000000
+db-sync: tables with a deposit/direct column: direct_deposit
+db-sync: direct_deposit rows of the tx: stake_test1ur2x3z76x8z3vx2fe3fvqu5xfa2dwc5uj0xw0xhyml74r9cmp3js3 2000000
+## PlutusV4 reference script and guards
+db-sync script rows by type: plutusV4=1 plutusV3=1 timelock=1
+db-sync timelock scripts with JSON: 1 of 1
+db-sync redeemers of plutusv4-guard tx: guard script_hash=NULL mem=20000
+redeemer purpose enum: spend,mint,cert,reward,vote,propose,guard
+db-sync tx_guard rows of native-guard tx: index=0 credential=6d63364b8ae1f4469abb3a1434b13834a8f21088f5bcdf305311f71f has_script=true
+db-sync tx_guard rows of plutusv4-guard tx: index=0 credential=31a78786b5989dc6fd2d4ab15b297069e94106ecacceb8eb29e1b681 has_script=true
+db-sync tx_required_guard rows (all txs): 0
+## account balance interval
+db-sync rows of balance-interval tx: stake_test1ur2x3z76x8z3vx2fe3fvqu5xfa2dwc5uj0xw0xhyml74r9cmp3js3 starting=false lower=1 upper=NULL exact=NULL
+## pool BLS key (pool-bls.sh) and Leios certificates (none on this chain)
+pool_update.bls_key: column present, non-null rows: 1
+dijkstra-pool-bls                    4d2c4582100e296a indexed
+db-sync pool_update of the tx: bls_key matches node: true, bls_key_pop matches node: true
+leios_cert rows: 0, blocks with has_leios_cert: 0
+## protocol parameters
+node protocolVersion: {"major":12,"minor":0}; db-sync latest epoch_param: 124 12 0
+node's new Dijkstra parameter fields: 24; stored with the node's value: 24; wrong or missing: none
+PlutusV4 cost model in epoch_param: true

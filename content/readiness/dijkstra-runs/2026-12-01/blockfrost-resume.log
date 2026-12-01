@@ -1,0 +1,4 @@
+db-sync stopped at block 169
+ALTER TYPE
+node tip: {"block":986}
+db-sync exited; highest block indexed: 621

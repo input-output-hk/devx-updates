@@ -1,0 +1,41 @@
+Transaction successfully submitted. Transaction hash is:
+## dijkstra-direct-deposit (build-raw)
+envelope: Tx DijkstraEra 83a4
+Transaction successfully submitted. Transaction hash is:
+{"txhash":"7700d0999b67f5dbfbed454ac4f37e89544592864e518274315611dfe1843640"}
+
+balance before inclusion: 0
+account after deposit: {"address":"stake_test1ur2x3z76x8z3vx2fe3fvqu5xfa2dwc5uj0xw0xhyml74r9cmp3js3","govActionDeposits":{},"rewardAccountBalance":2000000,"stakeRegistrationDeposit":400000}
+
+## dijkstra-sub-transaction (sub-transaction build-raw, embedded)
+sub-transaction: Witnessed SubTx DijkstraEra 83a2
+envelope: Tx DijkstraEra 83a4
+Transaction successfully submitted. Transaction hash is:
+{"txhash":"9029966bb62f50d52459838891da604de4f5c4d669bdee724730049d6dfae36d"}
+
+## dijkstra-plutusv4-reference-script (build-raw)
+envelope: Tx DijkstraEra 83a3
+Transaction successfully submitted. Transaction hash is:
+{"txhash":"133f19b5cfaab1502e324ba15b312c2bea173d620f35cf9fd8264240891b8889"}
+
+## dijkstra-native-guard (build-raw)
+envelope: Tx DijkstraEra 83a4
+Transaction successfully submitted. Transaction hash is:
+{"txhash":"d6cce6188bf306e8d3765baca192c760495629ff56398c2a224de49da384b1ef"}
+
+## dijkstra-plutusv4-guard (build-raw)
+envelope: Tx DijkstraEra 83a6
+Transaction successfully submitted. Transaction hash is:
+{"txhash":"70e2b938d4f757740922bb6c89579c1fdb324af918118db26fe8ba716470682a"}
+
+## dijkstra-balance-interval (build-raw)
+envelope: Tx DijkstraEra 83a4
+Transaction successfully submitted. Transaction hash is:
+{"txhash":"0ee2261a876b1e53241fd91e6ee6977e627dc2299838087e324c21c33135a1a7"}
+
+## dijkstra-balance-interval-unmet (build-raw, expected rejection)
+envelope: Tx DijkstraEra 83a4
+Command failed: transaction submit
+Error: Error while submitting tx: ShelleyTxValidationError ShelleyBasedEraDijkstra (DijkstraApplyTxError (LedgerFailure (DijkstraEntitiesFailure (BalancesOutsideAccountBalanceIntervals (NonEmptyMap (fromList [(AccountAddress {aaNetworkId = Testnet, aaId = AccountId {unAccountId = KeyHashObj (KeyHash {unKeyHash = "d4688bda31c5161949cc52c072864f54d7629c93cce79ae4dffd5197"})}},(Coin 2000000,AccountBalanceLowerBound (Coin 1000000000000)))])))) :| []))
+
+

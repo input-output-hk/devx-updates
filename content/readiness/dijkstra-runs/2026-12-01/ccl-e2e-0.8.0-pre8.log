@@ -1,0 +1,9 @@
+# cardano-client-lib 0.8.0-pre8  account addr_test1qrvmdzeh5res6exvfv28jzfxp50w62rkafna3c0ys4qzfkdswtxuh5lylfcugnazyph65c8gx0y6tm7ernxva7yzx49spjtr7t  stake stake_test1uzc89nwt60j05uwyf73zqma2vr5r8jd9alv3enxwlzpr2jc0jvz23
+pay            head 84a3 certs - vkeys 1              OK "85f96ad06a295c97ef8bb90808ca390906320b8465d64c5676daf75d08e6b977"
+meta           head 84a4 certs - vkeys 1              OK "224d035c8d6daf00c34789cfc145c8ee0788ba0cc63784fc48aad00baa751b57"
+reg-legacy     head 84a4 certs StakeRegistration vkeys 1 REJECTED(400) {"contents":{"contents":{"contents":"EraMismatch {ledgerEraName = \"Dijkstra\", otherEraName = \"Conway\"}","tag":"TxValidationEraMismatch"},"tag":"TxCmdTxSubmitValidationError"},"tag":"TxSubmitFail"}
+reg-new        head 84a4 certs RegCert vkeys 2        OK "30449257c0a5a4db43655f9fb189ed0313120afd28701cb39741824e5cc47cad"
+lock-v3        head 84a3 certs - vkeys 1              OK "17fa84abd80340e24fe79390fbf7466b7e8151cf8c77fa9ef966ec3e72479bd2"
+spend-v3       head 84a7 certs - vkeys 1              OK "41563faef0ca2de65483c55c448dc2eb7146570d05215d9ea33839769581f5c5"
+dereg-legacy   head 84a4 certs StakeDeregistration vkeys 2 REJECTED(400) {"contents":{"contents":{"contents":"EraMismatch {ledgerEraName = \"Dijkstra\", otherEraName = \"Conway\"}","tag":"TxValidationEraMismatch"},"tag":"TxCmdTxSubmitValidationError"},"tag":"TxSubmitFail"}
+dereg-new      head 84a4 certs UnregCert vkeys 2      OK "27f54713483c693fb13b3b9330ed29191d7e8951043e586440c76f2d665bc531"

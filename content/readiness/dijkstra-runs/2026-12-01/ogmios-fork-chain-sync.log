@@ -1,0 +1,26 @@
+## flattened legacy configuration
+tip slot 8552
+blocks per era {"conway":25,"dijkstra":407}
+chain sync reached the tip
+tx adv-split: dijkstra block 169; fields fee,id,inputs,outputs,signatories,spends
+tx conway-legacy-reg: not on chain
+tx conway-metadata: dijkstra block 134; fields fee,id,inputs,metadata,outputs,signatories,spends
+tx conway-payment: dijkstra block 134; fields fee,id,inputs,outputs,signatories,spends
+tx conway-reg-with-deposit: dijkstra block 134; fields certificates,fee,id,inputs,outputs,signatories,spends
+tx conway-required-signer: dijkstra block 134; fields fee,guards,id,inputs,outputs,requiredExtraSignatories,signatories,spends
+tx dijkstra-balance-interval: dijkstra block 172; fields accountBalanceIntervals,fee,id,inputs,outputs,signatories,spends
+tx dijkstra-balance-interval-unmet: not on chain
+tx dijkstra-direct-deposit: dijkstra block 170; fields credits,fee,id,inputs,outputs,signatories,spends
+tx dijkstra-metadata: dijkstra block 134; fields fee,id,inputs,metadata,outputs,signatories,spends
+tx dijkstra-native-guard: dijkstra block 171; fields fee,guards,id,inputs,outputs,scripts,signatories,spends
+tx dijkstra-payment: dijkstra block 134; fields fee,id,inputs,outputs,signatories,spends
+tx dijkstra-plutusv4-guard: dijkstra block 172; fields collaterals,fee,guards,id,inputs,outputs,redeemers,scriptIntegrityHash,scripts,signatories,spends
+tx dijkstra-plutusv4-reference-script: dijkstra block 171; fields fee,id,inputs,outputs,signatories,spends
+tx dijkstra-reg-with-deposit: dijkstra block 134; fields certificates,fee,id,inputs,outputs,signatories,spends
+tx dijkstra-sub-transaction: dijkstra block 171; fields fee,id,inputs,outputs,signatories,spends,subTransactions
+tx split: dijkstra block 133; fields fee,id,inputs,outputs,signatories,spends
+queryLedgerState/eraSummaries: ok [{"start":{"time":{"seconds":0},"slot":0,"epoch":0},"end":{"time":{"seconds":0},"slot":0,"epoch":0},"parameters":{"epochLength":50,"slotLength":{"milliseconds":
+queryLedgerState/protocolParameters: ok {"minFeeCoefficient":1,"minFeeConstant":{"ada":{"lovelace":0}},"minFeeReferenceScripts":{"base":15,"range":25600,"multiplier":1.2},"maxBlockBodySize":{"bytes":6
+queryLedgerState/epoch: ok 42
+queryLedgerState/tip: ok {"slot":8552,"id":"73122e21772c99f8b425e1988e76073be0824bbcb99deab6b50e1c2b9374e2aa"}
+queryNetwork/genesisConfiguration: ok {"era":"shelley","startTime":"2026-12-01T12:55:07.493236885Z","networkMagic":42,"network":"testnet","activeSlotsCoefficient":"1/20","securityParameter":5,"epoch

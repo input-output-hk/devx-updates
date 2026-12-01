@@ -37,7 +37,7 @@ test("each tool touching a changed surface gets one hardfork state, most reached
   }
   const node = by.get("cardano-node")!;
   assert.ok(node.reachedBy.includes("meshjs-mesh-sdk") && !node.dependents.includes("meshjs-mesh-sdk"), "reached through the tools it uses");
-  assert.equal(by.get("cardano-db-sync")?.state, "breaks", "a confirmed own gap breaks");
+  assert.equal(by.get("blockfrost")?.state, "breaks", "a confirmed own gap breaks");
   assert.deepEqual(states.filter((s) => s.state === "target-component").map((s) => s.tool).sort(),
     ["cardano-cli", "cardano-node", "cardano-submit-api", "cardano-testnet"], "only the four reference components receive the target label");
   assert.equal(by.get("plutus-plutus-core")?.state, "ready", "released support with nothing open is ready");
@@ -46,7 +46,7 @@ test("each tool touching a changed surface gets one hardfork state, most reached
   const whisky = by.get("whisky")!;
   assert.ok(whisky.tags.some((t) => t.label === "Move off maestro") && !whisky.blockedBy.some((b) => b.id.includes("maestro")), "a deprecated provider is a tag, not a blocker");
   for (const s of states.filter((s) => s.state === "breaks")) assert.ok(s.blockedBy.length || s.tags.length, `${s.tool}: a break says why in chips`);
-  assert.ok(by.get("blockfrost")!.blockedBy.some((b) => b.id === "cardano-db-sync" && b.href === "/map/readiness/cardano-db-sync"), "blockers link to their page");
+  assert.ok(by.get("oura")!.blockedBy.some((b) => b.id === "pallas" && b.href === "/map/readiness/pallas"), "blockers link to their page");
   for (const s of states.filter((s) => s.state === "unverified")) assert.ok(!site.unlocks.blockers.find((b) => b.tool === s.tool)?.blockers.length, `${s.tool} has no confirmed blocker`);
   const pick = (list: typeof states, ids: string[]) => list.map((s) => s.tool).filter((t) => ids.includes(t));
   assert.deepEqual(pick(states, ["amaru", "mithril", "pallas"]), ["pallas", "mithril", "amaru"], "equal reach falls back to direct dependents");

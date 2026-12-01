@@ -1,0 +1,47 @@
+Transaction successfully submitted. Transaction hash is:
+## conway-payment (conway build-raw)
+envelope: Tx ConwayEra 84a3
+Transaction successfully submitted. Transaction hash is:
+{"txhash":"d8f2a299bd57b0335ef5db10f8e7fd37c78e8a93ad2ea0d5cd0e3f329192c498"}
+
+## conway-legacy-reg (conway build-raw)
+envelope: Tx ConwayEra 84a4
+Command failed: transaction submit
+Error: The era of the node and the tx do not match. The node is running in the Dijkstra era, but the transaction is for the Conway era.
+
+
+## conway-reg-with-deposit (conway build-raw)
+envelope: Tx ConwayEra 84a4
+Transaction successfully submitted. Transaction hash is:
+{"txhash":"1cd8a80d258b201a93b6f74c94f2a78e64e4fb3d36e9c3a16b8e163da4ec94b6"}
+
+## conway-required-signer (conway build-raw)
+envelope: Tx ConwayEra 84a4
+Transaction successfully submitted. Transaction hash is:
+{"txhash":"ab732978d8c85c454f2c961be8539fe0cf97fe9789ed930f6ef51372a037adfe"}
+
+## conway-metadata (conway build-raw)
+envelope: Tx ConwayEra 84a4
+Transaction successfully submitted. Transaction hash is:
+{"txhash":"3ff6b9d655453b8548eb27da698525d7bb1d34aabe5bb566cebf6c4377ff60ce"}
+
+## dijkstra-payment (dijkstra build-raw)
+envelope: Tx DijkstraEra 83a3
+Transaction successfully submitted. Transaction hash is:
+{"txhash":"abce17f686b2a356608bca0b85b1ed36495523a49a5b5aadd32e7cf94e0e4c2e"}
+
+## dijkstra-legacy-reg (dijkstra build-raw)
+Command failed: transaction build-raw
+Error: /tmp/dijkstra-11.2.1/work/tx/kd0.cert: TextEnvelope decode error: DecoderErrorDeserialiseFailure "DijkstraTxCert DijkstraEra" (DeserialiseFailure 2 "Certificates without deposits are no longer supported")
+CallStack (from HasCallStack):
+
+## dijkstra-reg-with-deposit (dijkstra build-raw)
+envelope: Tx DijkstraEra 83a4
+Transaction successfully submitted. Transaction hash is:
+{"txhash":"7716fb58384317818dc84ebf52b8a85298da94f19fcf5a1dc7e4459aa7d39022"}
+
+## dijkstra-metadata (dijkstra build-raw)
+envelope: Tx DijkstraEra 83a4
+Transaction successfully submitted. Transaction hash is:
+{"txhash":"c3e59df0835739bdae3c4f26c8f9591f819ec1f0942763769955bab11bb656a1"}
+

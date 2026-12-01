@@ -1,6 +1,6 @@
 # Dependency mapping and hardfork readiness
 
-State of the repository on 2026-11-23 (target node 11.2.1).
+State of the repository on 2026-12-01 (target node 11.2.1).
 
 This repository finds the catalog tools that stop working after the Dijkstra
 hard fork (protocol version 12, cardano-node 11.2), explains why from quoted
@@ -28,19 +28,19 @@ The register formats and findings are in
 | Area | File | State |
 | --- | --- | --- |
 | Changes | `changes.json` | 20 changes and 2 unchanged areas; 74 change citations, re-read at the 11.2.1 revisions |
-| Boundary | `boundary.json` | 61 components, 281 evidence items; 44 gap, 3 no-evidence, 10 in-progress, 4 released |
-| Classification | `classification.json` | 268 tools: 227 scanned, 41 without public source; 62 revisions changed |
+| Boundary | `boundary.json` | 61 components, 298 evidence items; 42 gap, 3 no-evidence, 11 in-progress, 5 released |
+| Classification | `classification.json` | 268 tools: 227 scanned, 41 without public source; 47 revisions changed since 2026-11-27 |
 | Transitive links | `transitive.json` | 27 lockfile-only component links in 26 tools |
-| Leads | `leads.json` | 730 entries, 1,631 surface decisions (586 confirmed, 1,004 not reached, 41 undetermined); none unreviewed, stale or orphaned |
-| Unlocks | `unlocks.json` | 18 fixes unlock 74 tools; Marlowe, Marconi, Midgard, Ogmios and Kupo are bump-ready by pin comparison |
+| Leads | `leads.json` | 696 entries, 1,531 surface decisions (550 confirmed, 939 not reached, 42 undetermined); none unreviewed, stale or orphaned |
+| Unlocks | `unlocks.json` | 17 fixes unlock 70 tools (db-sync left the order, released in dijkstra-0-0); Marlowe, Marconi, Midgard, Ogmios and Kupo are bump-ready by pin comparison |
 | Upgrades | `upgrades.json` | 13 readings: 8 own-work, 3 prepared, 2 generic |
-| Devnet | `devnet.json` | 22 checks, 59 results, 25 failing (node 11.2.1, 2026-11-23; Ogmios and Kupo forks rerun 2026-11-24, @laceio/cardano 2026-11-25) |
-| Site | `/map/dijkstra` | 207 tools: 103 break, 11 in progress, 4 ready, 4 target components, 50 not verified, 35 dismissed |
+| Devnet | `devnet.json` | 24 checks, 58 results, 24 failing (node 11.2.1, every check rerun on a fresh chain on 2026-12-01) |
+| Site | `/map/dijkstra` | 207 tools: 99 break, 11 in progress, 4 ready, 4 target components, 54 not verified, 35 dismissed; on the critical path db-sync, Ogmios and Kupo are green |
 | History | `/map/dijkstra/history` | Ten tool-state changes; of 30 same-version runtime results, 29 matched and one changed because new cases were added (@cardano-sdk/core 0.47.1 on balance intervals) |
 | Dependency graph | `data/readiness/` | Existing 55 native profiles retained and replayed; broad native collection remains paused |
 
 Prior complete assessments are checksummed under `content/readiness/dijkstra-history/`; the last 11.2.0 one is
-`2026-11-11-node-11.2.0/`. New raw evidence is under `content/readiness/dijkstra-runs/2026-11-23/`. New versions and checks appear separately
+`2026-11-27-node-11.2.1/`. New raw evidence is under `content/readiness/dijkstra-runs/2026-12-01/`. New versions and checks appear separately
 in the runtime comparison; lower counts or changed classification alone do not establish a fix.
 
 ## Target
@@ -241,24 +241,25 @@ listed prerequisites first:
 
 | Step | Fix | Tools unlocked (running total) |
 | --- | --- | --- |
-| 1 | cardano-db-sync | 4 |
-| 2 | blockfrost | 24 |
-| 3 | koios | 36 |
-| 4 | Move off Maestro | 42 |
-| 5 | pallas | 47 |
-| 6 | cardano-serialization-lib-csl | 51 |
-| 7 | gouroboros | 55 |
-| 8 | ledgerjs-hw-app-cardano | 59 |
-| 9 | aiken | 62 |
-| 10 | bloxbean-cardano-client-library | 64 |
-| 11 | cardano-wallet | 66 |
-| 12 | cquisitor-lib | 67 |
-| 13 | whisky | 68 |
-| 14 | buildooor | 69 |
-| 15 | cardano-hw-interop-lib | 70 |
-| 16 | cardano-multiplatform-lib-cml | 72 |
-| 17 | scalus | 73 |
-| 18 | julc | 74 |
+| 1 | blockfrost | 20 |
+| 2 | koios | 32 |
+| 3 | Move off Maestro | 38 |
+| 4 | pallas | 43 |
+| 5 | cardano-serialization-lib-csl | 47 |
+| 6 | gouroboros | 51 |
+| 7 | ledgerjs-hw-app-cardano | 55 |
+| 8 | aiken | 58 |
+| 9 | bloxbean-cardano-client-library | 60 |
+| 10 | cardano-wallet | 62 |
+| 11 | cquisitor-lib | 63 |
+| 12 | whisky | 64 |
+| 13 | buildooor | 65 |
+| 14 | cardano-hw-interop-lib | 66 |
+| 15 | cardano-multiplatform-lib-cml | 68 |
+| 16 | scalus | 69 |
+| 17 | julc | 70 |
+
+db-sync was step 1 until 2026-12-01; its dijkstra-0-0 release now counts as the fix Blockfrost and Koios wait on.
 
 Marlowe, Marconi and Midgard (cardano-api; the current target API is 11.12.0.0) and Ogmios and Kupo (ouroboros-consensus 5.4.0.0) have a released upstream fix by the pin comparison. This is not a new dependency solve.
 `upgrades.json` records, from quoted shipped code, whether each bump-ready
@@ -268,36 +269,39 @@ each pin moves (most cross a breaking release).
 ### Devnet verification (R4)
 
 Node 11.2.1 runs a one-pool devnet that enters Dijkstra at epoch 2. Two governance hard forks raise the
-protocol version from 10 to 12 before the transaction matrix. The 2026-11-23 run uses CLI 11.7.0.0.
-Full logs, 32 transaction encodings (including direct deposits, a sub-transaction, guards, balance intervals and
-PlutusV4), 336 Dijkstra blocks, a Conway positive control and resolved build inputs are retained under
-`content/readiness/dijkstra-runs/2026-11-23/`; the recipe is in `scripts/readiness/devnet/`. Results are specific to the
-named version and capability; the 11.2.0 runs are in the archived assessments.
+protocol version from 10 to 12 before the transaction matrix. The 2026-12-01 run reran every check on a fresh chain with
+CLI 11.7.0.0 and the same 32 transaction encodings as 2026-11-23 (direct deposits, a sub-transaction, guards, balance
+intervals and PlutusV4), against the newest release of each component. Logs, 192 Dijkstra blocks, a Conway positive
+control and resolved build inputs are retained under `content/readiness/dijkstra-runs/2026-12-01/`; the recipe is in
+`scripts/readiness/devnet/`. Results are specific to the named version and capability; earlier runs are in the archived
+assessments.
 
 | Check | Result |
 | --- | --- |
 | `fork-to-pv12` | Dijkstra PV12; 54 protocol parameters. |
-| `n2c-handshake` | Only V23 accepted; gouroboros v0.221.0, Ogmios v7.0.0, Kupo v2.12 and db-sync 13.8.0.0 connect. |
-| `cross-era-submission` | Unchanged: Conway payment, deposit registration, key-hash signer and metadata accepted; deposit-less registration rejected. Dijkstra payment, deposit registration and metadata accepted. |
-| `advanced-transactions` | A direct deposit, a sub-transaction, a PlutusV4 reference script, a native guard, a PlutusV4 guard (its script ran) and a balance interval are accepted; an unmet interval is rejected. |
-| `block-shape` | Ten-field header (protocol version 12.0) and non-segregated body; gouroboros v0.221.0 decodes all 205 Dijkstra blocks it synced. |
-| `service-decoding` | Ogmios 7.0.0 and Kupo 2.12 still exit on the first Dijkstra block. |
-| `tx-era-detection` | gouroboros v0.221.0 still reports ordinary Dijkstra transactions as Conway. |
-| `tool-upgrades` | txtop v0.17.0 connects, as released and with gouroboros v0.221.0; its transaction list was not observed. |
-| `pallas-chain-sync` | v1.5.0-rc.3 and main 0b17c8f6 decode Conway, but no Dijkstra block. |
-| `pallas-transactions` | Both decode all 32 encodings with an explicit era and unstable; era detection still fails. |
+| `n2c-handshake` | Only V23 accepted; gouroboros v0.224.1, Ogmios v7.0.0, Kupo v2.12 and db-sync 13.8.0.0 connect. |
+| `cross-era-submission` | Unchanged: Conway payment, deposit registration, key-hash signer and metadata accepted; deposit-less registration rejected. |
+| `advanced-transactions` | Unchanged: direct deposit, sub-transaction, PlutusV4 reference script, native and PlutusV4 guards and a balance interval accepted; an unmet interval rejected. |
+| `block-shape` | Ten-field header (protocol version 12.0), non-segregated body; gouroboros v0.224.1 decodes all 186 Dijkstra blocks. |
+| `service-decoding` | Ogmios v7.0.0 and Kupo v2.12, still the newest releases, exit on the first Dijkstra block. |
+| `tx-era-detection` | gouroboros v0.224.1 still reports ordinary Dijkstra transactions as Conway, line for line as v0.221.0. |
+| `tool-upgrades` | txtop v0.17.0 connects; **raised to gouroboros v0.221.0 it now lists a Dijkstra payment** (twice). It no longer builds with gouroboros v0.222.0 or later (`Connection.Close` takes a context). |
+| `pallas-chain-sync` | v1.5.1, now a **stable** release (and main's head), decodes Conway but no Dijkstra block. |
+| `pallas-transactions` | v1.5.1 decodes all 32 encodings with an explicit era and unstable; era detection still fails. |
 | `cml-decoding` | CML 6.2.0 decodes the Conway control; no Dijkstra block or three-element transaction. |
-| `js-sdk-transactions` | Fails: @cardano-sdk/core 0.47.1 round-trips 29 of 32 encodings, guards included, but cannot decode balance intervals (keyed by credential instead of reward account); @laceio/cardano 0.1.1, the same code, fails the same way. Rerun 2026-11-25: the @laceio/cardano 0.2.0-canary.3 prerelease round-trips all 32 with the on-chain ids. |
-| `db-sync-and-blockfrost` | db-sync 13.8.0.0 indexes Dijkstra blocks, then exits on the first PlutusV4 script; Blockfrost RYO v7.0.1 serves the indexed data, but /network/eras answers HTTP 500. |
-| `csl-decoding` | CSL 17.0.0, 15.0.3 and 18.0.0-beta.1 decode no Dijkstra block or new body; re-encoding adds the legacy fourth element. |
+| `js-sdk-transactions` | @cardano-sdk/core 0.47.1 and @laceio/cardano 0.1.1 fail on balance intervals; @laceio/cardano 0.2.0-canary.3 (still the newest canary) round-trips all 32 with the on-chain ids. |
+| `db-sync-and-blockfrost` | db-sync 13.8.0.0 (still the newest numbered release) stops at the first PlutusV4 script; Blockfrost RYO v7.0.1 serves the rest, /network/eras answers HTTP 500. |
+| `db-sync-dijkstra-tag` | **db-sync dijkstra-0-0 (8b548af1) indexes every Dijkstra feature from genesis**: sub-transactions and their spends, direct deposits, guards, balance intervals, PlutusV4, pool BLS keys and the 24 new parameters, all matching the node. |
+| `db-sync-dijkstra-redeemers` | In dijkstra-0-0 a guard redeemer has no script hash, and every Dijkstra-era redeemer is stored with fee 0 (getPrices has no Dijkstra case; reported on issue #2194 the same day). |
+| `csl-decoding` | CSL 17.0.0, 15.0.3 and 18.0.0-beta.1 decode no Dijkstra block or new body. |
 | `pycardano-transactions` | PyCardano 0.19.2 fails on Dijkstra metadata and on every new body. |
-| `jvm-codecs` | Yaci 0.5.0-pre17 now decodes all 336 Dijkstra blocks. cardano-client-lib 0.8.0-pre8 reads every new field; with Era.Dijkstra 31 of 32 ids match (not the PlutusV4 guard); without an era it re-encodes the Conway shape. 0.7.3 fails on guards and Dijkstra metadata. |
-| `fork-chain-sync` | The IntersectMBO Ogmios fork syncs every block and returns full Dijkstra transactions (54bb8c1c, and 20c383a2 on 2026-11-24). The Kupo fork stopped at the first sub-transaction at ee51691d; at e9ef0be3 (2026-11-24) it indexes the whole chain. |
-| `fork-ogmios-api` | The Ogmios fork evaluates a PlutusV4 guard, submits, follows the mempool and answers a rejected submission. Dijkstra protocol parameters were unavailable at 54bb8c1c; at 20c383a2 (2026-11-24) they match the node's. |
-| `blockfrost-dijkstra-data` | With `plutusV4` added to db-sync's enum by hand, db-sync 13.8.0.0 skips sub-transactions and exits on the first spend of a sub-transaction output. Blockfrost v7.0.1 lists spent outputs as unspent, misses direct deposits, returns `plutusV4` and redeemer purpose `guard` (with an empty script hash) outside its API schema, serves no new parameters, and `/network/eras` answers HTTP 500. |
-| `blockfrost-platform-submit` | blockfrost-platform 1.0.0 cannot connect to node 11.2.1 (no V23); main (d5a48256) connects but its `/tx/submit` rejects all 27 three-element encodings with HTTP 400 and passes the 5 Conway ones. |
-| `ccl-quicktx` | cardano-client-lib 0.8.0-pre8 and 0.7.3: QuickTx stake registration and deregistration are still rejected (deposit-less certificates); 0.7.3 also writes a duplicate vkey witness and a wrong script integrity hash for shared datum hashes. |
-| `ccl-dijkstra-transactions` | cardano-client-lib 0.8.0-pre8 (released): every Dijkstra feature it models is accepted, also when signed through the Transaction object; a missing guard witness and an unmet interval are rejected. |
+| `jvm-codecs` | Yaci 0.5.0-pre17 decodes all 192 Dijkstra blocks. cardano-client-lib 0.8.0-pre8: 31 of 32 ids with Era.Dijkstra (not the PlutusV4 guard); 0.7.3 fails on guards and Dijkstra metadata. |
+| `fork-chain-sync` | **Ogmios fork a29c0502 now also reads the node's versioned configuration**; full Dijkstra transactions as before. **Kupo fork 52a9bfd5 now also indexes the whole chain through the Ogmios fork** (PR #28), sub-transaction outputs and their spends included, and reads the versioned configuration. |
+| `fork-ogmios-api` | Ogmios fork a29c0502 evaluates a PlutusV4 guard, submits, follows the mempool, answers a rejected submission, and returns every node protocol parameter. |
+| `blockfrost-dijkstra-data` | With plutusV4 added to db-sync 13.8.0.0's enum by hand, Blockfrost v7.0.1 still misses sub-transactions and direct deposits, answers outside its schema for PlutusV4 and guards, and fails on /network/eras. |
+| `blockfrost-platform-submit` | 1.0.0 cannot connect to node 11.2.1; main (d5a48256, unchanged) rejects all 27 three-element encodings. |
+| `ccl-quicktx` | 0.8.0-pre8 and 0.7.3: QuickTx stake registration and deregistration still rejected; 0.7.3 also writes duplicate vkey witnesses and a wrong script integrity hash for shared datum hashes. |
+| `ccl-dijkstra-transactions` | 0.8.0-pre8: every Dijkstra feature it models is accepted; a missing guard witness and an unmet interval are rejected. |
 
 Koios and required top-level guards were not run. A newly published release is not an end-to-end devnet pass, and
 neither is work in a fork or a prerelease.
@@ -395,11 +399,14 @@ The site is a static export; a malformed register fails the build.
 | 2026-11-23 | Target moves to tagged node 11.2.1; the 11.2.0 assessment is archived and every devnet check is rerun. |
 | 2026-11-23 | Support shipped only in a prerelease stays `in-progress`: pin comparison cannot order prerelease tags or read variable pins, so a `released` status would count consumers on older pins as fixed. |
 | 2026-11-23 | Blockfrost transaction encoding is reached by reading UTxOs, transactions, accounts or scripts or by submitting; Blockfrost-compatible servers are not reached. |
+| 2026-12-01 | db-sync's `dijkstra-0-0` counts as a release: its maintainers publish it for Dijkstra networks so downstream tools can start their updates, and it passed the devnet. Its two open issues (guard redeemer script hash, Dijkstra redeemer fees) are recorded, not a gap. |
+| 2026-12-01 | A component can be marked `ready` by hand in `tracking.yaml` when downstream tools can build on it now without an upstream release, such as a tested fork from a trusted source. The critical path then draws it green; the boundary register keeps the evidence-based status. Ogmios and Kupo are marked ready for their IntersectMBO forks. |
+| 2026-12-01 | The critical path keeps its frozen boxes and edges; only their states change, and a ready box has a green border. |
 | standing | Maintainer outreach and issues are the project owner's. The tooling prepares evidence and never contacts maintainers. |
 
 ## Known limits
 
-- The target is the tagged 11.2.1 prerelease. Component revisions and releases were re-observed on 2026-11-23; unpublished work is unknown.
+- The target is the tagged 11.2.1 prerelease; the 11.2.2 and 11.2.3 tags have only draft releases. Component revisions and releases were re-observed on 2026-12-01; unpublished work is unknown.
 - Newly recorded library releases are supported by source evidence, not by a full runtime matrix. Prerelease support must not be assumed present in an older stable consumer pin.
 - Classification is lexical. Lead decisions settle reachability by reading;
   only the devnet checks execute anything.
@@ -410,7 +417,7 @@ The site is a static export; a malformed register fails the build.
   settle those links.
 - Blockfrost's transaction encoding is a gap (devnet, 2026-11-11); its 58
   consumers were read on 2026-11-23. Koios's is still `no-evidence`: it serves
-  db-sync's tables, which stop at the first PlutusV4 script.
+  db-sync's tables, and has not been run on db-sync's dijkstra-0-0.
 - cardano-cli 11.7 builds direct deposits, sub-transactions, guards and balance
   intervals, so the devnet exercises every Dijkstra-only body key except
   required top-level guards.
@@ -423,8 +430,10 @@ The site is a static export; a malformed register fails the build.
 - 41 tools have no public source and are unclassified.
 - R1 does not cover JSON representations in cardano-api/cli beyond the era
   commands.
-- Blockfrost's and Koios's own Dijkstra handling cannot be exercised until
-  db-sync indexes Dijkstra blocks.
+- Blockfrost's and Koios's own Dijkstra handling can now be exercised on db-sync's
+  dijkstra-0-0; this run still tested Blockfrost on 13.8.0.0 with the enum workaround.
+- Service channels carry no version: a tool deploying an old db-sync (Guild
+  Operators downloads 13.7.2.1) is not told apart from one on dijkstra-0-0.
 - The bump-ready list compares pins with the first fixed release and does not
   model companion pins (Marlowe needs four more).
 - The dependency graph covers 45 tools; Cabal and several detected ecosystems

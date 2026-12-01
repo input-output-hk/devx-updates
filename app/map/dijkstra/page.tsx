@@ -94,6 +94,7 @@ export default function DijkstraPage() {
   const fixes: Record<string, FixInfo> = Object.fromEntries(boxes.filter((n) => n.kind === "fix").map((n) => [n.id, {
     name: fixNames[n.id], href: fixHref[n.id], work: fixWork[n.id],
     ...(unreleasedOf.has(n.id) && { unreleased: unreleasedOf.get(n.id) }),
+    ...(site.tracking.get(n.id)?.ready && { ready: site.tracking.get(n.id)!.ready!.note }),
     added: path.added[n.id].map((t) => ({ id: t, name: NODES.get(t)?.name ?? t })),
     ...(usage(n.id) !== undefined && { usage: usage(n.id) }),
   }]));
@@ -156,7 +157,7 @@ export default function DijkstraPage() {
         </p>
         <p className="mt-2 text-muted">
           The path is fixed as it stood on {path.frozen}, so it shows what has been unlocked and what is left: later runs
-          change only each box&apos;s color and status, and every box turns green once its Dijkstra support is released.{" "}
+          change only each box&apos;s color and status, and every box turns green once its Dijkstra support is released or developers can use it now from a tested, trusted fork.{" "}
           <span className="font-medium text-foreground">{doneBoxes} of {boxes.filter((n) => !n.id.startsWith(RETIRED)).length} boxes are green.</span>
         </p>
         <ul className="mt-4 grid gap-3 text-sm sm:grid-cols-3">{([

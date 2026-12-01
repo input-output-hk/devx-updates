@@ -31,7 +31,16 @@ test("each box's status comes from the current data: fixed once its own support 
   const path = committed();
   const status = pathStatus(site, path);
   assert.equal(status.get("service:maestro"), "retired");
-  assert.equal(status.get("cardano-db-sync"), "tracked", "work on record, not released");
+  assert.equal(status.get("blockfrost"), "tracked", "work on record, not released");
+  assert.equal(status.get("cardano-db-sync"), "done", "its own support is released (dijkstra-0-0)");
   const ready = { ...site, boundary: { ...site.boundary, components: site.boundary.components.map((c) => c.id === "ogmios" ? { ...c, assessments: c.assessments.map((a) => ({ ...a, status: "released" as const })) } : c) } };
   assert.equal(pathStatus(ready, path).get("ogmios"), "done", "a component whose every surface is released turns green");
+});
+
+test("a box marked ready by hand in tracking.yaml is green without an upstream release", () => {
+  const site = dijkstraSite();
+  const path = committed();
+  assert.equal(pathStatus(site, path).get("ogmios"), "done", "the IntersectMBO fork is marked ready");
+  const tracking = new Map([...site.tracking].map(([id, t]) => [id, id === "ogmios" ? { ...t, ready: undefined } : t]));
+  assert.equal(pathStatus({ ...site, tracking }, path).get("ogmios"), "tracked", "without the mark, unreleased fork work is only tracked");
 });

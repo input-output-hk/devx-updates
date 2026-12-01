@@ -18,6 +18,14 @@ test("rules reference only known surfaces and boundary components", () => {
   }
 });
 
+test("lace-sdk's @laceio/cardano packages count as cardano-js-sdk", () => {
+  const scan = scanSources([
+    { path: "package.json", content: JSON.stringify({ dependencies: { "@laceio/cardano": "0.2.0-canary.3", "@laceio/cardano-ledger": "0.2.0-canary.3", "@laceio/wallet": "1.0.0" } }, null, 2) },
+  ], "self-tool");
+  const sdk = hit(scan, "dependency:cardano-js-sdk")!;
+  assert.equal(sdk.lines, 2, "@laceio/cardano and @laceio/cardano-ledger, not other @laceio packages");
+});
+
 test("scanning finds dependencies only in dependency positions and separates prose from code", () => {
   const scan = scanSources([
     { path: "package.json", content: JSON.stringify({ description: "helpers for @cardano-sdk/core", scripts: { "test:scalus": "x" }, dependencies: { "@cardano-sdk/core": "0.47.1" } }, null, 2) },

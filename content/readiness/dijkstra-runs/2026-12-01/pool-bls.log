@@ -1,0 +1,6 @@
+pool1 pool1ug45y0nq5s9ayzspmukqvha4tkvjf5s7pfetxhk4xls5wmzsfyz before: {"pledge":0,"cost":0,"margin":0,"bls":null}
+Transaction successfully submitted. Transaction hash is:
+{"txhash":"4d2c4582100e296abcece98ee3bbb2f2025835da117bddb727a1eb7aad4b679d"}
+pool1 re-registration 4d2c4582100e296abcece98ee3bbb2f2025835da117bddb727a1eb7aad4b679d on chain: true
+bls.vkey: 5860811ca711146335b72b5be446796f7306914aa2bccbc0c12d1ae0f6d6557256af4e6b7c000a4f16bd64f80c25507dac2e110ef7d65d9e4a16ee61da78e03bc210660b1a822ef0ef9ac7fcba6065ba2405bcea98d9b856c889693a5932af044633
+pool1 after (node): {"bls":{"bksKey":{"blsPossessionProof":"a6c4cdc04a5897d195e6011ca5f0c13a538eb1f27ccfe1ef62fd9032e40b70dbff82aa216d291e80bcbf973e311463d4","blsPubKey":"811ca711146335b72b5be446796f7306914aa2bccbc0c12d1ae0f6d6557256af4e6b7c000a4f16bd64f80c25507dac2e110ef7d65d9e4a16ee61da78e03bc210660b1a822ef0ef9ac7fcba6065ba2405bcea98d9b856c889693a5932af044633"},"bksRegisteredIn":112},"future":true}

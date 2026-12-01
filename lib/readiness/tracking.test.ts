@@ -53,6 +53,19 @@ tools:
   assert.equal(toolState({ ...site, tracking: new Map() }, ogmios).unreleased, undefined);
 });
 
+test("a ready mark is read in full or shorthand form and needs a note", () => {
+  const register = yaml(`
+tools:
+  nami:
+    ready: { note: Trusted fork, date: 2026-12-01 }
+  ogmios:
+    ready: Fork release
+`);
+  assert.deepEqual(register.get("nami"), { ready: { note: "Trusted fork", date: "2026-12-01" }, links: [] });
+  assert.deepEqual(register.get("ogmios"), { ready: { note: "Fork release" }, links: [] });
+  assert.throws(() => yaml("tools:\n  nami: { ready: { date: 2026-12-01 } }"), /note must be a nonempty string/);
+});
+
 test("GitHub links get a short label; other links keep their address", () => {
   assert.deepEqual(githubRef("https://github.com/o/r/pull/12"), { repo: "o/r", kind: "pull", number: 12 });
   assert.equal(linkLabel("https://github.com/o/r/issues/3"), "o/r#3");
@@ -82,15 +95,15 @@ tools:
 
 test("a dismissal replaces the computed state and keeps it alongside", () => {
   const site = dijkstraSite();
-  const dbSync = site.classification.tools.get("cardano-db-sync")!;
-  const url = "https://github.com/IntersectMBO/cardano-db-sync/issues/1";
-  const tracked = { ...site, tracking: new Map([["cardano-db-sync", { dismissed: { reason: "Test" }, links: [{ url }] }]]), linkState: { [url]: { kind: "issue" as const, title: "T", state: "merged" as const, checked: "2026-10-22" } } };
-  const state = toolState(tracked, dbSync);
+  const blockfrost = site.classification.tools.get("blockfrost")!;
+  const url = "https://github.com/blockfrost/blockfrost-backend-ryo/issues/1";
+  const tracked = { ...site, tracking: new Map([["blockfrost", { dismissed: { reason: "Test" }, links: [{ url }] }]]), linkState: { [url]: { kind: "issue" as const, title: "T", state: "merged" as const, checked: "2026-10-22" } } };
+  const state = toolState(tracked, blockfrost);
   assert.equal(state.state, "dismissed");
   assert.equal(state.computed, "breaks");
   assert.equal(state.reason, "Test");
-  assert.deepEqual(state.links, [{ url, label: "IntersectMBO/cardano-db-sync#1", info: tracked.linkState[url] }]);
-  assert.equal(toolState(site, dbSync).state, "breaks", "without an entry the computed state stands");
+  assert.deepEqual(state.links, [{ url, label: "blockfrost/blockfrost-backend-ryo#1", info: tracked.linkState[url] }]);
+  assert.equal(toolState(site, blockfrost).state, "breaks", "without an entry the computed state stands");
 });
 
 test("work merged only in a fork is tracked against upstream, never as merged upstream", async () => {

@@ -1,0 +1,33 @@
+# branch feat/ledger-cbor: era-less deserialize vs deserialize(bytes, Era.Dijkstra)
+adv-split                                    raw id = chain | era-less: model id = chain, re-encode differs(84a3) | Dijkstra: model id = chain, re-encode exact
+conway-legacy-reg                            raw id = chain | era-less: model id = chain, re-encode exact | Dijkstra: model id error CborSerializationException: A StakeRegistration certificate (tag 0) cannot be written in Dijkstra
+conway-metadata                              raw id = chain | era-less: model id = chain, re-encode differs(84a4) | Dijkstra: model id = chain, re-encode differs(83a4)
+conway-payment                               raw id = chain | era-less: model id = chain, re-encode exact | Dijkstra: model id = chain, re-encode differs(83a3)
+conway-reg-with-deposit                      raw id = chain | era-less: model id = chain, re-encode exact | Dijkstra: model id = chain, re-encode differs(83a4)
+conway-required-signer                       raw id = chain | era-less: model id = chain, re-encode exact | Dijkstra: model id = chain, re-encode differs(83a4)
+dijkstra-balance-interval                    raw id = chain | era-less: model id = chain, re-encode exact | Dijkstra: model id = chain, re-encode exact
+dijkstra-balance-interval-unmet              raw id = chain | era-less: model id = chain, re-encode exact | Dijkstra: model id = chain, re-encode exact
+dijkstra-direct-deposit                      raw id = chain | era-less: model id = chain, re-encode exact, directDeposits=1 | Dijkstra: model id = chain, re-encode exact, directDeposits=1
+dijkstra-metadata                            raw id = chain | era-less: model id = chain, re-encode differs(84a4) | Dijkstra: model id = chain, re-encode exact
+dijkstra-native-guard                        raw id = chain | era-less: model id = chain, re-encode exact, guards=1 | Dijkstra: model id = chain, re-encode exact, guards=1
+dijkstra-payment                             raw id = chain | era-less: model id = chain, re-encode differs(84a3) | Dijkstra: model id = chain, re-encode exact
+dijkstra-plutusv4-guard                      raw id = chain | era-less: model id ≠ chain (36fe9587e25c…), re-encode differs(83a6), guards=1 | Dijkstra: model id ≠ chain (36fe9587e25c…), re-encode differs(83a6), guards=1
+dijkstra-plutusv4-reference-script           raw id = chain | era-less: model id = chain, re-encode differs(84a3), scriptRef=8204 | Dijkstra: model id = chain, re-encode exact, scriptRef=8204
+dijkstra-reg-with-deposit                    raw id = chain | era-less: model id = chain, re-encode differs(84a4) | Dijkstra: model id = chain, re-encode exact
+dijkstra-sub-transaction                     raw id = chain | era-less: model id = chain, re-encode exact, subTxs=1 | Dijkstra: model id = chain, re-encode exact, subTxs=1
+split                                        raw id = chain | era-less: model id = chain, re-encode differs(84a3) | Dijkstra: model id = chain, re-encode exact
+mempool-split                                raw id 6fa61b6956ef… | era-less: model id 6fa61b6956ef…, re-encode differs(84a3) | Dijkstra: model id 6fa61b6956ef…, re-encode exact
+mempool-conway-payment                       raw id d8f2a299bd57… | era-less: model id d8f2a299bd57…, re-encode differs(84a3) | Dijkstra: model id d8f2a299bd57…, re-encode exact
+mempool-conway-reg-with-deposit              raw id 1cd8a80d258b… | era-less: model id 1cd8a80d258b…, re-encode differs(84a4) | Dijkstra: model id 1cd8a80d258b…, re-encode exact
+mempool-conway-required-signer               raw id ab732978d8c8… | era-less: model id ab732978d8c8…, re-encode differs(84a4) | Dijkstra: model id ab732978d8c8…, re-encode exact
+mempool-conway-metadata                      raw id 3ff6b9d65545… | era-less: model id 3ff6b9d65545…, re-encode differs(84a4) | Dijkstra: model id 3ff6b9d65545…, re-encode exact
+mempool-dijkstra-payment                     raw id abce17f686b2… | era-less: model id abce17f686b2…, re-encode differs(84a3) | Dijkstra: model id abce17f686b2…, re-encode exact
+mempool-dijkstra-reg-with-deposit            raw id 7716fb583843… | era-less: model id 7716fb583843…, re-encode differs(84a4) | Dijkstra: model id 7716fb583843…, re-encode exact
+mempool-dijkstra-metadata                    raw id c3e59df08357… | era-less: model id c3e59df08357…, re-encode differs(84a4) | Dijkstra: model id c3e59df08357…, re-encode exact
+mempool-adv-split                            raw id e006eb5c2732… | era-less: model id e006eb5c2732…, re-encode differs(84a3) | Dijkstra: model id e006eb5c2732…, re-encode exact
+mempool-dijkstra-direct-deposit              raw id 7700d0999b67… | era-less: model id 7700d0999b67…, re-encode exact, directDeposits=1 | Dijkstra: model id 7700d0999b67…, re-encode exact, directDeposits=1
+mempool-dijkstra-sub-transaction             raw id 9029966bb62f… | era-less: model id 9029966bb62f…, re-encode exact, subTxs=1 | Dijkstra: model id 9029966bb62f…, re-encode exact, subTxs=1
+mempool-dijkstra-plutusv4-reference-script   raw id 133f19b5cfaa… | era-less: model id 133f19b5cfaa…, re-encode differs(84a3), scriptRef=8204 | Dijkstra: model id 133f19b5cfaa…, re-encode exact, scriptRef=8204
+mempool-dijkstra-native-guard                raw id d6cce6188bf3… | era-less: model id d6cce6188bf3…, re-encode exact, guards=1 | Dijkstra: model id d6cce6188bf3…, re-encode exact, guards=1
+mempool-dijkstra-plutusv4-guard              raw id 70e2b938d4f7… | era-less: model id 36fe9587e25c…, re-encode differs(83a6), guards=1 | Dijkstra: model id 36fe9587e25c…, re-encode differs(83a6), guards=1
+mempool-dijkstra-balance-interval            raw id 0ee2261a876b… | era-less: model id 0ee2261a876b…, re-encode exact | Dijkstra: model id 0ee2261a876b…, re-encode exact
