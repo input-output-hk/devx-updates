@@ -16,7 +16,7 @@
     "critical": true
    },
    {
-    "id": "blockfrost",
+    "id": "service:blockfrost",
     "kind": "fix",
     "step": 2,
     "added": 13,
@@ -130,7 +130,7 @@
     "row": 4,
     "waitsOn": [
      "ogmios",
-     "blockfrost",
+     "service:blockfrost",
      "ledgerjs-hw-app-cardano"
     ],
     "critical": false
@@ -145,7 +145,7 @@
     "row": 2,
     "waitsOn": [
      "kupo",
-     "blockfrost",
+     "service:blockfrost",
      "koios"
     ],
     "critical": true
@@ -186,7 +186,7 @@
     "row": 3,
     "waitsOn": [
      "cardano-serialization-lib-csl",
-     "blockfrost",
+     "service:blockfrost",
      "koios"
     ],
     "critical": true
@@ -266,7 +266,7 @@
     "row": 1,
     "waitsOn": [
      "kupo",
-     "blockfrost"
+     "service:blockfrost"
     ],
     "critical": false
    },
@@ -322,7 +322,7 @@
     "column": 4,
     "row": 0,
     "waitsOn": [
-     "blockfrost"
+     "service:blockfrost"
     ],
     "critical": false
    },
@@ -370,7 +370,7 @@
   ],
   "edges": [
    {
-    "from": "blockfrost",
+    "from": "service:blockfrost",
     "to": "cardano-db-sync",
     "critical": true
    },
@@ -391,7 +391,7 @@
    },
    {
     "from": "cardano-js-sdk",
-    "to": "blockfrost",
+    "to": "service:blockfrost",
     "critical": false
    },
    {
@@ -406,7 +406,7 @@
    },
    {
     "from": "bloxbean-cardano-client-library",
-    "to": "blockfrost",
+    "to": "service:blockfrost",
     "critical": true
    },
    {
@@ -431,7 +431,7 @@
    },
    {
     "from": "cquisitor-lib",
-    "to": "blockfrost",
+    "to": "service:blockfrost",
     "critical": true
    },
    {
@@ -481,7 +481,7 @@
    },
    {
     "from": "pycardano",
-    "to": "blockfrost",
+    "to": "service:blockfrost",
     "critical": false
    },
    {
@@ -521,7 +521,7 @@
    },
    {
     "from": "hydra",
-    "to": "blockfrost",
+    "to": "service:blockfrost",
     "critical": false
    },
    {
@@ -594,7 +594,7 @@
    "adastat-api",
    "metis"
   ],
-  "blockfrost": [
+  "service:blockfrost": [
    "blockfrost-cardano-cli",
    "blockfrost-go",
    "cardano-ctf",

@@ -60,7 +60,7 @@ export function toolLeads(site: DijkstraSite, id: string): Lead[] {
   return site.leads.leads.filter((l) => l.tool === id).sort((a, b) => order[a.decision] - order[b.decision] || (a.via < b.via ? -1 : 1));
 }
 
-/** A gap inherited through a service rule rather than a component comes from a deprecated provider (Maestro). */
+/** A gap inherited through a service rule rather than a component comes from a retired provider (Maestro, Blockfrost). */
 export const viaLabel = (via: string) => via === OWN ? "own code" : via.startsWith("service:") ? `${via.slice("service:".length)} (deprecated)` : via;
 
 export function componentStatus(site: DijkstraSite, id: string) {
@@ -160,7 +160,7 @@ function computedState(site: DijkstraSite, tool: ToolClassification): Computed {
   const own = componentStatus(site, tool.id);
   const failed = devnetResults(site, tool.id).some((r) => r.result.outcome === "fail");
   const waiting = waitingLinks(site, tool.id);
-  // A gap through a deprecated provider (a `service:` rule, Maestro) will never be fixed: the tool has to move off it.
+  // A gap through a retired provider (a `service:` rule: Maestro, Blockfrost) will never be fixed: the tool has to move off it.
   const upstreamFix = [...new Set(blockers.filter((b) => b.kind === "upstream-fix" && !b.via.startsWith("service:")).map((b) => b.via))];
   const retired = [...new Set(blockers.filter((b) => b.kind === "upstream-fix" && b.via.startsWith("service:")).map((b) => b.via.slice("service:".length)))];
   const blockedBy = upstreamFix.map((via): Blocker => {

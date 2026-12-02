@@ -14,7 +14,7 @@ export default function DijkstraExposure({ id }: { id: string }) {
   const site = dijkstraSite();
   const tool = site.classification.tools.get(id);
   const leads = toolLeads(site, id);
-  // A deprecated provider's entry is keyed by its service rule (service:maestro).
+  // A retired provider's entry is keyed by its service rule (service:maestro, service:blockfrost).
   const unlocks = site.unlocks.components.find((c) => c.component === id || c.component === `service:${id}`);
   const step = unlocks ? site.unlocks.fixOrder.findIndex((f) => f.component === unlocks.component) : -1;
   // A component that waits on another lists itself as partly unlocked; its blockers already show above.

@@ -75,7 +75,7 @@ export default function EvidencePage() {
           <h3 className="text-lg font-semibold">Inherited gaps not read yet</h3>
           <p className="mt-1 text-sm text-muted">
             Tools that reach a component with a cited gap, but whose use of the gapped capability nobody has read yet: a
-            likely blocker until a reading confirms or clears it. Hosted Blockfrost consumers inherit the self-hosted
+            likely blocker until a reading confirms or clears it. Hosted Koios consumers inherit the self-hosted
             backend&apos;s verdict.
           </p>
           {unread.length ? <WaitingList groups={unread} /> : <p className="mt-3 text-sm">None: every inherited gap has a decision.</p>}

@@ -116,9 +116,14 @@ result cannot back `released`.
 
 Hosted providers are modelled as follows:
 
-- **Blockfrost** is one component and one catalog tool, `blockfrost`, whose
-  source is the run-your-own backend (`blockfrost/blockfrost-backend-ryo`).
-  The hosted API runs that backend, so hosted consumers inherit its verdict.
+- **Blockfrost** is winding down (announced 2026-12-01; Preview closes
+  2026-12-15, Preprod 2026-12-30, Mainnet 2027-01-31) and will not gain
+  Dijkstra support. Since 2026-12-02 it is treated like Maestro: a service
+  rule, not a boundary component, and any shipped call to it is a gap on era
+  identity, transactions and protocol parameters until the tool moves. The
+  fix is pointing the tool at a Blockfrost-compatible server (Dolos's minibf,
+  Demeter) or another provider, shown on the site as "move off blockfrost".
+  The `blockfrost` catalog tool (its run-your-own backend) is dismissed.
 - **Koios** is assessed from its public source (`koios-artifacts`).
 - **Maestro** is deprecated (owner decision, 2026-10-22). It will not gain
   Dijkstra support, so any shipped call to it is a gap on era identity,
@@ -183,8 +188,8 @@ dependency and surface: `confirmed` (a shipped path uses the gapped
 capability), `not-reached`, or `undetermined` (needs execution or the
 maintainer). Every decision quotes the lines it rests on. The decision rules
 are in the register's `method`; services are decided per capability used
-(Ogmios chain-sync, submission, evaluation, parameter queries; Blockfrost
-`/network/eras` and the epoch parameter endpoints; and so on), except Maestro,
+(Ogmios chain-sync, submission, evaluation, parameter queries; Koios era
+fields and parameter endpoints; and so on), except Maestro and Blockfrost,
 where any shipped call is reached.
 
 A surface whose component has no verdict yet (`no-evidence`, `tracked`,
@@ -195,8 +200,8 @@ the capability keeps waiting on the component. This is what removed most
 component's `gap` surfaces, so a tool read as using CSL only for keys still
 waited on CSL's other surfaces.
 
-Confirmed tools by service: Blockfrost 41, Ogmios 37, Koios 22, Kupo 21,
-db-sync 13, Maestro 10.
+Confirmed tools by service: Blockfrost 56, Ogmios 37, Koios 24, Kupo 21,
+Maestro 9.
 
 ### Own code
 
@@ -232,8 +237,8 @@ for tools without a confirmed gap. Confirmed so far:
 the components it unblocks. Each confirmed gap is an `upstream-fix`, an
 `own-bump` (a release exists; the tool only raises a pin) or an `own-gap`.
 A fixed component that itself waits on another one only becomes usable once
-that one is fixed too. Blockfrost and Koios read db-sync, so fixing them
-alone unlocks nothing (until 2026-10-26 the order wrongly counted them as
+that one is fixed too. Koios (and Blockfrost, before it was retired) read db-sync, so fixing them
+alone unlocked nothing (until 2026-10-26 the order wrongly counted them as
 usable on their own). `fixOrder` adds, at each step, the fix that unlocks the
 most tools on top of the earlier steps. A fix that cannot take effect yet is
 scored together with the fixes it waits on, per component, and that group is
@@ -241,25 +246,26 @@ listed prerequisites first:
 
 | Step | Fix | Tools unlocked (running total) |
 | --- | --- | --- |
-| 1 | blockfrost | 20 |
-| 2 | koios | 32 |
-| 3 | Move off Maestro | 38 |
-| 4 | pallas | 43 |
-| 5 | cardano-serialization-lib-csl | 47 |
-| 6 | gouroboros | 51 |
-| 7 | ledgerjs-hw-app-cardano | 55 |
-| 8 | aiken | 58 |
-| 9 | bloxbean-cardano-client-library | 60 |
-| 10 | cardano-wallet | 62 |
-| 11 | cquisitor-lib | 63 |
-| 12 | whisky | 64 |
-| 13 | buildooor | 65 |
-| 14 | cardano-hw-interop-lib | 66 |
-| 15 | cardano-multiplatform-lib-cml | 68 |
-| 16 | scalus | 69 |
-| 17 | julc | 70 |
+| 1 | Move off Blockfrost | 23 |
+| 2 | koios | 35 |
+| 3 | Move off Maestro | 41 |
+| 4 | pallas | 46 |
+| 5 | cardano-serialization-lib-csl | 50 |
+| 6 | gouroboros | 54 |
+| 7 | ledgerjs-hw-app-cardano | 58 |
+| 8 | aiken | 61 |
+| 9 | bloxbean-cardano-client-library | 63 |
+| 10 | cardano-wallet | 65 |
+| 11 | cquisitor-lib | 66 |
+| 12 | whisky | 67 |
+| 13 | buildooor | 68 |
+| 14 | cardano-hw-interop-lib | 69 |
+| 15 | cardano-multiplatform-lib-cml | 71 |
+| 16 | scalus | 72 |
+| 17 | julc | 73 |
 
-db-sync was step 1 until 2026-12-01; its dijkstra-0-0 release now counts as the fix Blockfrost and Koios wait on.
+db-sync was step 1 until 2026-12-01; its dijkstra-0-0 release now counts as the fix Koios waits on. Blockfrost was
+step 1 (20 tools) until 2026-12-02, when it became a migration.
 
 Marlowe, Marconi and Midgard (cardano-api; the current target API is 11.12.0.0) and Ogmios and Kupo (ouroboros-consensus 5.4.0.0) have a released upstream fix by the pin comparison. This is not a new dependency solve.
 `upgrades.json` records, from quoted shipped code, whether each bump-ready
@@ -402,6 +408,7 @@ The site is a static export; a malformed register fails the build.
 | 2026-12-01 | db-sync's `dijkstra-0-0` counts as a release: its maintainers publish it for Dijkstra networks so downstream tools can start their updates, and it passed the devnet. Its two open issues (guard redeemer script hash, Dijkstra redeemer fees) are recorded, not a gap. |
 | 2026-12-01 | A component can be marked `ready` by hand in `tracking.yaml` when downstream tools can build on it now without an upstream release, such as a tested fork from a trusted source. The critical path then draws it green; the boundary register keeps the evidence-based status. Ogmios and Kupo are marked ready for their IntersectMBO forks. |
 | 2026-12-01 | The critical path keeps its frozen boxes and edges; only their states change, and a ready box has a green border. |
+| 2026-12-02 | Blockfrost is winding down: like Maestro, it is a service rule rather than a component, any shipped call is a gap until the tool moves to a Blockfrost-compatible server (Dolos's minibf, Demeter) or another provider, and its critical-path box is a dashed "Move off Blockfrost". The previous state is archived in `2026-12-01-node-11.2.1`. |
 | standing | Maintainer outreach and issues are the project owner's. The tooling prepares evidence and never contacts maintainers. |
 
 ## Known limits
@@ -415,8 +422,7 @@ The site is a static export; a malformed register fails the build.
   lockfile (catalyst-voices' gateway) are read by hand. yarn, pnpm, bun and
   Cargo lockfiles do not mark development-only packages, so lead decisions
   settle those links.
-- Blockfrost's transaction encoding is a gap (devnet, 2026-11-11); its 58
-  consumers were read on 2026-11-23. Koios's is still `no-evidence`: it serves
+- Koios's is still `no-evidence`: it serves
   db-sync's tables, and has not been run on db-sync's dijkstra-0-0.
 - cardano-cli 11.7 builds direct deposits, sub-transactions, guards and balance
   intervals, so the devnet exercises every Dijkstra-only body key except
@@ -430,8 +436,10 @@ The site is a static export; a malformed register fails the build.
 - 41 tools have no public source and are unclassified.
 - R1 does not cover JSON representations in cardano-api/cli beyond the era
   commands.
-- Blockfrost's and Koios's own Dijkstra handling can now be exercised on db-sync's
-  dijkstra-0-0; this run still tested Blockfrost on 13.8.0.0 with the enum workaround.
+- Koios's own Dijkstra handling can now be exercised on db-sync's dijkstra-0-0.
+- Moving off Blockfrost is not checked: Dolos's minibf implements many but not
+  all Blockfrost endpoints, neither it nor Demeter's Blockfrost-compatible API
+  has been run on the devnet, and which backend Demeter runs is not recorded.
 - Service channels carry no version: a tool deploying an old db-sync (Guild
   Operators downloads 13.7.2.1) is not told apart from one on dijkstra-0-0.
 - The bump-ready list compares pins with the first fixed release and does not
@@ -449,13 +457,15 @@ The site is a static export; a malformed register fails the build.
 2. **Weekly R2 re-observation.** Re-read every component head, starting with
    the fix order, and record status changes with evidence; add it to the
    scheduled workflow.
-3. **Maestro migration notes.** For each of the ten confirmed Maestro
-   consumers, the provider options it already ships and their Dijkstra status.
+3. **Maestro and Blockfrost migration notes.** For each confirmed Maestro and
+   Blockfrost consumer, the provider options it already ships, whether its
+   Blockfrost client takes a custom URL (so Dolos's minibf or Demeter is a drop-in),
+   and which Blockfrost endpoints it calls that minibf does not serve.
 4. **Remaining hosted providers.** Anvil, NOWNodes, Tangocrypto, GetBlock,
    NFTCDN, Demeter, TapTools, DexHunter and Cardano on BigQuery have no public
    source; assess them from documented APIs or owner-supplied evidence.
-5. **Devnet coverage.** Koios on the devnet; Blockfrost and Koios again once
-   db-sync decodes Dijkstra; compile Marlowe and Marconi on a larger machine;
+5. **Devnet coverage.** Koios on the devnet, now that db-sync decodes Dijkstra;
+   Dolos's minibf as the Blockfrost replacement; compile Marlowe and Marconi on a larger machine;
    representative consumers per surface; extend the completed 11.2.0 matrix to advanced Dijkstra transactions.
    Next codecs by tools blocked on reading alone: cardano-client-lib,
    ledgerjs-hw-app-cardano (on Speculos), Scalus, Aiken's `uplc` and the
@@ -467,7 +477,7 @@ The site is a static export; a malformed register fails the build.
 6. **Bump-ready with companion pins.** Decide whether a tool counts as
    bump-ready when raising one pin forces others across majors.
 7. **R1 completion.** JSON representations beyond the era commands.
-8. **Pass-through services.** Record Blockfrost's and Koios's transaction
+8. **Pass-through services.** Record Koios's transaction
    encoding as following db-sync and decide it per consumer (transaction
    history and CBOR reads are reached; submission is not).
 9. **Manifest rules for Oura, Adder and Aiken's `uplc`.** They are matched

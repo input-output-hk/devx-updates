@@ -31,7 +31,8 @@ test("each box's status comes from the current data: fixed once its own support 
   const path = committed();
   const status = pathStatus(site, path);
   assert.equal(status.get("service:maestro"), "retired");
-  assert.equal(status.get("blockfrost"), "tracked", "work on record, not released");
+  assert.equal(status.get("service:blockfrost"), "retired", "a provider that is winding down is moved off, like Maestro");
+  assert.equal(status.get("koios"), "tracked", "work on record, not released");
   assert.equal(status.get("cardano-db-sync"), "done", "its own support is released (dijkstra-0-0)");
   const ready = { ...site, boundary: { ...site.boundary, components: site.boundary.components.map((c) => c.id === "ogmios" ? { ...c, assessments: c.assessments.map((a) => ({ ...a, status: "released" as const })) } : c) } };
   assert.equal(pathStatus(ready, path).get("ogmios"), "done", "a component whose every surface is released turns green");

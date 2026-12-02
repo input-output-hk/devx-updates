@@ -37,14 +37,16 @@ test("each tool touching a changed surface gets one hardfork state, most reached
   }
   const node = by.get("cardano-node")!;
   assert.ok(node.reachedBy.includes("meshjs-mesh-sdk") && !node.dependents.includes("meshjs-mesh-sdk"), "reached through the tools it uses");
-  assert.equal(by.get("blockfrost")?.state, "breaks", "a confirmed own gap breaks");
+  assert.equal(by.get("cardano-serialization-lib-csl")?.state, "breaks", "a confirmed own gap breaks");
+  assert.equal(by.get("blockfrost")?.state, "dismissed", "Blockfrost is winding down");
   assert.deepEqual(states.filter((s) => s.state === "target-component").map((s) => s.tool).sort(),
     ["cardano-cli", "cardano-node", "cardano-submit-api", "cardano-testnet"], "only the four reference components receive the target label");
   assert.equal(by.get("plutus-plutus-core")?.state, "ready", "released support with nothing open is ready");
-  assert.match(by.get("whisky")!.reason, /must move off maestro/, "a deprecated provider is moved off, not waited on");
+  assert.match(by.get("whisky")!.reason, /must move off blockfrost, maestro/, "a deprecated provider is moved off, not waited on");
   assert.doesNotMatch(by.get("whisky")!.reason, /blocked by [^;]*maestro/);
   const whisky = by.get("whisky")!;
   assert.ok(whisky.tags.some((t) => t.label === "Move off maestro") && !whisky.blockedBy.some((b) => b.id.includes("maestro")), "a deprecated provider is a tag, not a blocker");
+  assert.ok(whisky.tags.some((t) => t.label === "Move off blockfrost") && !whisky.blockedBy.some((b) => b.id.includes("blockfrost")), "so is a provider that is winding down");
   for (const s of states.filter((s) => s.state === "breaks")) assert.ok(s.blockedBy.length || s.tags.length, `${s.tool}: a break says why in chips`);
   assert.ok(by.get("oura")!.blockedBy.some((b) => b.id === "pallas" && b.href === "/map/readiness/pallas"), "blockers link to their page");
   for (const s of states.filter((s) => s.state === "unverified")) assert.ok(!site.unlocks.blockers.find((b) => b.tool === s.tool)?.blockers.length, `${s.tool} has no confirmed blocker`);

@@ -258,15 +258,18 @@ tools:
       - url: https://github.com/CardanoSolutions/ogmios/pull/462
         note: Closed draft mapping the migration; ~100 TODO(dijkstra) stubs
   blockfrost:
+    dismissed:
+      reason: Winding down (announced 2026-12-01; mainnet closes 2027-01-31) and will not be updated for Dijkstra; every tool that uses it has to move to a Blockfrost-compatible server, such as Dolos's minibf or Demeter, or to another provider.
+      date: 2026-12-02
     links:
-      - url: https://github.com/blockfrost/blockfrost-backend-ryo/issues/368
-        note: Sub-transactions (CIP-118)
-      - url: https://github.com/blockfrost/blockfrost-backend-ryo/pull/365
-        note: Fixes /network/eras and deprecated cost_models for Dijkstra
-      - url: https://github.com/blockfrost/blockfrost-backend-ryo/issues/364
-        note: Checklist of what's left for Dijkstra across RYO, blockfrost-platform and the OpenAPI spec, from our 2026-11-11 devnet run
-      - url: https://github.com/blockfrost/blockfrost-platform/pull/378
-        note: Closed unmerged; implemented transaction evaluation, which is still a not-found stub on main
+      - url: https://x.com/blockfrost_io/status/2127803580904313125
+        note: "Shutdown announcement: Preview closes 2026-12-15, Preprod and IPFS 2026-12-30, Mainnet 2027-01-31"
+      - url: https://docs.txpipe.io/dolos/apis/minibf
+        note: Dolos's Mini Blockfrost serves the Blockfrost OpenAPI from a self-hosted node; most Blockfrost SDKs only need its URL. Not every endpoint is implemented.
+      - url: https://demeter.run
+        note: Hosted Blockfrost-compatible API, the migration Blockfrost recommends
+      - url: https://github.com/cardano-foundation/cardano-ibc-incubator/issues/1203
+        note: Example migration plan from a consumer (cardano-ibc-incubator's Gateway)
   cardano-serialization-lib-csl:
     links:
       - url: https://github.com/Emurgo/cardano-serialization-lib/issues/763
