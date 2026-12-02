@@ -1,0 +1,749 @@
+{
+  "schemaVersion": 1,
+  "run": {
+    "date": "2026-12-01",
+    "node": {
+      "repo": "IntersectMBO/cardano-node",
+      "revision": "90bc1cd9380a78a63091ff673f8c5693152c8f60",
+      "build": "Official 11.2.1 Linux amd64 release asset; SHA256 88276ed753f460ee876c03c305ad68de9e4a16945f7c741e08130bf296791174 (GitHub marks this tag as a prerelease)."
+    },
+    "cli": "cardano-cli 11.7.0.0 from the same release archive",
+    "setup": [
+      "One stake pool, three DReps, no constitutional committee, testnet magic 42, 200-slot epochs of 0.1 s, generated with cardano-testnet create-env.",
+      "ExperimentalHardForksEnabled and TestDijkstraHardForkAtEpoch 2 in the generated versioned configuration. The epoch trigger changes the era but initially leaves protocol version 10. Two governance actions raised it to 11 then 12.",
+      "The recorded transaction matrix ran after checking protocol version 12: the 32 encodings of the 2026-11-23 run (Conway- and Dijkstra-built payments, registrations, a required signer, metadata, a direct deposit, a sub-transaction, a PlutusV4 reference script, a native and a PlutusV4 guard and an account balance interval, with their mempool encodings), and a balance interval the account does not meet, which the node rejects.",
+      "Every check was rerun on a fresh chain on 2026-12-01 against the newest release of each component (and the newest fork and branch commits named below); nothing is carried over from 2026-11-23. Version labels name exactly what ran. Components that published no new version since 2026-11-23 were rerun at the same version.",
+      "Ogmios and Kupo releases and db-sync 13.8.0.0 ran with the flattened legacy configuration. The IntersectMBO forks of Ogmios (a29c0502) and Kupo (52a9bfd5) ran with both the flattened and the node's versioned configuration.yaml; Kupo also ran connected through the Ogmios fork. db-sync's dijkstra-0-0 release ran from genesis with its own node configuration, after pool1 was re-registered with a BLS key.",
+      "Raw logs, fixtures, resolved build inputs and checksums are retained under content/readiness/dijkstra-runs/2026-12-01/. No signing keys, mnemonics or credentials are retained.",
+      "Not run: Koios (it reads the db-sync tables), required top-level guards, the historical patched gouroboros controls and cardano-node-api, db-sync master (unchanged at c49b7268 since its 2026-11-27 run) and hosted Blockfrost. Pass means only the capability and cases named by that check."
+    ],
+    "recipe": "scripts/readiness/devnet/README.md"
+  },
+  "checks": [
+    {
+      "id": "fork-to-pv12",
+      "title": "Node 11.2.1 forks to Dijkstra and reaches protocol version 12",
+      "summary": "The chain entered Dijkstra at the configured epoch and two governance hard forks raised the protocol version to 12. The protocol-parameter query returns 54 parameters.",
+      "results": [
+        {
+          "kind": "change",
+          "id": "era-dijkstra",
+          "outcome": "pass"
+        },
+        {
+          "kind": "change",
+          "id": "dijkstra-genesis-config",
+          "outcome": "pass"
+        },
+        {
+          "kind": "change",
+          "id": "protocol-parameters",
+          "outcome": "pass"
+        },
+        {
+          "kind": "change",
+          "id": "query-pparams-encoding",
+          "outcome": "pass",
+          "note": "cardano-cli 11.7.0.0 decodes 54 parameters through local state query."
+        }
+      ],
+      "observed": [
+        "hardfork-11.log:\nproposal 6db0a2f1403ee081c8210207dac942beb507893956873175b088c7d8cd3b90ec\nprotocol version 11",
+        "hardfork-12.log:\nproposal ca82efaa61b19ee9becb36d96dbdd59ff979ca29e0b687220374c31543dbcec9\nprotocol version 12"
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/start.sh",
+        "scripts/readiness/devnet/hardfork.sh"
+      ]
+    },
+    {
+      "id": "n2c-handshake",
+      "title": "The node accepts only node-to-client V23; current clients connect",
+      "summary": "Node 11.2.1 refuses V16-V22 and accepts V23. gouroboros v0.224.1, Ogmios v7.0.0, Kupo v2.12 and cardano-db-sync 13.8.0.0 complete the handshake.",
+      "results": [
+        {
+          "kind": "change",
+          "id": "n2c-only-v23",
+          "outcome": "pass"
+        },
+        {
+          "kind": "component",
+          "id": "gouroboros",
+          "version": "v0.224.1",
+          "outcome": "pass"
+        },
+        {
+          "kind": "component",
+          "id": "ogmios",
+          "version": "v7.0.0",
+          "outcome": "pass",
+          "note": "Reaches chain-sync and fails later on the first Dijkstra block (service-decoding)."
+        },
+        {
+          "kind": "component",
+          "id": "kupo",
+          "version": "v2.12",
+          "outcome": "pass",
+          "note": "Reaches chain-sync and fails later on the first Dijkstra block (service-decoding)."
+        },
+        {
+          "kind": "component",
+          "id": "cardano-db-sync",
+          "version": "13.8.0.0",
+          "outcome": "pass",
+          "note": "Indexes Conway and Dijkstra blocks up to the first PlutusV4 script (db-sync-and-blockfrost)."
+        }
+      ],
+      "observed": [
+        "handshake-node.log:\noffered V16..V22:\noffered V16..V22: refused, reason VersionMismatch ['V23']\noffered V23..V23:\noffered V23..V23: accepted V23 [42, False]",
+        "handshake-v0.224.1.log:\nhandshake ok; mempool capacity 25294848 size 0 transactions 0",
+        "services.log:\nogmios v7.0.0 (b3a830a1)\nogmios exit 1; era at start: \"currentEra\":\"dijkstra\"\nkupo v2.12.0+491918\nkupo exit 1; last logged roll-forward slot: 71",
+        "service-layer.log:\ndb-sync exited; blocks indexed: 170, highest: 169, epoch_param rows: 18"
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/handshake.py",
+        "scripts/readiness/devnet/probe/main.go",
+        "scripts/readiness/devnet/services.sh",
+        "scripts/readiness/devnet/service-layer.sh"
+      ]
+    },
+    {
+      "id": "cross-era-submission",
+      "title": "Conway and Dijkstra transactions submitted after the fork",
+      "summary": "At protocol version 12 the node accepts Conway-built and Dijkstra-built transactions, keeps both in the mempool in the three-element form, and rejects the deposit-less registration certificate, as on 2026-11-23.",
+      "results": [
+        {
+          "kind": "change",
+          "id": "mempool-cross-era",
+          "outcome": "pass"
+        },
+        {
+          "kind": "change",
+          "id": "mempool-tx-is-valid",
+          "outcome": "pass"
+        },
+        {
+          "kind": "change",
+          "id": "removed-encodings",
+          "outcome": "pass",
+          "note": "Only the deposit-less registration was exercised here; ccl-quicktx covers deregistration."
+        }
+      ],
+      "observed": [
+        "transactions.log:\n## conway-payment (conway build-raw)\n## conway-legacy-reg (conway build-raw)\nError: The era of the node and the tx do not match. The node is running in the Dijkstra era, but the transaction is for the Conway era.\n## conway-reg-with-deposit (conway build-raw)\n## conway-required-signer (conway build-raw)\n## conway-metadata (conway build-raw)\n## dijkstra-payment (dijkstra build-raw)\n## dijkstra-legacy-reg (dijkstra build-raw)\nError: /tmp/dijkstra-11.2.1/work/tx/kd0.cert: TextEnvelope decode error: DecoderErrorDeserialiseFailure \"DijkstraTxCert DijkstraEra\" (DeserialiseFailure 2 \"Certificates without deposits are no longer supported\")\n## dijkstra-reg-with-deposit (dijkstra build-raw)\n## dijkstra-metadata (dijkstra build-raw)",
+        "tx-decode-v0.224.1.log:\nmempool-conway-payment         head 83a3: type 6: decoded\nmempool-conway-reg-with-deposit head 83a4: type 6: decoded\nmempool-conway-required-signer head 83a4: type 6: decoded\nmempool-conway-metadata        head 83a4: type 6: decoded"
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/transactions.sh",
+        "scripts/readiness/devnet/txid.py"
+      ]
+    },
+    {
+      "id": "advanced-transactions",
+      "title": "Direct deposits, sub-transactions, guards, balance intervals and PlutusV4 are accepted",
+      "summary": "cardano-cli 11.7.0.0 builds every Dijkstra body feature this run exercised, and the node accepts them: a direct deposit (the account balance rose to 2 ADA), a top-level transaction carrying a signed sub-transaction, an output holding a PlutusV4 reference script, a native guard, a PlutusV4 guard whose script ran in phase two, and an account balance interval. A balance interval the account does not meet is rejected with BalancesOutsideAccountBalanceIntervals.",
+      "results": [
+        {
+          "kind": "change",
+          "id": "account-enhancements",
+          "outcome": "pass",
+          "note": "A direct deposit and an account balance interval; an unmet interval is rejected."
+        },
+        {
+          "kind": "change",
+          "id": "nested-transactions",
+          "outcome": "pass",
+          "note": "One sub-transaction without scripts."
+        },
+        {
+          "kind": "change",
+          "id": "guards",
+          "outcome": "pass",
+          "note": "A native signature guard and a PlutusV4 guard on body key 14; required top-level guards were not exercised."
+        },
+        {
+          "kind": "change",
+          "id": "plutus-v4",
+          "outcome": "pass",
+          "note": "A PlutusV4 reference script is stored, and an always-succeeding PlutusV4 script runs as a guard."
+        }
+      ],
+      "observed": [
+        "advanced.log:\n## dijkstra-direct-deposit (build-raw)\naccount after deposit: {\"address\":\"stake_test1ur2x3z76x8z3vx2fe3fvqu5xfa2dwc5uj0xw0xhyml74r9cmp3js3\",\"govActionDeposits\":{},\"rewardAccountBalance\":2000000,\"stakeRegistrationDeposit\":400000}\n## dijkstra-sub-transaction (sub-transaction build-raw, embedded)\n## dijkstra-plutusv4-reference-script (build-raw)\n## dijkstra-native-guard (build-raw)\n## dijkstra-plutusv4-guard (build-raw)\n## dijkstra-balance-interval (build-raw)\n## dijkstra-balance-interval-unmet (build-raw, expected rejection)\nError: Error while submitting tx: ShelleyTxValidationError ShelleyBasedEraDijkstra (DijkstraApplyTxError (LedgerFailure (DijkstraEntitiesFailure (BalancesOutsideAccountBalanceIntervals (NonEmptyMap (fromList [(AccountAddress {aaNetworkId = Testnet, aaId = Acco…"
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/advanced.sh"
+      ]
+    },
+    {
+      "id": "block-shape",
+      "title": "The node's Dijkstra block: non-segregated body, ten-field header; gouroboros v0.224.1 decodes it",
+      "summary": "Node 11.2.1 still emits a two-element Dijkstra block with a non-segregated body and a ten-field header whose protocol version reads 12.0 after the governance forks. gouroboros v0.224.1 decodes all 186 Dijkstra blocks it synced.",
+      "results": [
+        {
+          "kind": "change",
+          "id": "block-body-non-segregated",
+          "outcome": "pass"
+        },
+        {
+          "kind": "change",
+          "id": "header-version-info",
+          "outcome": "fail",
+          "note": "The node emits the ten-field header with protocol_version."
+        },
+        {
+          "kind": "component",
+          "id": "gouroboros",
+          "version": "v0.224.1",
+          "outcome": "pass"
+        }
+      ],
+      "observed": [
+        "block-shape.log:\narray[2]\n  [0] array[2]\n    [0] array[10]\n      [0] 25\n      [1] 409\n      [2] bytes[32]\n      [3] bytes[32]\n      [4] bytes[32]\n      [5] array[2]\n      [6] 4\n      [7] bytes[32]\n      [8] array[4]\n      [9] array[2]\n    [1] bytes[448]\n  [1] array[3]\n    [0] array[0]\n\n    [1] None\n    [2] None \n(consumed 855 of 855 bytes)",
+        "chain-v0.224.1.log:\ntip slot 4219\n    25  Conway: block decoded\n   186  Dijkstra: block decoded\n    19  Dijkstra: transaction DetermineTransactionType: unknown transaction type; forced Dijkstra decode: failed to decode TxIsValid: CBOR value is not a boolean"
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/probe/main.go",
+        "scripts/readiness/devnet/cbor_dump.py"
+      ]
+    },
+    {
+      "id": "service-decoding",
+      "title": "Ogmios and Kupo releases still stop at the first Dijkstra block",
+      "summary": "Ogmios v7.0.0 and Kupo v2.12, built on node 11.0.1 and still the newest releases, exit at the first Dijkstra block of node 11.2.1 with a chain-sync DeserialiseFailure.",
+      "results": [
+        {
+          "kind": "component",
+          "id": "ogmios",
+          "version": "v7.0.0",
+          "outcome": "fail"
+        },
+        {
+          "kind": "component",
+          "id": "kupo",
+          "version": "v2.12",
+          "outcome": "fail"
+        }
+      ],
+      "observed": [
+        "services.log:\nogmios v7.0.0 (b3a830a1)\nogmios exit 1; era at start: \"currentEra\":\"dijkstra\"\nServerHasAgency (SingNext SingMustReply) (DeserialiseFailure 865 \"expected list len or indef\")\nkupo v2.12.0+491918\nkupo exit 1; last logged roll-forward slot: 71\nServerHasAgency (SingNext SingCanAwait) (DeserialiseFailure 864 \"expected list len or indef\")"
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/services.sh"
+      ]
+    },
+    {
+      "id": "tx-era-detection",
+      "title": "gouroboros v0.224.1 reports ordinary Dijkstra transactions as Conway",
+      "summary": "DetermineTransactionType in v0.224.1, as in v0.221.0, returns Conway (type 6) for every three-element Dijkstra transaction without a Dijkstra-only field, and Dijkstra (type 7) only for direct deposits, sub-transactions, guards and balance intervals. Chain sync decodes every block but fails to re-decode the 19 transactions in Dijkstra blocks. Its output matches v0.221.0's line for line.",
+      "results": [
+        {
+          "kind": "component",
+          "id": "gouroboros",
+          "version": "v0.224.1",
+          "outcome": "fail"
+        }
+      ],
+      "observed": [
+        "tx-decode-v0.224.1.log:\ndijkstra-direct-deposit        head 83a4: type 7: decoded\ndijkstra-metadata              head 83a4: type 6: decoded\ndijkstra-payment               head 83a3: type 6: decoded\ndijkstra-sub-transaction       head 83a4: type 7: decoded",
+        "chain-v0.224.1.log:\n    19  Dijkstra: transaction DetermineTransactionType: unknown transaction type; forced Dijkstra decode: failed to decode TxIsValid: CBOR value is not a boolean"
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/probe/main.go",
+        "scripts/readiness/devnet/transactions.sh",
+        "scripts/readiness/devnet/advanced.sh"
+      ]
+    },
+    {
+      "id": "tool-upgrades",
+      "title": "txtop's latest release connects; with gouroboros v0.221.0 it lists a Dijkstra payment",
+      "summary": "txtop v0.17.0 (gouroboros v0.215.0) and the same release raised to gouroboros v0.221.0 both connect and show mempool sizes. Twice in a row, the raised build listed a Dijkstra payment submitted while it ran and the release did not. txtop v0.17.0 no longer builds with gouroboros v0.222.0 or later: Connection.Close now takes a context, so a pin raise past v0.221.0 needs a code change (txtop's unreleased main has it).",
+      "results": [
+        {
+          "kind": "tool",
+          "id": "txtop",
+          "version": "v0.17.0 (gouroboros v0.215.0)",
+          "outcome": "fail",
+          "note": "Connects and shows mempool sizes, but does not list the Dijkstra payment."
+        },
+        {
+          "kind": "tool",
+          "id": "txtop",
+          "version": "v0.17.0 with gouroboros v0.221.0",
+          "outcome": "pass",
+          "note": "Connects and lists the Dijkstra payment."
+        }
+      ],
+      "observed": [
+        "txtop-release.log:\ntxtop-release: Mempool capacity (bytes): 25294848\ntxtop-release lists the Dijkstra payment 6f4558b5571a3734: no; errors drawn: \ntxtop-raised: Mempool capacity (bytes): 25294848\ntxtop-raised lists the Dijkstra payment 1fed0d78d263b0ef: yes; errors drawn: \ntxtop-release: Mempool capacity (bytes): 25294848\ntxtop-release lists the Dijkstra payment 1e35412e316c1016: no; errors drawn: \ntxtop-raised: Mempool capacity (bytes): 25294848\ntxtop-raised lists the Dijkstra payment 0d26d8d36ef31587: yes; errors drawn: ",
+        "txtop-gouroboros-raise-build.log:\n## txtop v0.17.0 (cc1ebf82) with gouroboros v0.222.0: go build\n./main.go:295:5: not enough arguments in call to oConn.Close\n./main.go:303:5: not enough arguments in call to oConn.Close\n./main.go:307:4: not enough arguments in call to oConn.Close"
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/tools.sh"
+      ]
+    },
+    {
+      "id": "pallas-chain-sync",
+      "title": "Pallas v1.5.1 decodes no Dijkstra block from the node",
+      "summary": "Built with the unstable feature, Pallas v1.5.1 (2b111ca8, the stable release of 2026-11-28 and main's head) decodes every Conway block and no Dijkstra block: the header decoder requires the twelve fields of the target CDDL, and the node emits ten. Open PRs #875 and #885 change the block and header decoders.",
+      "results": [
+        {
+          "kind": "component",
+          "id": "pallas",
+          "version": "v1.5.1",
+          "outcome": "fail",
+          "note": "Built with the unstable feature."
+        }
+      ],
+      "observed": [
+        "pallas-chain-v1.5.1.log:\nera tag 7: 25 blocks decoded, 0 transactions, 0 failed\nera tag 8: 0 blocks decoded, 0 transactions, 192 failed\n  first failure: block 857 bytes: Invalid CBOR structure: missing value at index 10 (HeaderBody::block_body_contains_leios_cert) in map or array starting at position 4"
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/pallas-probe/main.rs",
+        "scripts/readiness/devnet/build-pallas-probe.sh"
+      ]
+    },
+    {
+      "id": "pallas-transactions",
+      "title": "Pallas decodes every Dijkstra transaction when told the era",
+      "summary": "decode_for_era(Era::Dijkstra) in v1.5.1 reads all 32 encodings, guards and balance intervals included. MultiEraTx::decode still reports an unknown structure for every three-element transaction. Same as v1.5.0-rc.3 on 2026-11-23.",
+      "results": [
+        {
+          "kind": "component",
+          "id": "pallas",
+          "version": "v1.5.1",
+          "outcome": "pass",
+          "note": "Only through decode_for_era(Era::Dijkstra) with the unstable feature; MultiEraTx::decode still fails."
+        }
+      ],
+      "observed": [
+        "pallas-txs-v1.5.1.log:\nconway-payment                 head 84a3: Conway: decoded, 1 inputs, 1 outputs; forced Dijkstra decode: ok, 1 inputs\ndijkstra-balance-interval      head 83a4: decode: Unknown CBOR structure: 83a400d90102818258206fa61b6956ef105ca2b534d99ce8559ede660c5629280b0e212223f8460b02c506018182581d60e9e4b22c52050e1646ff526d3e322125557625; forced Dijkstra decode: ok, 1 inputs\ndijkstra-plutusv4-guard        head 83a6: decode: Unknown CBOR structure: 83a600d9010281825820e006eb5c2732d9ba5c91c88c7d9fae9052e96ffd52fe06c23630aea7b1b930f9050dd9010281825820e006eb5c2732d9ba5c91c88c7d9fae9052; forced Dijkstra decode: ok, 1 inputs\ndijkstra-sub-transaction       head 83a4: decode: Unknown CBOR structure: 83a400d9010281825820e006eb5c2732d9ba5c91c88c7d9fae9052e96ffd52fe06c23630aea7b1b930f902018182581d60e9e4b22c52050e1646ff526d3e322125557625; forced Dijkstra decode: ok, 1 inputs"
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/pallas-probe/main.rs",
+        "scripts/readiness/devnet/build-pallas-probe.sh",
+        "scripts/readiness/devnet/transactions.sh",
+        "scripts/readiness/devnet/advanced.sh"
+      ]
+    },
+    {
+      "id": "cml-decoding",
+      "title": "CML 6.2.0 decodes no Dijkstra block or transaction",
+      "summary": "CML 6.2.0, still the newest release, decodes the Conway control block and none of the 192 Dijkstra blocks, and rejects every three-element transaction.",
+      "results": [
+        {
+          "kind": "component",
+          "id": "cardano-multiplatform-lib-cml",
+          "version": "6.2.0",
+          "outcome": "fail"
+        }
+      ],
+      "observed": [
+        "cml-blocks.log:\nera tag 7: 1 blocks; MultiEraBlock decoded 1, Conway Block decoded 1\nera tag 8: 192 blocks; MultiEraBlock decoded 0, Conway Block decoded 0\n  first MultiEraBlock failure: Deserialization: No variant matched\n  first Conway Block failure: Deserialization: Definite length mismatch: found 2",
+        "cml-txs.log:\nconway-payment                 head 84a3: decoded, 1 inputs\ndijkstra-payment               head 83a3: decode: Deserialization: Definite length mismatch: found 3\ndijkstra-sub-transaction       head 83a4: decode: Deserialization: Definite length mismatch: found 3"
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/cml-probe/main.rs",
+        "scripts/readiness/devnet/build-cml-probe.sh"
+      ]
+    },
+    {
+      "id": "js-sdk-transactions",
+      "title": "@cardano-sdk/core 0.47.1 and @laceio/cardano 0.1.1 fail on balance intervals; @laceio/cardano 0.2.0-canary.3 reads all",
+      "summary": "@cardano-sdk/core 0.47.1 decodes and re-encodes byte for byte 29 of the 32 encodings, including direct deposits, a sub-transaction, native and PlutusV4 guards and a PlutusV4 reference script. It fails on all three balance-interval encodings: it reads body key 26 keyed by credential, while the node keys it by reward account, as the target CDDL does. cardano-js-sdk's code is maintained in lace-sdk as @laceio/cardano; its stable 0.1.1 gives the same output as 0.47.1, and the 0.2.0-canary.3 prerelease (still the newest) decodes and re-encodes byte for byte all 32 with the on-chain ids.",
+      "results": [
+        {
+          "kind": "component",
+          "id": "cardano-js-sdk",
+          "version": "@cardano-sdk/core 0.47.1",
+          "outcome": "fail",
+          "note": "Balance intervals (body key 26) are keyed by credential instead of reward account."
+        },
+        {
+          "kind": "component",
+          "id": "cardano-js-sdk",
+          "version": "@laceio/cardano 0.1.1",
+          "outcome": "fail",
+          "note": "Same code as @cardano-sdk/core 0.47.1: balance intervals keyed by credential."
+        },
+        {
+          "kind": "component",
+          "id": "cardano-js-sdk",
+          "version": "@laceio/cardano 0.2.0-canary.3",
+          "outcome": "pass",
+          "note": "Prerelease. All 32 encodings, balance intervals included."
+        }
+      ],
+      "observed": [
+        "js-sdk-txs.log:\n@cardano-sdk/core 0.47.1\ndijkstra-balance-interval          head 83a4: decode: Major type mismatch, expected type 4 but got 2\ndijkstra-balance-interval-unmet    head 83a4: decode: Major type mismatch, expected type 4 but got 2\nmempool-dijkstra-balance-interval  head 83a4: decode: Major type mismatch, expected type 4 but got 2",
+        "lace-cardano-0.2.0-canary.3-txs.log:\n@laceio/cardano 0.2.0-canary.3\ndijkstra-balance-interval          head 83a4: decoded, 1 inputs, 0 certificates, isValid true, id 0ee2261a876b1e53…, round-trip exact; accountBalanceIntervals 1\ndijkstra-balance-interval-unmet    head 83a4: decoded, 1 inputs, 0 certificates, isValid true, id 36d5a27efc58b388…, round-trip exact; accountBalanceIntervals 1\nmempool-dijkstra-balance-interval  head 83a4: decoded, 1 inputs, 0 certificates, isValid true, id 0ee2261a876b1e53…, round-trip exact; accountBalanceIntervals 1"
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/js-probe/probe.cjs",
+        "scripts/readiness/devnet/transactions.sh",
+        "scripts/readiness/devnet/advanced.sh"
+      ]
+    },
+    {
+      "id": "db-sync-and-blockfrost",
+      "title": "cardano-db-sync 13.8.0.0 indexes Dijkstra blocks until the first PlutusV4 script; Blockfrost v7.0.1 serves them",
+      "summary": "On node 11.2.1, db-sync 13.8.0.0, still the newest release, indexes Conway and Dijkstra blocks with no decoder failure until the first PlutusV4 script, where its scripttype enum has no plutusV4 value. Blockfrost v7.0.1 serves the indexed blocks, transactions and protocol version 12; /network/eras answers HTTP 500.",
+      "results": [
+        {
+          "kind": "component",
+          "id": "cardano-db-sync",
+          "version": "13.8.0.0",
+          "outcome": "fail",
+          "note": "Stops at the first PlutusV4 script."
+        },
+        {
+          "kind": "component",
+          "id": "blockfrost",
+          "version": "v7.0.1",
+          "outcome": "fail",
+          "note": "Serves Dijkstra blocks and transactions; /network/eras fails on protocol version 12."
+        }
+      ],
+      "observed": [
+        "service-layer.log:\ndb-sync exited; blocks indexed: 170, highest: 169, epoch_param rows: 18\ndb-sync 13.8.0.0 chain-sync decoder failures: 0\ndb-sync errors logged: 6\n[2026-12-01 13:24:09.4944Z][devbox:DBSync.Message](Warning,162) Database transaction error: DbSessionError {dbSessionErrCallStack = DbCallStack {dbCsFncName = \"insertScript\", dbCsModule = \"Cardano.DbSync.Era.Universal.Insert.Other\", dbCsFile = \"src/Cardano/DbSync/Era/Universal/Insert/Other.hs\", dbCs\nblockfrost /blocks/latest: {\"height\":169,\"slot\":3404,\"epoch\":17}\nblockfrost /epochs/latest/parameters: {\"epoch\":17,\"protocol_major_ver\":12}\nblockfrost /network/eras: {}"
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/service-layer.sh"
+      ]
+    },
+    {
+      "id": "db-sync-dijkstra-tag",
+      "title": "cardano-db-sync's dijkstra-0-0 release indexes every Dijkstra feature",
+      "summary": "dijkstra-0-0 (commit 8b548af1), the db-sync build its maintainers publish for Dijkstra networks so downstream tools can start their updates, synced this devnet from genesis with no decoder failure or error line. Every submitted transaction is indexed, the sub-transaction with its own row and parent, and its output's later spend. The direct deposit, both guards, the balance interval, the PlutusV4 reference script, pool1's BLS key and proof of possession, and all 24 new protocol parameters match the node. Its schema is marked provisional; redeemer details are checked separately (db-sync-dijkstra-redeemers).",
+      "results": [
+        {
+          "kind": "component",
+          "id": "cardano-db-sync",
+          "version": "dijkstra-0-0 8b548af1",
+          "outcome": "pass",
+          "note": "Every Dijkstra feature indexed; provisional schema."
+        },
+        {
+          "kind": "change",
+          "id": "plutus-v4",
+          "outcome": "pass",
+          "note": "A PlutusV4 reference script and a PlutusV4 guard are indexed."
+        },
+        {
+          "kind": "change",
+          "id": "nested-transactions",
+          "outcome": "pass",
+          "note": "The sub-transaction has its own row, its parent, and its output's later spend."
+        }
+      ],
+      "observed": [
+        "db-sync-dijkstra-0-0-report.log:\ndb-sync: sub-transaction parent is the top-level tx? t; its tx_in rows: 1, tx_out rows: 1\ndb-sync: direct_deposit rows of the tx: stake_test1ur2x3z76x8z3vx2fe3fvqu5xfa2dwc5uj0xw0xhyml74r9cmp3js3 2000000\ndb-sync tx_guard rows of native-guard tx: index=0 credential=6d63364b8ae1f4469abb3a1434b13834a8f21088f5bcdf305311f71f has_script=true\ndb-sync tx_guard rows of plutusv4-guard tx: index=0 credential=31a78786b5989dc6fd2d4ab15b297069e94106ecacceb8eb29e1b681 has_script=true\ndb-sync pool_update of the tx: bls_key matches node: true, bls_key_pop matches node: true\nnode's new Dijkstra parameter fields: 24; stored with the node's value: 24; wrong or missing: none"
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/db-sync.sh",
+        "scripts/readiness/devnet/pool-bls.sh",
+        "scripts/readiness/devnet/blockfrost.sh"
+      ]
+    },
+    {
+      "id": "db-sync-dijkstra-redeemers",
+      "title": "In dijkstra-0-0, guard redeemers have no script hash and Dijkstra redeemer fees are 0",
+      "summary": "The PlutusV4 guard's redeemer is stored with purpose guard and no script hash (the guarding credential is in tx_guard), and every redeemer of the Dijkstra era is stored with fee 0 although the execution prices are not 0: getPrices has no Dijkstra case. The second was reported on issue #2194 on 2026-12-01 by another user and reproduced here.",
+      "results": [
+        {
+          "kind": "component",
+          "id": "cardano-db-sync",
+          "version": "dijkstra-0-0 8b548af1",
+          "outcome": "fail",
+          "note": "Guard redeemers have no script hash; Dijkstra redeemer fees are 0."
+        }
+      ],
+      "observed": [
+        "db-sync-dijkstra-0-0-report.log:\ndb-sync redeemers of plutusv4-guard tx: guard script_hash=NULL mem=20000",
+        "db-sync-dijkstra-0-0-redeemer-fees.log:\n# redeemer rows of db-sync dijkstra-0-0 (8b548af1) on this devnet; every tx below is in the Dijkstra era\n# tx_hash|purpose|redeemer.fee|unit_mem|unit_steps|tx.fee\n70e2b938d4f757740922bb6c89579c1fdb324af918118db26fe8ba716470682a|guard|0|20000|2000000|1000000\n41563faef0ca2de65483c55c448dc2eb7146570d05215d9ea33839769581f5c5|spend|0|2000000|800000000|173649"
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/db-sync.sh"
+      ]
+    },
+    {
+      "id": "csl-decoding",
+      "title": "CSL 17.0.0, 15.0.3 and 18.0.0-beta.1 decode no Dijkstra block or advanced transaction",
+      "summary": "All three versions, still the newest, decode plain Dijkstra transactions only by re-encoding them in the four-element form, and fail on every direct deposit, sub-transaction, guard, balance interval and PlutusV4 reference script, and on all 192 Dijkstra blocks.",
+      "results": [
+        {
+          "kind": "component",
+          "id": "cardano-serialization-lib-csl",
+          "version": "17.0.0",
+          "outcome": "fail"
+        },
+        {
+          "kind": "component",
+          "id": "cardano-serialization-lib-csl",
+          "version": "15.0.3",
+          "outcome": "fail"
+        },
+        {
+          "kind": "component",
+          "id": "cardano-serialization-lib-csl",
+          "version": "18.0.0-beta.1",
+          "outcome": "fail"
+        }
+      ],
+      "observed": [
+        "csl18b-txs.log:\ndijkstra-native-guard                head 83a4: Transaction error: Deserialization failed in Transaction.body.TransactionBody.required_signers.Ed25519KeyHashes.Ed25519KeyHash because: Invalid cbor: not the right type, expected ; FixedTransaction error: Deserialization failed in Transaction.body.TransactionBody.required_signers.Ed25519KeyHashes.Ed25519KeyHash because: Invalid cbor: not the right ty…\ndijkstra-payment                     head 83a3: Transaction decoded, 1 inputs, re-encode differs; FixedTransaction decoded, id abce17f686b2a356…\ndijkstra-sub-transaction             head 83a4: Transaction error: Deserialization failed in Transaction.body.TransactionBody because: Found unexpected key 23; FixedTransaction error: Deserialization failed in Transaction.body.TransactionBody because: Found unexpected key 23",
+        "csl18b-blocks.log:\ncardano-serialization-lib 18.0.0-beta.1\n192 blocks (type 8 = Dijkstra):\n  192  Block error: Deserialization failed in Block because: Definite length mismatch: found 2; FixedBlock error: Deserialization: Definite length mismatch: found 2"
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/csl-probe/probe.cjs",
+        "scripts/readiness/devnet/probe/main.go"
+      ]
+    },
+    {
+      "id": "pycardano-transactions",
+      "title": "PyCardano 0.19.2 fails on Dijkstra metadata and every advanced body",
+      "summary": "PyCardano 0.19.2, still the newest release, decodes plain Dijkstra payments but fails on Dijkstra transactions with metadata, direct deposits, sub-transactions, guards, balance intervals and PlutusV4 scripts.",
+      "results": [
+        {
+          "kind": "component",
+          "id": "pycardano",
+          "version": "v0.19.2",
+          "outcome": "fail"
+        }
+      ],
+      "observed": [
+        "pycardano-txs.log:\ndijkstra-metadata                    head 83a4: error: DeserializeException: Cannot deserialize object: CBORTag(259, {0: {674: {'msg': ['devnet']}}}) in any valid type from (<class 'bool'>, <class 'NoneType'>).\ndijkstra-payment                     head 83a3: decoded, 1 inputs, id abce17f686b2a356…, re-encode exact\ndijkstra-sub-transaction             head 83a4: error: DeserializeException: Unexpected map key 23 in CBOR."
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/py-probe/probe.py"
+      ]
+    },
+    {
+      "id": "jvm-codecs",
+      "title": "cardano-client-lib 0.8.0-pre8 reads Dijkstra transactions; Yaci 0.5.0-pre17 decodes every Dijkstra block",
+      "summary": "Yaci 0.5.0-pre17 decodes all 192 Dijkstra blocks and their transaction bodies, and a Conway control block. cardano-client-lib 0.8.0-pre8 reads the direct deposit, sub-transaction, guards and balance interval and, read with Era.Dijkstra, gives the on-chain id and an exact re-encoding for 31 of 32 encodings; the PlutusV4 guard transaction gets another id because the model re-encodes its body keys in its own order (RawTx gives the right id). Read without an era, plain Dijkstra transactions are re-encoded in the four-element Conway shape. 0.7.3 fails on guards and Dijkstra metadata. Neither library has a newer release.",
+      "results": [
+        {
+          "kind": "component",
+          "id": "bloxbean-cardano-client-library",
+          "version": "0.8.0-pre8",
+          "outcome": "fail",
+          "note": "One wrong transaction id (PlutusV4 guard); era-less reading re-encodes the Conway shape."
+        },
+        {
+          "kind": "component",
+          "id": "bloxbean-cardano-client-library",
+          "version": "0.7.3",
+          "outcome": "fail"
+        },
+        {
+          "kind": "component",
+          "id": "yaci",
+          "version": "0.5.0-pre17",
+          "outcome": "pass"
+        }
+      ],
+      "observed": [
+        "yaci-0.5.0-pre17-blocks.log:\nyaci 0.5.0-pre17\n193 blocks, 19 transaction bodies in decoded blocks\n     1  era Conway: block decoded\n   192  era Dijkstra: block decoded",
+        "ccl-0.8.0-pre8-era-decode.log:\ndijkstra-balance-interval                    raw id = chain | era-less: model id = chain, re-encode exact | Dijkstra: model id = chain, re-encode exact\ndijkstra-plutusv4-guard                      raw id = chain | era-less: model id ≠ chain (36fe9587e25c…), re-encode differs(83a6), guards=1 | Dijkstra: model id ≠ chain (36fe9587e25c…), re-encode differs(83a6), guards=1",
+        "ccl-0.7.3-txs.log:\ndijkstra-metadata                    head 83a4: error: IndexOutOfBoundsException: Index 3 out of bounds for length 3\ndijkstra-native-guard                head 83a4: error: ClassCastException: class co.nstant.in.cbor.model.Array cannot be cast to class co.nstant.in.cbor.model.ByteString (co.nstant.in.cbor.model.Array and co.nstant."
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/jvm-probe/run.sh",
+        "scripts/readiness/devnet/jvm-probe/CclProbe.java",
+        "scripts/readiness/devnet/jvm-probe/YaciProbe.java",
+        "scripts/readiness/devnet/jvm-probe/ccl-e2e/BranchProbe.java"
+      ]
+    },
+    {
+      "id": "fork-chain-sync",
+      "title": "The IntersectMBO forks of Ogmios and Kupo read every Dijkstra block and transaction, and Kupo now follows Ogmios too",
+      "summary": "Not merged upstream or released. Ogmios fork a29c0502 (2026-11-30) syncs all Dijkstra blocks and returns full Dijkstra transactions (direct deposits as credits, guards, balance intervals, sub-transactions, PlutusV4 redeemers and scripts), with the flattened configuration and, new since 2026-11-24, with the node's own versioned configuration.yaml (fork PR #42). Kupo fork 52a9bfd5 (2026-11-30) indexes the whole chain connected to the node, with either configuration, and, new (fork PR #28), connected through the Ogmios fork: every test transaction has the outputs Ogmios reports, and the sub-transaction's own output is indexed with its later spend in both modes.",
+      "results": [
+        {
+          "kind": "component",
+          "id": "ogmios",
+          "version": "IntersectMBO fork a29c0502",
+          "outcome": "pass",
+          "note": "Chain sync from origin to the tip with every Dijkstra field, with the flattened and the versioned configuration."
+        },
+        {
+          "kind": "component",
+          "id": "kupo",
+          "version": "IntersectMBO fork 52a9bfd5",
+          "outcome": "pass",
+          "note": "Indexes every block to the tip, sub-transaction outputs and their spends included, from the node or through the Ogmios fork."
+        }
+      ],
+      "observed": [
+        "ogmios-fork-versioned-config.log:\n## versioned configuration.yaml\ntip slot 8647\nblocks per era {\"conway\":25,\"dijkstra\":412}\nchain sync reached the tip\ntx dijkstra-balance-interval: dijkstra block 172; fields accountBalanceIntervals,fee,id,inputs,outputs,signatories,spends\ntx dijkstra-sub-transaction: dijkstra block 171; fields fee,id,inputs,outputs,signatories,spends,subTransactions\nqueryLedgerState/protocolParameters: ok {\"minFeeCoefficient\":1,\"minFeeConstant\":{\"ada\":{\"lovelace\":0}},\"minFeeReferenceScripts\":{\"base\":15,\"range\":25600,\"multiplier\":1.2},\"maxBlockBodySize\":{\"bytes\":6\nqueryLedgerState/tip: ok {\"slot\":8649,\"id\":\"f78ce5d51cbcb19324b93ad4c0bb260716b58d346a1a83f189fe545a43b587af\"}",
+        "kupo-fork-via-ogmios.log:\n## through the Ogmios fork (a29c0502), versioned configuration.yaml\nadv-split: 8 outputs indexed\ndijkstra-sub-transaction: 1 outputs indexed\nsplit: 10 outputs indexed\nlast logged roll-forward slot: 11911",
+        "kupo-fork-sub-transaction.log:\n## direct: checkpoint 12131 tip 12131\n{\"tx\":\"4bc46317\",\"index\":0,\"created\":3436,\"spent\":12028}\n## via: checkpoint 13058 tip 13058\n{\"tx\":\"4bc46317\",\"index\":0,\"created\":3436,\"spent\":12028}"
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/forks.sh",
+        "scripts/readiness/devnet/ogmios-probe/probe.mjs"
+      ]
+    },
+    {
+      "id": "fork-ogmios-api",
+      "title": "The Ogmios fork evaluates, submits, follows the mempool and answers Dijkstra protocol parameters",
+      "summary": "Ogmios fork a29c0502 evaluates a PlutusV4 guard, submits a Dijkstra payment with the right id, lists it through acquireMempool and nextTransaction, and answers a repeated submission with a ledger error. queryLedgerState/protocolParameters returns 53 fields that carry every one of the node's 54 parameter values, including the Leios and Peras parameters and a 251-entry PlutusV4 cost model.",
+      "results": [
+        {
+          "kind": "component",
+          "id": "ogmios",
+          "version": "IntersectMBO fork a29c0502",
+          "outcome": "pass",
+          "note": "Dijkstra protocol parameters match the node's."
+        }
+      ],
+      "observed": [
+        "ogmios-fork-api.log:\npayment id (cardano-cli): d84182da79e988644f28fa4b7263937c44fd11f66b41f31d1d1f05dd12bd1001\nevaluateTransaction (payment): ok []\nevaluateTransaction (PlutusV4 guard): ok [{\"validator\":{\"index\":0,\"purpose\":\"guard\"},\"budget\":{\"memory\":500,\"cpu\":64100}}]\nsubmitTransaction (payment): ok {\"transaction\":{\"id\":\"d84182da79e988644f28fa4b7263937c44fd11f66b41f31d1d1f05dd12bd1001\"}}\nacquireMempool: ok {\"acquired\":\"mempool\",\"slot\":9182}\nsizeOfMempool: ok {\"maxCapacity\":{\"bytes\":25294848},\"currentSize\":{\"bytes\":239},\"transactions\":{\"count\":1}}\nnextTransaction: ok {\"transaction\":{\"id\":\"d84182da79e988644f28fa4b7263937c44fd11f66b41f31d1d1f05dd12bd1001\",\"spends\":\"inputs\",\"inputs\":[{\"transaction\":{\"id\":\"5b788415367efb1cdfc5010794f4bf4b35149b6bfaa03da3eeae167928110d…\nreleaseMempool: ok {\"released\":\"mempool\"}\nsubmitTransaction (same payment again): ERROR {\"code\":3173,\"message\":\"All inputs of the transaction are already spent. This usually means that the transaction has already been included in the ledger, so there's no need t…",
+        "ogmios-fork-chain-sync.log:\nqueryLedgerState/protocolParameters: ok {\"minFeeCoefficient\":1,\"minFeeConstant\":{\"ada\":{\"lovelace\":0}},\"minFeeReferenceScripts\":{\"base\":15,\"range\":25600,\"multiplier\":1.2},\"maxBlockBodySize\":{\"bytes\":6"
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/forks.sh",
+        "scripts/readiness/devnet/ogmios-probe/api.mjs",
+        "scripts/readiness/devnet/ogmios-probe/probe.mjs"
+      ]
+    },
+    {
+      "id": "blockfrost-dijkstra-data",
+      "title": "Past db-sync's PlutusV4 stop, Blockfrost v7.0.1 serves wrong UTxOs and balances for sub-transactions and direct deposits",
+      "summary": "With plutusV4 added to db-sync's enum by hand (this experiment's workaround), db-sync 13.8.0.0 indexes the PlutusV4 script, direct deposit, guards and balance interval but not the sub-transaction, and exits on the first spend of the sub-transaction's output. Blockfrost v7.0.1 then answers as on 2026-11-23: /txs/<sub-transaction> is 404, the sub-transaction's output is missing, the direct deposit is missing from the account, the PlutusV4 script type and the guard redeemer purpose are outside the API schema, the guard redeemer has an empty script_hash, and /network/eras answers HTTP 500.",
+      "results": [
+        {
+          "kind": "component",
+          "id": "cardano-db-sync",
+          "version": "13.8.0.0",
+          "outcome": "fail",
+          "note": "Exits at the first PlutusV4 script. With plutusV4 added by hand, it skips sub-transactions and exits on the first spend of a sub-transaction output."
+        },
+        {
+          "kind": "component",
+          "id": "blockfrost",
+          "version": "v7.0.1",
+          "outcome": "fail",
+          "note": "Wrong UTxO set after a sub-transaction, direct deposits missing from balances, plutusV4 and guard outside the API schema, /network/eras HTTP 500."
+        }
+      ],
+      "observed": [
+        "blockfrost-resume.log:\ndb-sync stopped at block 169\nALTER TYPE\nnode tip: {\"block\":986}\ndb-sync exited; highest block indexed: 621",
+        "blockfrost-probe.log:\n/txs/<sub>: 404\nblockfrost /accounts/<stake>: {\"active\":false,\"controlled_amount\":\"0\",\"withdrawable_amount\":\"0\"}\nblockfrost /scripts/<hash>: {\"type\":\"plutusV4\",\"serialised_size\":6} (OpenAPI enum: timelock, plutusV1, plutusV2, plutusV3)\nblockfrost /epochs/latest/parameters: {\"protocol_major_ver\":12,\"fields\":56,\"cost_models_raw\":[\"PlutusV1\",\"PlutusV2\",\"PlutusV3\",\"PlutusV4\"],\"plutusV4_entries\":251}\nblockfrost /txs/<plutusv4-guard>/redeemers: [{\"purpose\":\"guard\",\"script_hash\":\"\",\"unit_mem\":\"20000\",\"unit_steps\":\"2000000\"}] (OpenAPI purpose enum: spend, mint, cert, reward, vote, propose)\n/network/eras: HTTP 500\n13:26:44 0|server  | 2026-12-01T13:26:44: Error in /network/eras. TypeError: Cannot read properties of undefined (reading 'is_era_hardfork')"
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/service-layer.sh",
+        "scripts/readiness/devnet/blockfrost.sh"
+      ]
+    },
+    {
+      "id": "blockfrost-platform-submit",
+      "title": "blockfrost-platform cannot submit Dijkstra transactions: 1.0.0 cannot connect, main rejects them before the node",
+      "summary": "blockfrost-platform 1.0.0's version set (V10-V16) is refused by node 11.2.1. Main (d5a48256, unchanged since 2026-11-17) connects with V23, and its /tx/submit pre-check accepts the 5 Conway four-element encodings and rejects all 27 three-element ones with HTTP 400.",
+      "results": [
+        {
+          "kind": "component",
+          "id": "blockfrost",
+          "version": "blockfrost-platform 1.0.0",
+          "outcome": "fail",
+          "note": "No node-to-client V23: cannot connect to an 11.2 node."
+        },
+        {
+          "kind": "component",
+          "id": "blockfrost",
+          "version": "blockfrost-platform main d5a48256",
+          "outcome": "fail",
+          "note": "Rejects every three-element transaction at /tx/submit; Conway four-element transactions pass."
+        }
+      ],
+      "observed": [
+        "platform-handshake.log:\nblockfrost-platform 1.0.0 (offers V10..V16):\noffered V10..V16: refused, reason VersionMismatch ['V23']\nblockfrost-platform main d5a48256 (offers V10..V23):\noffered V10..V23: accepted V23 [42, False]",
+        "platform-submit.log:\nconway-payment                           accepted: forwarded to the node\ndijkstra-payment                         rejected, HTTP 400: {\"tag\":\"TxSubmitFail\",\"contents\":{\"tag\":\"TxCmdTxReadError\",\"contents\":[\"DecoderErrorDeserialiseFailure \\\"Shelley Tx\\\" (DeserialiseFailure 195 (\\\"unexpected type\ndijkstra-sub-transaction                 rejected, HTTP 400: {\"tag\":\"TxSubmitFail\",\"contents\":{\"tag\":\"TxCmdTxReadError\",\"contents\":[\"DecoderErrorDeserialiseFailure \\\"Shelley Tx\\\" (DeserialiseFailure 387 (\\\"unexpected type"
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/platform-probe/src/main.rs",
+        "scripts/readiness/devnet/handshake.py"
+      ]
+    },
+    {
+      "id": "ccl-quicktx",
+      "title": "cardano-client-lib releases build Dijkstra payments, but QuickTx stake registration is rejected",
+      "summary": "Transactions built, signed and submitted by cardano-client-lib through cardano-submit-api 11.2.1. In 0.8.0-pre8 and 0.7.3, payments, metadata and a PlutusV3 lock and spend are accepted; QuickTx registerStakeAddress and deregisterStakeAddress still write the deposit-less certificates, which the node rejects with an era mismatch, while the RegCert and UnregCert models are accepted. 0.7.3 also writes a duplicate vkey witness when one key signs twice and a wrong script integrity hash when two spent outputs share a datum hash; both are rejected, and 0.8.0-pre8 has neither problem.",
+      "results": [
+        {
+          "kind": "component",
+          "id": "bloxbean-cardano-client-library",
+          "version": "0.8.0-pre8",
+          "outcome": "fail",
+          "note": "QuickTx stake registration and deregistration are rejected"
+        },
+        {
+          "kind": "component",
+          "id": "bloxbean-cardano-client-library",
+          "version": "0.7.3",
+          "outcome": "fail",
+          "note": "QuickTx stake registration and deregistration, duplicate vkey witnesses and shared datum hashes are rejected"
+        },
+        {
+          "kind": "change",
+          "id": "removed-encodings",
+          "outcome": "pass",
+          "note": "Deposit-less registration and unregistration certificates and a duplicate vkey witness, all rejected."
+        }
+      ],
+      "observed": [
+        "ccl-e2e-0.8.0-pre8.log:\nreg-legacy     head 84a4 certs StakeRegistration vkeys 1 REJECTED(400) {\"contents\":{\"contents\":{\"contents\":\"EraMismatch {ledgerEraName = \\\"Dijkstra\\\", otherEraName = \\\"Conway\\\"}\",\"tag\":\"TxValidationEraMismatch\"},\"tag\":\"TxCmdTxSubmitValidationError\"},\"tag\":\"TxS…\nreg-new        head 84a4 certs RegCert vkeys 2        OK \"30449257c0a5a4db43655f9fb189ed0313120afd28701cb39741824e5cc47cad\"\ndereg-legacy   head 84a4 certs StakeDeregistration vkeys 2 REJECTED(400) {\"contents\":{\"contents\":{\"contents\":\"EraMismatch {ledgerEraName = \\\"Dijkstra\\\", otherEraName = \\\"Conway\\\"}\",\"tag\":\"TxValidationEraMismatch\"},\"tag\":\"TxCmdTxSubmitValidationError\"},\"tag\":\"T…\ndereg-new      head 84a4 certs UnregCert vkeys 2      OK \"27f54713483c693fb13b3b9330ed29191d7e8951043e586440c76f2d665bc531\"",
+        "ccl-e2e-dups.log:\n## 0.8.0-pre8\ndup-signer     head 84a3 certs - vkeys 1              OK \"4ce0581bc7489f3b14adcf18d8920f60bfa4a42a10c505638c931fc85c734b8d\"\nspend-hash2    head 84a7 certs - vkeys 1              OK \"aa0e77213382085c27e30c175e60ad3d1d2ae9889c78b11f7c70cdd24c85ac71\"\n## 0.7.3\ndup-signer     head 84a3 certs - vkeys 2              REJECTED(400) {\"contents\":{\"contents\":{\"contents\":\"EraMismatch {ledgerEraName = \\\"Dijkstra\\\", otherEraName = \\\"Conway\\\"}\",\"tag\":\"TxValidationEraMismatch\"},\"tag\":\"TxCmdTxSubmitValidationError\"},\"tag\":\"TxSubm…\nspend-hash2    BUILD-ERROR IllegalStateException: need two outputs with datum hash, have 1\n## 0.7.3 spend-hash2 (after the lock confirmed)\nspend-hash2    BUILD-ERROR IllegalStateException: need two outputs with datum hash, have 1\n## 0.7.3 second lock (its QuickTx merged the two 10 and 11 ADA outputs of the first lock into one 21 ADA output), then spend-hash2\nspend-hash2    head 84a7 certs - vkeys 1              REJECTED(400) {\"contents\":{\"contents\":{\"contents\":{\"era\":\"ShelleyBasedEraDijkstra\",\"error\":[\"LedgerFailure (DijkstraUtxowFailure (ScriptIntegrityHashMismatch Mismatch (RelEQ) {supplied: SJust (SafeHash \\\"81…"
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/jvm-probe/ccl-e2e/E2E.java",
+        "scripts/readiness/devnet/jvm-probe/ccl-e2e/cp.sh"
+      ]
+    },
+    {
+      "id": "ccl-dijkstra-transactions",
+      "title": "cardano-client-lib 0.8.0-pre8 builds every Dijkstra transaction feature it models",
+      "summary": "Built with the Dijkstra models released in 0.8.0-pre8 and written with serialize(Era.Dijkstra), these were accepted: a three-element payment, a direct deposit, a key-hash guard, an account balance interval, a PlutusV4 reference script, a PlutusV4 lock and spend, and a top-level transaction with one sub-transaction, also when signed through the Transaction object. A missing guard witness and a balance outside the interval are rejected.",
+      "results": [
+        {
+          "kind": "component",
+          "id": "bloxbean-cardano-client-library",
+          "version": "0.8.0-pre8",
+          "outcome": "pass"
+        },
+        {
+          "kind": "change",
+          "id": "guards",
+          "outcome": "pass",
+          "note": "A key-hash guard on body key 14; a guard without its witness is rejected."
+        },
+        {
+          "kind": "change",
+          "id": "account-enhancements",
+          "outcome": "pass",
+          "note": "A direct deposit and an account balance interval; a balance outside the interval is rejected."
+        },
+        {
+          "kind": "change",
+          "id": "plutus-v4",
+          "outcome": "pass",
+          "note": "An always-succeeding V4 script locked and spent with a V4 cost model in the script data hash."
+        },
+        {
+          "kind": "change",
+          "id": "nested-transactions",
+          "outcome": "pass",
+          "note": "One sub-transaction without scripts."
+        }
+      ],
+      "observed": [
+        "ccl-0.8.0-pre8-dijkstra-build.log:\npay            head 83a3, body kept, OK \"31cb39bc35c3ce8b8f39fd9c71fafff78873b57564887de9424b4c91efb70b89\"\ndd             head 83a4, body kept, OK \"f404a727a6a0c8538b62799c550efbec3b957db6899ca5afe29b978707b5038d\"\nguard          head 83a4, body kept, OK \"c03854dd7d93163fb72244acd1045b0b4dd40f25310bfd9df16a7512c71ca0fd\"\nv4ref          head 83a3, body kept, OK \"4f6c0fd0f166ea00b169b103a58e3b70bd16e7e6a9c066533f35498f210bc0e4\"\nlock-v4        head 83a3, body kept, OK \"f03d079327bff128a60e106faf37ffe27093fcf8c150f2963e7e9f9d30156c5d\"\nspend-v4       head 83a5, body kept, OK \"106c9f9423f243499094305658eaf4b9e770e25225e805ff7f6e5a55f39469ae\"\nsub            head 83a4, body kept, OK \"233cae18fd6965776fff56cb11a13704029eb99d9d37170b98c5bb1bf019dd46\""
+      ],
+      "recipe": [
+        "scripts/readiness/devnet/jvm-probe/ccl-e2e/BranchProbe.java",
+        "scripts/readiness/devnet/jvm-probe/ccl-e2e/E2E.java"
+      ]
+    }
+  ]
+}

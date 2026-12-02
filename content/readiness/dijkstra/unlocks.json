@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-01T14:16:00.064Z",
+ "generatedAt": "2026-12-02T10:55:59.050Z",
  "bumpReady": [
   {
    "tool": "kupo",
@@ -82,13 +82,22 @@
  ],
  "components": [
   {
-   "component": "blockfrost",
+   "component": "service:blockfrost",
    "unlocks": [
+    {
+     "tool": "blockfrost",
+     "depth": 1,
+     "path": [
+      "service:blockfrost",
+      "blockfrost"
+     ],
+     "bumps": []
+    },
     {
      "tool": "blockfrost-cardano-cli",
      "depth": 1,
      "path": [
-      "blockfrost",
+      "service:blockfrost",
       "blockfrost-cardano-cli"
      ],
      "bumps": []
@@ -97,7 +106,7 @@
      "tool": "blockfrost-go",
      "depth": 1,
      "path": [
-      "blockfrost",
+      "service:blockfrost",
       "blockfrost-go"
      ],
      "bumps": []
@@ -106,7 +115,7 @@
      "tool": "blockfrost-js",
      "depth": 1,
      "path": [
-      "blockfrost",
+      "service:blockfrost",
       "blockfrost-js"
      ],
      "bumps": []
@@ -115,7 +124,7 @@
      "tool": "blockfrost-python",
      "depth": 1,
      "path": [
-      "blockfrost",
+      "service:blockfrost",
       "blockfrost-python"
      ],
      "bumps": []
@@ -124,7 +133,7 @@
      "tool": "cardano-ctf",
      "depth": 1,
      "path": [
-      "blockfrost",
+      "service:blockfrost",
       "cardano-ctf"
      ],
      "bumps": []
@@ -133,7 +142,7 @@
      "tool": "cardano-go",
      "depth": 1,
      "path": [
-      "blockfrost",
+      "service:blockfrost",
       "cardano-go"
      ],
      "bumps": []
@@ -142,7 +151,7 @@
      "tool": "cardano-mcp",
      "depth": 1,
      "path": [
-      "blockfrost",
+      "service:blockfrost",
       "cardano-mcp"
      ],
      "bumps": []
@@ -151,7 +160,7 @@
      "tool": "cardano-wallet-interface",
      "depth": 1,
      "path": [
-      "blockfrost",
+      "service:blockfrost",
       "cardano-wallet-interface"
      ],
      "bumps": []
@@ -160,7 +169,7 @@
      "tool": "chrysalis",
      "depth": 1,
      "path": [
-      "blockfrost",
+      "service:blockfrost",
       "chrysalis"
      ],
      "bumps": []
@@ -169,7 +178,7 @@
      "tool": "dab",
      "depth": 1,
      "path": [
-      "blockfrost",
+      "service:blockfrost",
       "dab"
      ],
      "bumps": []
@@ -178,7 +187,7 @@
      "tool": "dexter",
      "depth": 1,
      "path": [
-      "blockfrost",
+      "service:blockfrost",
       "dexter"
      ],
      "bumps": []
@@ -187,7 +196,7 @@
      "tool": "epora-wallet",
      "depth": 1,
      "path": [
-      "blockfrost",
+      "service:blockfrost",
       "epora-wallet"
      ],
      "bumps": [
@@ -198,7 +207,7 @@
      "tool": "go-cardano-serialization",
      "depth": 1,
      "path": [
-      "blockfrost",
+      "service:blockfrost",
       "go-cardano-serialization"
      ],
      "bumps": []
@@ -207,8 +216,17 @@
      "tool": "intelliada",
      "depth": 1,
      "path": [
-      "blockfrost",
+      "service:blockfrost",
       "intelliada"
+     ],
+     "bumps": []
+    },
+    {
+     "tool": "masumi-registry-service",
+     "depth": 1,
+     "path": [
+      "service:blockfrost",
+      "masumi-registry-service"
      ],
      "bumps": []
     },
@@ -216,7 +234,7 @@
      "tool": "plutus-halo2-verifier-gen",
      "depth": 1,
      "path": [
-      "blockfrost",
+      "service:blockfrost",
       "plutus-halo2-verifier-gen"
      ],
      "bumps": []
@@ -225,7 +243,7 @@
      "tool": "plutus-pioneer-program",
      "depth": 1,
      "path": [
-      "blockfrost",
+      "service:blockfrost",
       "plutus-pioneer-program"
      ],
      "bumps": []
@@ -234,7 +252,7 @@
      "tool": "sc-tools",
      "depth": 1,
      "path": [
-      "blockfrost",
+      "service:blockfrost",
       "sc-tools"
      ],
      "bumps": [
@@ -242,10 +260,19 @@
      ]
     },
     {
+     "tool": "sorbet",
+     "depth": 1,
+     "path": [
+      "service:blockfrost",
+      "sorbet"
+     ],
+     "bumps": []
+    },
+    {
      "tool": "sundae-sdk",
      "depth": 1,
      "path": [
-      "blockfrost",
+      "service:blockfrost",
       "sundae-sdk"
      ],
      "bumps": []
@@ -254,7 +281,7 @@
      "tool": "use-cardano",
      "depth": 1,
      "path": [
-      "blockfrost",
+      "service:blockfrost",
       "use-cardano"
      ],
      "bumps": []
@@ -263,7 +290,7 @@
      "tool": "zhuli",
      "depth": 1,
      "path": [
-      "blockfrost",
+      "service:blockfrost",
       "zhuli"
      ],
      "bumps": []
@@ -294,6 +321,12 @@
      "stillBlockedBy": [
       "bloxbean-cardano-client-library (own gap)",
       "koios"
+     ]
+    },
+    {
+     "tool": "cardano-cli-guru",
+     "stillBlockedBy": [
+      "service:maestro"
      ]
     },
     {
@@ -426,6 +459,13 @@
      ]
     },
     {
+     "tool": "mithril",
+     "stillBlockedBy": [
+      "mithril (own gap)",
+      "pallas"
+     ]
+    },
+    {
      "tool": "nami",
      "stillBlockedBy": [
       "ledgerjs-hw-app-cardano",
@@ -473,14 +513,22 @@
       "service:maestro",
       "aiken"
      ]
+    },
+    {
+     "tool": "yano",
+     "stillBlockedBy": [
+      "scalus",
+      "julc"
+     ]
     }
    ],
-   "downstream": [],
-   "ownGap": [
-    "era-identity",
-    "transaction-encoding",
-    "protocol-parameters"
-   ]
+   "downstream": [
+    {
+     "tool": "adalite",
+     "via": "service:blockfrost"
+    }
+   ],
+   "ownGap": []
   },
   {
    "component": "koios",
@@ -571,27 +619,27 @@
     {
      "tool": "apollo",
      "stillBlockedBy": [
-      "blockfrost"
+      "service:blockfrost"
      ]
     },
     {
      "tool": "bloxbean-cardano-client-library",
      "stillBlockedBy": [
       "bloxbean-cardano-client-library (own gap)",
-      "blockfrost"
+      "service:blockfrost"
      ]
     },
     {
      "tool": "cometa-js",
      "stillBlockedBy": [
       "cometa-js (own gap)",
-      "blockfrost"
+      "service:blockfrost"
      ]
     },
     {
      "tool": "cquisitor",
      "stillBlockedBy": [
-      "blockfrost",
+      "service:blockfrost",
       "cquisitor-lib"
      ]
     },
@@ -600,7 +648,7 @@
      "stillBlockedBy": [
       "cquisitor-lib (own gap)",
       "cardano-serialization-lib-csl",
-      "blockfrost"
+      "service:blockfrost"
      ]
     },
     {
@@ -620,7 +668,7 @@
      "stillBlockedBy": [
       "evolution-sdk (own gap)",
       "scalus",
-      "blockfrost",
+      "service:blockfrost",
       "service:maestro"
      ]
     },
@@ -633,7 +681,7 @@
     {
      "tool": "govtool",
      "stillBlockedBy": [
-      "blockfrost"
+      "service:blockfrost"
      ]
     },
     {
@@ -641,7 +689,7 @@
      "stillBlockedBy": [
       "lucid-evolution (own gap)",
       "scalus",
-      "blockfrost",
+      "service:blockfrost",
       "cardano-multiplatform-lib-cml"
      ]
     },
@@ -654,13 +702,13 @@
     {
      "tool": "odatano",
      "stillBlockedBy": [
-      "blockfrost"
+      "service:blockfrost"
      ]
     },
     {
      "tool": "sutra",
      "stillBlockedBy": [
-      "blockfrost",
+      "service:blockfrost",
       "aiken"
      ]
     },
@@ -737,7 +785,8 @@
     {
      "tool": "mithril",
      "stillBlockedBy": [
-      "mithril (own gap)"
+      "mithril (own gap)",
+      "service:blockfrost"
      ]
     },
     {
@@ -811,7 +860,7 @@
     {
      "tool": "cardano-ibc-incubator",
      "stillBlockedBy": [
-      "blockfrost",
+      "service:blockfrost",
       "cardano-multiplatform-lib-cml"
      ]
     }
@@ -824,15 +873,6 @@
   {
    "component": "service:maestro",
    "unlocks": [
-    {
-     "tool": "cardano-cli-guru",
-     "depth": 1,
-     "path": [
-      "service:maestro",
-      "cardano-cli-guru"
-     ],
-     "bumps": []
-    },
     {
      "tool": "cardanokit",
      "depth": 1,
@@ -857,7 +897,13 @@
      "tool": "blaze",
      "stillBlockedBy": [
       "blaze (own gap)",
-      "blockfrost"
+      "service:blockfrost"
+     ]
+    },
+    {
+     "tool": "cardano-cli-guru",
+     "stillBlockedBy": [
+      "service:blockfrost"
      ]
     },
     {
@@ -865,14 +911,14 @@
      "stillBlockedBy": [
       "evolution-sdk (own gap)",
       "scalus",
-      "blockfrost",
+      "service:blockfrost",
       "koios"
      ]
     },
     {
      "tool": "minswap-sdk",
      "stillBlockedBy": [
-      "blockfrost"
+      "service:blockfrost"
      ]
     },
     {
@@ -884,7 +930,7 @@
     {
      "tool": "rum",
      "stillBlockedBy": [
-      "blockfrost"
+      "service:blockfrost"
      ]
     },
     {
@@ -892,7 +938,7 @@
      "stillBlockedBy": [
       "whisky (own gap)",
       "cardano-serialization-lib-csl",
-      "blockfrost",
+      "service:blockfrost",
       "cquisitor-lib",
       "aiken"
      ]
@@ -927,35 +973,35 @@
     {
      "tool": "cardano-dev-wallet",
      "stillBlockedBy": [
-      "blockfrost"
+      "service:blockfrost"
      ]
     },
     {
      "tool": "cquisitor-lib",
      "stillBlockedBy": [
       "cquisitor-lib (own gap)",
-      "blockfrost",
+      "service:blockfrost",
       "koios"
      ]
     },
     {
      "tool": "hydra-sdk",
      "stillBlockedBy": [
-      "whisky",
-      "blockfrost"
+      "service:blockfrost",
+      "whisky"
      ]
     },
     {
      "tool": "masumi",
      "stillBlockedBy": [
-      "blockfrost"
+      "service:blockfrost"
      ]
     },
     {
      "tool": "whisky",
      "stillBlockedBy": [
       "whisky (own gap)",
-      "blockfrost",
+      "service:blockfrost",
       "cquisitor-lib",
       "service:maestro",
       "aiken"
@@ -1025,19 +1071,19 @@
     {
      "tool": "cardano-js-sdk",
      "stillBlockedBy": [
-      "blockfrost"
+      "service:blockfrost"
      ]
     },
     {
      "tool": "lace",
      "stillBlockedBy": [
-      "blockfrost"
+      "service:blockfrost"
      ]
     },
     {
      "tool": "nami",
      "stillBlockedBy": [
-      "blockfrost",
+      "service:blockfrost",
       "cardano-hw-interop-lib",
       "cardano-multiplatform-lib-cml"
      ]
@@ -1080,13 +1126,13 @@
      "tool": "gastronomy",
      "stillBlockedBy": [
       "gastronomy (own gap)",
-      "blockfrost"
+      "service:blockfrost"
      ]
     },
     {
      "tool": "sutra",
      "stillBlockedBy": [
-      "blockfrost",
+      "service:blockfrost",
       "koios"
      ]
     },
@@ -1095,7 +1141,7 @@
      "stillBlockedBy": [
       "whisky (own gap)",
       "cardano-serialization-lib-csl",
-      "blockfrost",
+      "service:blockfrost",
       "cquisitor-lib",
       "service:maestro"
      ]
@@ -1120,7 +1166,7 @@
      "tool": "cardano-ibc-incubator",
      "stillBlockedBy": [
       "gouroboros",
-      "blockfrost"
+      "service:blockfrost"
      ]
     },
     {
@@ -1135,14 +1181,14 @@
      "stillBlockedBy": [
       "lucid-evolution (own gap)",
       "scalus",
-      "blockfrost",
+      "service:blockfrost",
       "koios"
      ]
     },
     {
      "tool": "nami",
      "stillBlockedBy": [
-      "blockfrost",
+      "service:blockfrost",
       "ledgerjs-hw-app-cardano",
       "cardano-hw-interop-lib"
      ]
@@ -1171,7 +1217,7 @@
     {
      "tool": "nami",
      "stillBlockedBy": [
-      "blockfrost",
+      "service:blockfrost",
       "ledgerjs-hw-app-cardano",
       "cardano-multiplatform-lib-cml"
      ]
@@ -1194,7 +1240,7 @@
     {
      "tool": "atlas",
      "stillBlockedBy": [
-      "blockfrost"
+      "service:blockfrost"
      ]
     }
    ],
@@ -1211,7 +1257,7 @@
     {
      "tool": "blaze",
      "stillBlockedBy": [
-      "blockfrost",
+      "service:blockfrost",
       "service:maestro"
      ]
     }
@@ -1229,7 +1275,7 @@
     {
      "tool": "bloxbean-cardano-client-library",
      "stillBlockedBy": [
-      "blockfrost",
+      "service:blockfrost",
       "koios"
      ]
     }
@@ -1280,7 +1326,7 @@
     {
      "tool": "cardano-transaction-lib-ctl",
      "stillBlockedBy": [
-      "blockfrost"
+      "service:blockfrost"
      ]
     }
    ],
@@ -1296,7 +1342,7 @@
     {
      "tool": "cardano-wallet-sdk-dart",
      "stillBlockedBy": [
-      "blockfrost"
+      "service:blockfrost"
      ]
     }
    ],
@@ -1328,7 +1374,7 @@
     {
      "tool": "cometa-js",
      "stillBlockedBy": [
-      "blockfrost",
+      "service:blockfrost",
       "koios"
      ]
     }
@@ -1346,7 +1392,7 @@
      "tool": "cquisitor-lib",
      "stillBlockedBy": [
       "cardano-serialization-lib-csl",
-      "blockfrost",
+      "service:blockfrost",
       "koios"
      ]
     }
@@ -1383,7 +1429,7 @@
      "tool": "evolution-sdk",
      "stillBlockedBy": [
       "scalus",
-      "blockfrost",
+      "service:blockfrost",
       "koios",
       "service:maestro"
      ]
@@ -1404,8 +1450,8 @@
     {
      "tool": "gastronomy",
      "stillBlockedBy": [
-      "aiken",
-      "blockfrost"
+      "service:blockfrost",
+      "aiken"
      ]
     }
    ],
@@ -1419,7 +1465,7 @@
     {
      "tool": "hydra",
      "stillBlockedBy": [
-      "blockfrost"
+      "service:blockfrost"
      ]
     }
    ],
@@ -1437,7 +1483,8 @@
     {
      "tool": "yano",
      "stillBlockedBy": [
-      "scalus"
+      "scalus",
+      "service:blockfrost"
      ]
     }
    ],
@@ -1455,7 +1502,7 @@
      "tool": "lucid-evolution",
      "stillBlockedBy": [
       "scalus",
-      "blockfrost",
+      "service:blockfrost",
       "koios",
       "cardano-multiplatform-lib-cml"
      ]
@@ -1475,7 +1522,7 @@
     {
      "tool": "meshjs-mesh-sdk",
      "stillBlockedBy": [
-      "blockfrost",
+      "service:blockfrost",
       "cquisitor-lib",
       "scalus"
      ]
@@ -1496,6 +1543,7 @@
     {
      "tool": "mithril",
      "stillBlockedBy": [
+      "service:blockfrost",
       "pallas"
      ]
     }
@@ -1530,7 +1578,7 @@
     {
      "tool": "pycardano",
      "stillBlockedBy": [
-      "blockfrost"
+      "service:blockfrost"
      ]
     }
    ],
@@ -1549,7 +1597,7 @@
     {
      "tool": "scalus",
      "stillBlockedBy": [
-      "blockfrost"
+      "service:blockfrost"
      ]
     }
    ],
@@ -1585,7 +1633,7 @@
      "tool": "whisky",
      "stillBlockedBy": [
       "cardano-serialization-lib-csl",
-      "blockfrost",
+      "service:blockfrost",
       "cquisitor-lib",
       "service:maestro",
       "aiken"
@@ -1603,8 +1651,9 @@
  ],
  "fixOrder": [
   {
-   "component": "blockfrost",
+   "component": "service:blockfrost",
    "added": [
+    "blockfrost",
     "blockfrost-cardano-cli",
     "blockfrost-go",
     "blockfrost-js",
@@ -1619,14 +1668,16 @@
     "epora-wallet",
     "go-cardano-serialization",
     "intelliada",
+    "masumi-registry-service",
     "plutus-halo2-verifier-gen",
     "plutus-pioneer-program",
     "sc-tools",
+    "sorbet",
     "sundae-sdk",
     "use-cardano",
     "zhuli"
    ],
-   "unlocked": 20
+   "unlocked": 23
   },
   {
    "component": "koios",
@@ -1644,7 +1695,7 @@
     "koios-python",
     "odatano"
    ],
-   "unlocked": 32
+   "unlocked": 35
   },
   {
    "component": "service:maestro",
@@ -1656,7 +1707,7 @@
     "nmkr-studio-api",
     "rum"
    ],
-   "unlocked": 38
+   "unlocked": 41
   },
   {
    "component": "pallas",
@@ -1667,7 +1718,7 @@
     "lace-anatomy",
     "mumak"
    ],
-   "unlocked": 43
+   "unlocked": 46
   },
   {
    "component": "cardano-serialization-lib-csl",
@@ -1677,7 +1728,7 @@
     "csl-mobile-bridge",
     "masumi"
    ],
-   "unlocked": 47
+   "unlocked": 50
   },
   {
    "component": "gouroboros",
@@ -1687,7 +1738,7 @@
     "dingo",
     "txtop"
    ],
-   "unlocked": 51
+   "unlocked": 54
   },
   {
    "component": "ledgerjs-hw-app-cardano",
@@ -1697,7 +1748,7 @@
     "lace",
     "yoroi"
    ],
-   "unlocked": 55
+   "unlocked": 58
   },
   {
    "component": "aiken",
@@ -1706,7 +1757,7 @@
     "de-uplc-web",
     "sutra"
    ],
-   "unlocked": 58
+   "unlocked": 61
   },
   {
    "component": "bloxbean-cardano-client-library",
@@ -1714,7 +1765,7 @@
     "cardano-client-bindings",
     "yaci-devkit"
    ],
-   "unlocked": 60
+   "unlocked": 63
   },
   {
    "component": "cardano-wallet",
@@ -1722,35 +1773,35 @@
     "cardano-wallet-js",
     "daedalus"
    ],
-   "unlocked": 62
+   "unlocked": 65
   },
   {
    "component": "cquisitor-lib",
    "added": [
     "cquisitor"
    ],
-   "unlocked": 63
+   "unlocked": 66
   },
   {
    "component": "whisky",
    "added": [
     "hydra-sdk"
    ],
-   "unlocked": 64
+   "unlocked": 67
   },
   {
    "component": "buildooor",
    "added": [
     "gerolamo"
    ],
-   "unlocked": 65
+   "unlocked": 68
   },
   {
    "component": "cardano-hw-interop-lib",
    "added": [
     "cardano-hw-cli"
    ],
-   "unlocked": 66
+   "unlocked": 69
   },
   {
    "component": "cardano-multiplatform-lib-cml",
@@ -1758,21 +1809,21 @@
     "cardano-ibc-incubator",
     "nami"
    ],
-   "unlocked": 68
+   "unlocked": 71
   },
   {
    "component": "scalus",
    "added": [
     "yaci-store"
    ],
-   "unlocked": 69
+   "unlocked": 72
   },
   {
    "component": "julc",
    "added": [
     "yano"
    ],
-   "unlocked": 70
+   "unlocked": 73
   }
  ],
  "blockers": [
@@ -1790,14 +1841,15 @@
    ],
    "undetermined": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "surfaces": [
+      "era-identity",
+      "protocol-parameters",
       "transaction-encoding"
      ]
     }
    ],
    "cleared": [
-    "blockfrost",
     "cardano-serialization-lib-csl",
     "ledgerjs-hw-app-cardano"
    ],
@@ -1914,9 +1966,10 @@
    "boundary": true,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -1931,7 +1984,6 @@
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "gouroboros",
     "koios",
     "ogmios"
@@ -1976,7 +2028,7 @@
      "pin": "cardano-api@10.13.1<11.12.0.0"
     },
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
       "era-identity",
@@ -2004,9 +2056,10 @@
      ]
     },
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -2023,22 +2076,21 @@
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "pallas"
    ],
    "unread": []
   },
   {
    "tool": "blockfrost",
-   "boundary": true,
+   "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
-     "kind": "own-gap",
+     "via": "service:blockfrost",
+     "kind": "upstream-fix",
      "surfaces": [
       "era-identity",
-      "transaction-encoding",
-      "protocol-parameters"
+      "protocol-parameters",
+      "transaction-encoding"
      ]
     }
    ],
@@ -2053,9 +2105,10 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -2063,7 +2116,6 @@
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "cardano-serialization-lib-csl"
    ],
    "unread": []
@@ -2073,7 +2125,7 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
       "era-identity",
@@ -2091,7 +2143,7 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
       "era-identity",
@@ -2112,7 +2164,7 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
       "era-identity",
@@ -2139,9 +2191,10 @@
      ]
     },
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -2157,7 +2210,6 @@
    "undetermined": [],
    "cleared": [
     "aiken",
-    "blockfrost",
     "julc",
     "koios",
     "ogmios",
@@ -2295,6 +2347,15 @@
    "boundary": false,
    "blockers": [
     {
+     "via": "service:blockfrost",
+     "kind": "upstream-fix",
+     "surfaces": [
+      "era-identity",
+      "protocol-parameters",
+      "transaction-encoding"
+     ]
+    },
+    {
      "via": "service:maestro",
      "kind": "upstream-fix",
      "surfaces": [
@@ -2305,9 +2366,7 @@
     }
    ],
    "undetermined": [],
-   "cleared": [
-    "blockfrost"
-   ],
+   "cleared": [],
    "unread": []
   },
   {
@@ -2315,9 +2374,10 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -2332,7 +2392,6 @@
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "bloxbean-cardano-client-library",
     "ogmios"
    ],
@@ -2343,9 +2402,10 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -2354,7 +2414,6 @@
    "undetermined": [],
    "cleared": [
     "aiken",
-    "blockfrost",
     "lucid-evolution"
    ],
    "unread": []
@@ -2394,16 +2453,17 @@
      ]
     },
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
+      "protocol-parameters",
       "transaction-encoding"
      ]
     }
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "cardano-serialization-lib-csl",
     "ogmios"
    ],
@@ -2414,18 +2474,17 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
     }
    ],
    "undetermined": [],
-   "cleared": [
-    "blockfrost"
-   ],
+   "cleared": [],
    "unread": []
   },
   {
@@ -2500,9 +2559,10 @@
      ]
     },
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -2533,7 +2593,6 @@
    ],
    "cleared": [
     "aiken",
-    "blockfrost",
     "cardano-js-sdk",
     "cardano-multiplatform-lib-cml",
     "cardano-serialization-lib-csl",
@@ -2548,7 +2607,7 @@
    "boundary": true,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
       "era-identity",
@@ -2575,9 +2634,10 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -2585,7 +2645,6 @@
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "cardano-serialization-lib-csl",
     "koios",
     "meshjs-mesh-sdk",
@@ -2732,7 +2791,7 @@
    "blockers": [],
    "undetermined": [],
    "cleared": [
-    "blockfrost"
+    "service:blockfrost"
    ],
    "unread": []
   },
@@ -2748,11 +2807,11 @@
      ]
     },
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
-      "protocol-parameters",
       "era-identity",
+      "protocol-parameters",
       "transaction-encoding"
      ]
     }
@@ -2837,9 +2896,10 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -2860,7 +2920,6 @@
     }
    ],
    "cleared": [
-    "blockfrost",
     "cardano-serialization-lib-csl",
     "koios"
    ],
@@ -2896,17 +2955,17 @@
      ]
     },
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
+      "protocol-parameters",
       "transaction-encoding"
      ]
     }
    ],
    "undetermined": [],
-   "cleared": [
-    "blockfrost"
-   ],
+   "cleared": [],
    "unread": []
   },
   {
@@ -3093,9 +3152,10 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -3103,7 +3163,6 @@
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "ogmios"
    ],
    "unread": []
@@ -3147,9 +3206,10 @@
      ]
     },
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -3164,7 +3224,6 @@
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "koios"
    ],
    "unread": []
@@ -3174,9 +3233,10 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -3200,7 +3260,6 @@
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "koios"
    ],
    "unread": []
@@ -3229,9 +3288,10 @@
      ]
     },
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -3254,7 +3314,6 @@
     }
    ],
    "cleared": [
-    "blockfrost",
     "cardano-serialization-lib-csl",
     "koios",
     "ogmios",
@@ -3335,17 +3394,17 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
+      "protocol-parameters",
       "transaction-encoding"
      ]
     }
    ],
    "undetermined": [],
-   "cleared": [
-    "blockfrost"
-   ],
+   "cleared": [],
    "unread": []
   },
   {
@@ -3450,17 +3509,17 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
+      "protocol-parameters",
       "transaction-encoding"
      ]
     }
    ],
    "undetermined": [],
-   "cleared": [
-    "blockfrost"
-   ],
+   "cleared": [],
    "unread": []
   },
   {
@@ -3477,10 +3536,10 @@
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "koios",
     "kupo",
-    "ogmios"
+    "ogmios",
+    "service:blockfrost"
    ],
    "unread": []
   },
@@ -3507,10 +3566,10 @@
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "kupo",
     "mithril",
-    "ogmios"
+    "ogmios",
+    "service:blockfrost"
    ],
    "unread": []
   },
@@ -3541,9 +3600,10 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -3560,7 +3620,6 @@
    "undetermined": [],
    "cleared": [
     "aiken",
-    "blockfrost",
     "koios",
     "meshjs-mesh-sdk",
     "ogmios"
@@ -3590,9 +3649,10 @@
      ]
     },
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -3616,7 +3676,6 @@
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "koios",
     "ogmios"
    ],
@@ -3628,8 +3687,8 @@
    "blockers": [],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
-    "koios"
+    "koios",
+    "service:blockfrost"
    ],
    "unread": []
   },
@@ -3646,24 +3705,25 @@
      ]
     },
     {
+     "via": "service:blockfrost",
+     "kind": "upstream-fix",
+     "surfaces": [
+      "era-identity",
+      "protocol-parameters",
+      "transaction-encoding"
+     ]
+    },
+    {
      "via": "aiken",
      "kind": "upstream-fix",
      "surfaces": [
       "plutus-language",
       "plutus-script-context"
      ]
-    },
-    {
-     "via": "blockfrost",
-     "kind": "upstream-fix",
-     "surfaces": [
-      "transaction-encoding"
-     ]
     }
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "pallas"
    ],
    "unread": []
@@ -3700,12 +3760,12 @@
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "koios",
     "mithril",
     "ogmios",
     "ouroboros-miniprotocols-ts",
-    "pallas"
+    "pallas",
+    "service:blockfrost"
    ],
    "unread": []
   },
@@ -3724,18 +3784,17 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
     }
    ],
    "undetermined": [],
-   "cleared": [
-    "blockfrost"
-   ],
+   "cleared": [],
    "unread": []
   },
   {
@@ -3759,7 +3818,7 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
       "era-identity",
@@ -3854,7 +3913,7 @@
      "pin": "cardano-api@11.7<11.12.0.0"
     },
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
       "era-identity",
@@ -3900,24 +3959,25 @@
      ]
     },
     {
+     "via": "service:blockfrost",
+     "kind": "upstream-fix",
+     "surfaces": [
+      "era-identity",
+      "protocol-parameters",
+      "transaction-encoding"
+     ]
+    },
+    {
      "via": "whisky",
      "kind": "upstream-fix",
      "surfaces": [
       "transaction-encoding",
       "plutus-language"
      ]
-    },
-    {
-     "via": "blockfrost",
-     "kind": "upstream-fix",
-     "surfaces": [
-      "transaction-encoding"
-     ]
     }
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "cardano-serialization-lib-csl",
     "ogmios",
     "whisky"
@@ -3929,9 +3989,10 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -3939,7 +4000,6 @@
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "bloxbean-cardano-client-library"
    ],
    "unread": []
@@ -4154,7 +4214,7 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
       "era-identity",
@@ -4286,9 +4346,10 @@
      ]
     },
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -4310,7 +4371,6 @@
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "cardano-multiplatform-lib-cml",
     "koios",
     "ogmios",
@@ -4374,8 +4434,8 @@
    "blockers": [],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
-    "cardano-serialization-lib-csl"
+    "cardano-serialization-lib-csl",
+    "service:blockfrost"
    ],
    "unread": []
   },
@@ -4392,9 +4452,10 @@
      ]
     },
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -4404,7 +4465,6 @@
    "cleared": [
     "aiken",
     "blaze",
-    "blockfrost",
     "cardano-serialization-lib-csl",
     "koios",
     "meshjs-mesh-sdk",
@@ -4415,10 +4475,19 @@
   {
    "tool": "masumi-registry-service",
    "boundary": false,
-   "blockers": [],
+   "blockers": [
+    {
+     "via": "service:blockfrost",
+     "kind": "upstream-fix",
+     "surfaces": [
+      "era-identity",
+      "protocol-parameters",
+      "transaction-encoding"
+     ]
+    }
+   ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "cardano-serialization-lib-csl",
     "meshjs-mesh-sdk"
    ],
@@ -4449,9 +4518,11 @@
      ]
     },
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
+      "protocol-parameters",
       "transaction-encoding"
      ]
     },
@@ -4476,7 +4547,6 @@
    "undetermined": [],
    "cleared": [
     "aiken",
-    "blockfrost",
     "kupo",
     "ogmios"
    ],
@@ -4529,7 +4599,7 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "service:maestro",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
       "era-identity",
@@ -4538,16 +4608,17 @@
      ]
     },
     {
-     "via": "blockfrost",
+     "via": "service:maestro",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
+      "protocol-parameters",
       "transaction-encoding"
      ]
     }
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "cardano-serialization-lib-csl",
     "ogmios"
    ],
@@ -4565,6 +4636,15 @@
      ]
     },
     {
+     "via": "service:blockfrost",
+     "kind": "upstream-fix",
+     "surfaces": [
+      "era-identity",
+      "protocol-parameters",
+      "transaction-encoding"
+     ]
+    },
+    {
      "via": "pallas",
      "kind": "upstream-fix",
      "surfaces": [
@@ -4574,9 +4654,7 @@
     }
    ],
    "undetermined": [],
-   "cleared": [
-    "blockfrost"
-   ],
+   "cleared": [],
    "unread": []
   },
   {
@@ -4617,9 +4695,10 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -4654,7 +4733,6 @@
    "undetermined": [],
    "cleared": [
     "blaze",
-    "blockfrost",
     "cardano-serialization-lib-csl"
    ],
    "unread": []
@@ -4705,9 +4783,10 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -4722,7 +4801,6 @@
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "buildooor",
     "cardano-serialization-lib-csl",
     "koios"
@@ -4907,9 +4985,10 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -4918,7 +4997,6 @@
    "undetermined": [],
    "cleared": [
     "aiken",
-    "blockfrost",
     "cardano-serialization-lib-csl",
     "plutus-plutus-core"
    ],
@@ -4929,18 +5007,17 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
     }
    ],
    "undetermined": [],
-   "cleared": [
-    "blockfrost"
-   ],
+   "cleared": [],
    "unread": []
   },
   {
@@ -4968,9 +5045,10 @@
      ]
     },
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -4978,7 +5056,6 @@
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "ogmios"
    ],
    "unread": []
@@ -4998,7 +5075,7 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "service:maestro",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
       "era-identity",
@@ -5007,17 +5084,17 @@
      ]
     },
     {
-     "via": "blockfrost",
+     "via": "service:maestro",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
+      "protocol-parameters",
       "transaction-encoding"
      ]
     }
    ],
    "undetermined": [],
-   "cleared": [
-    "blockfrost"
-   ],
+   "cleared": [],
    "unread": []
   },
   {
@@ -5035,7 +5112,7 @@
      "pin": "cardano-api@11.0.0.0<11.12.0.0"
     },
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
       "era-identity",
@@ -5063,7 +5140,7 @@
      ]
     },
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
       "era-identity",
@@ -5120,11 +5197,19 @@
   {
    "tool": "sorbet",
    "boundary": false,
-   "blockers": [],
-   "undetermined": [],
-   "cleared": [
-    "blockfrost"
+   "blockers": [
+    {
+     "via": "service:blockfrost",
+     "kind": "upstream-fix",
+     "surfaces": [
+      "era-identity",
+      "protocol-parameters",
+      "transaction-encoding"
+     ]
+    }
    ],
+   "undetermined": [],
+   "cleared": [],
    "unread": []
   },
   {
@@ -5151,24 +5236,18 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
-      "protocol-parameters"
-     ]
-    }
-   ],
-   "undetermined": [
-    {
-     "via": "blockfrost",
-     "surfaces": [
+      "era-identity",
+      "protocol-parameters",
       "transaction-encoding"
      ]
     }
    ],
+   "undetermined": [],
    "cleared": [
     "blaze",
-    "blockfrost",
     "kupo",
     "ogmios"
    ],
@@ -5179,9 +5258,10 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -5204,7 +5284,6 @@
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "koios",
     "ogmios"
    ],
@@ -5275,18 +5354,17 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
     }
    ],
    "undetermined": [],
-   "cleared": [
-    "blockfrost"
-   ],
+   "cleared": [],
    "unread": []
   },
   {
@@ -5334,9 +5412,10 @@
      ]
     },
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -5370,7 +5449,6 @@
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "cardano-serialization-lib-csl",
     "pallas"
    ],
@@ -5419,10 +5497,10 @@
    ],
    "undetermined": [],
    "cleared": [
-    "blockfrost",
     "bloxbean-cardano-client-library",
     "koios",
-    "ogmios"
+    "ogmios",
+    "service:blockfrost"
    ],
    "unread": []
   },
@@ -5435,6 +5513,15 @@
      "kind": "upstream-fix",
      "surfaces": [
       "plutus-script-context",
+      "transaction-encoding"
+     ]
+    },
+    {
+     "via": "service:blockfrost",
+     "kind": "upstream-fix",
+     "surfaces": [
+      "era-identity",
+      "protocol-parameters",
       "transaction-encoding"
      ]
     },
@@ -5456,7 +5543,6 @@
     }
    ],
    "cleared": [
-    "blockfrost",
     "bloxbean-cardano-client-library",
     "julc",
     "koios",
@@ -5516,9 +5602,10 @@
    "boundary": false,
    "blockers": [
     {
-     "via": "blockfrost",
+     "via": "service:blockfrost",
      "kind": "upstream-fix",
      "surfaces": [
+      "era-identity",
       "protocol-parameters",
       "transaction-encoding"
      ]
@@ -5527,7 +5614,6 @@
    "undetermined": [],
    "cleared": [
     "aiken",
-    "blockfrost",
     "pallas"
    ],
    "unread": []

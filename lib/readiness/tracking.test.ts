@@ -95,15 +95,15 @@ tools:
 
 test("a dismissal replaces the computed state and keeps it alongside", () => {
   const site = dijkstraSite();
-  const blockfrost = site.classification.tools.get("blockfrost")!;
-  const url = "https://github.com/blockfrost/blockfrost-backend-ryo/issues/1";
-  const tracked = { ...site, tracking: new Map([["blockfrost", { dismissed: { reason: "Test" }, links: [{ url }] }]]), linkState: { [url]: { kind: "issue" as const, title: "T", state: "merged" as const, checked: "2026-10-22" } } };
-  const state = toolState(tracked, blockfrost);
+  const csl = site.classification.tools.get("cardano-serialization-lib-csl")!;
+  const url = "https://github.com/Emurgo/cardano-serialization-lib/issues/1";
+  const tracked = { ...site, tracking: new Map([["cardano-serialization-lib-csl", { dismissed: { reason: "Test" }, links: [{ url }] }]]), linkState: { [url]: { kind: "issue" as const, title: "T", state: "merged" as const, checked: "2026-10-22" } } };
+  const state = toolState(tracked, csl);
   assert.equal(state.state, "dismissed");
   assert.equal(state.computed, "breaks");
   assert.equal(state.reason, "Test");
-  assert.deepEqual(state.links, [{ url, label: "blockfrost/blockfrost-backend-ryo#1", info: tracked.linkState[url] }]);
-  assert.equal(toolState(site, blockfrost).state, "breaks", "without an entry the computed state stands");
+  assert.deepEqual(state.links, [{ url, label: "Emurgo/cardano-serialization-lib#1", info: tracked.linkState[url] }]);
+  assert.equal(toolState(site, csl).state, "breaks", "without an entry the computed state stands");
 });
 
 test("work merged only in a fork is tracked against upstream, never as merged upstream", async () => {

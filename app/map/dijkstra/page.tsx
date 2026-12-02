@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   description: "Which Cardano tools the Dijkstra hardfork breaks, through which dependency, and what each upstream fix unlocks.",
 };
 
-// A service rule that is itself a gap is a deprecated provider (Maestro): the fix is moving off it, on the provider's page.
+// A service rule that is itself a gap is a retired provider (Maestro, Blockfrost): the fix is moving off it, on the provider's page.
 const RETIRED = "service:";
 const NODES = new Map((rawGraph as unknown as Graph).nodes.map((n) => [n.id, n]));
 

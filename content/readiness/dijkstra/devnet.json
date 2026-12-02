@@ -397,7 +397,7 @@
           "note": "Stops at the first PlutusV4 script."
         },
         {
-          "kind": "component",
+          "kind": "tool",
           "id": "blockfrost",
           "version": "v7.0.1",
           "outcome": "fail",
@@ -621,7 +621,7 @@
           "note": "Exits at the first PlutusV4 script. With plutusV4 added by hand, it skips sub-transactions and exits on the first spend of a sub-transaction output."
         },
         {
-          "kind": "component",
+          "kind": "tool",
           "id": "blockfrost",
           "version": "v7.0.1",
           "outcome": "fail",
@@ -643,14 +643,14 @@
       "summary": "blockfrost-platform 1.0.0's version set (V10-V16) is refused by node 11.2.1. Main (d5a48256, unchanged since 2026-11-17) connects with V23, and its /tx/submit pre-check accepts the 5 Conway four-element encodings and rejects all 27 three-element ones with HTTP 400.",
       "results": [
         {
-          "kind": "component",
+          "kind": "tool",
           "id": "blockfrost",
           "version": "blockfrost-platform 1.0.0",
           "outcome": "fail",
           "note": "No node-to-client V23: cannot connect to an 11.2 node."
         },
         {
-          "kind": "component",
+          "kind": "tool",
           "id": "blockfrost",
           "version": "blockfrost-platform main d5a48256",
           "outcome": "fail",

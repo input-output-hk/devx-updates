@@ -15,7 +15,8 @@ Earlier assessments are preserved byte for byte, with SHA256 checksums: the inte
 `content/readiness/dijkstra-history/2026-10-26-integration/`, the first tagged-node assessment (2026-11-01) in
 `content/readiness/dijkstra-history/2026-11-01-node-11.2.0/`, the last 11.2.0 assessment (2026-11-09 to 2026-11-11) in
 `content/readiness/dijkstra-history/2026-11-11-node-11.2.0/`, and the first 11.2.1 assessment (2026-11-23 to 2026-11-27) in
-`content/readiness/dijkstra-history/2026-11-27-node-11.2.1/`.
+`content/readiness/dijkstra-history/2026-11-27-node-11.2.1/`, and the 2026-12-01 refresh, the last with Blockfrost as a
+boundary component, in `content/readiness/dijkstra-history/2026-12-01-node-11.2.1/`.
 
 The node repository also has signed tags 11.2.2 (2026-11-17, ouroboros-consensus 5.4.0.1) and 11.2.3 (2026-11-19,
 cardano-protocol 0.2.0.2, and cardano-testnet defaulting to Dijkstra). Their GitHub releases are still drafts, so they
@@ -170,16 +171,21 @@ records URL, state and date.
 
 | Worst status | Components |
 | --- | --- |
-| gap | 42: cardano-serialization-lib-csl, cardano-multiplatform-lib-cml, pallas, gouroboros, bloxbean-cardano-client-library, pycardano, cometa-js, buildooor, ouroboros-miniprotocols-ts, cardano-data-lite, evolution-sdk, cardanosharp, typhonjs, whisky, elm-cardano, cquisitor-lib, ledgerjs-hw-app-cardano, cardano-hw-interop-lib, cardano-wallet, oura, dolos, carp, scrolls, cf-ledger-sync, cardano-graphql, koios, blockfrost, cardano-rosetta-java, mithril, hydra, aiken, opshin, helios, scalus, uplc-turbo, julc, meshjs-mesh-sdk, lucid-evolution, blaze, atlas, cardano-transaction-lib-ctl, kuber |
+| gap | 41: cardano-serialization-lib-csl, cardano-multiplatform-lib-cml, pallas, gouroboros, bloxbean-cardano-client-library, pycardano, cometa-js, buildooor, ouroboros-miniprotocols-ts, cardano-data-lite, evolution-sdk, cardanosharp, typhonjs, whisky, elm-cardano, cquisitor-lib, ledgerjs-hw-app-cardano, cardano-hw-interop-lib, cardano-wallet, oura, dolos, carp, scrolls, cf-ledger-sync, cardano-graphql, koios, cardano-rosetta-java, mithril, hydra, aiken, opshin, helios, scalus, uplc-turbo, julc, meshjs-mesh-sdk, lucid-evolution, blaze, atlas, cardano-transaction-lib-ctl, kuber |
 | no-evidence | 3: ouroboros-network-js, plu-ts, cncli |
 | in-progress | 11: cardano-js-sdk, yaci, apollo, amaru, dingo, ogmios, kupo, yaci-store, adder, utxorpc, yaci-devkit |
 | released | 5: cardano-c, cardano-db-sync, plutus-plutus-core, plutarch, plutigo |
 
 
-Blockfrost is the catalog's single Blockfrost entry; its source is the
-run-your-own backend, which the hosted API runs, so hosted consumers inherit
-its verdict. Maestro is deprecated and is not a boundary component: the
-classification treats any shipped call to it as a gap (see below).
+Maestro (deprecated, 2026-10-22) and Blockfrost (winding down, 2026-12-02) are
+not boundary components: neither will be fixed for Dijkstra, so the
+classification treats any shipped call to either as a gap until the tool moves
+provider (see below). Blockfrost announced on 2026-12-01 that it is shutting
+down (Preview 2026-12-15, Preprod 2026-12-30, Mainnet 2027-01-31). Dolos's
+minibf and Demeter serve a Blockfrost-compatible API, so most consumers only
+change the endpoint their Blockfrost client calls. Blockfrost's own backend
+(the `blockfrost` catalog entry, blockfrost-backend-ryo) is dismissed; its
+devnet results stay as evidence, now recorded against the tool.
 
 The 35 components that had no evidence were re-observed at their heads on
 2026-10-20 and judged by what their code enumerates: transaction-body keys
@@ -563,33 +569,33 @@ with an unconfirmed shipped link to anything unlocked.
 
 Most SDKs wait on several services or libraries at once, so single fixes
 understate the effect. A fixed component that itself waits on another one
-(Blockfrost and Koios read db-sync; Kupo can follow the chain through Ogmios)
+(Koios reads db-sync; Kupo can follow the chain through Ogmios)
 only becomes usable once that one is fixed too. `fixOrder` adds, at each step,
 the fix that unlocks the most tools on top of the earlier steps. A fix that
 cannot take effect yet is scored with the fixes it waits on, per component,
-and listed after them. Maestro's step is a migration, not a fix: its consumers
-move to another provider. Until 2026-10-26 the order treated a fix as usable
+and listed after them. The Maestro and Blockfrost steps are migrations, not
+fixes: their consumers move to another provider. Until 2026-10-26 the order treated a fix as usable
 on its own and put Blockfrost first, which it cannot be without db-sync.
 
 | Step | Fix | Tools unlocked (running total) |
 | --- | --- | --- |
-| 1 | blockfrost | 20 |
-| 2 | koios | 32 |
-| 3 | Move off Maestro | 38 |
-| 4 | pallas | 43 |
-| 5 | cardano-serialization-lib-csl | 47 |
-| 6 | gouroboros | 51 |
-| 7 | ledgerjs-hw-app-cardano | 55 |
-| 8 | aiken | 58 |
-| 9 | bloxbean-cardano-client-library | 60 |
-| 10 | cardano-wallet | 62 |
-| 11 | cquisitor-lib | 63 |
-| 12 | whisky | 64 |
-| 13 | buildooor | 65 |
-| 14 | cardano-hw-interop-lib | 66 |
-| 15 | cardano-multiplatform-lib-cml | 68 |
-| 16 | scalus | 69 |
-| 17 | julc | 70 |
+| 1 | Move off Blockfrost | 23 |
+| 2 | koios | 35 |
+| 3 | Move off Maestro | 41 |
+| 4 | pallas | 46 |
+| 5 | cardano-serialization-lib-csl | 50 |
+| 6 | gouroboros | 54 |
+| 7 | ledgerjs-hw-app-cardano | 58 |
+| 8 | aiken | 61 |
+| 9 | bloxbean-cardano-client-library | 63 |
+| 10 | cardano-wallet | 65 |
+| 11 | cquisitor-lib | 66 |
+| 12 | whisky | 67 |
+| 13 | buildooor | 68 |
+| 14 | cardano-hw-interop-lib | 69 |
+| 15 | cardano-multiplatform-lib-cml | 71 |
+| 16 | scalus | 72 |
+| 17 | julc | 73 |
 
 On 2026-11-23 Blockfrost's step grew, because its 49 consumers that read transaction data or submit through it now count
 (the gap was recorded on 2026-11-11 but its consumers were first read in this refresh). Yaci left the order: its
@@ -601,6 +607,11 @@ progress as @laceio/cardano, see above): Lace and cardano-js-sdk itself now wait
 up a step, and the remaining 18 steps unlock 74 tools. On 2026-12-01 db-sync left the order (released in dijkstra-0-0):
 the 4 tools it unlocked on its own no longer count as blocked, Blockfrost and Koios become the first steps, and the
 remaining 17 steps unlock 70 tools. The critical path on `/map/dijkstra` keeps its frozen boxes; only their colors change.
+On 2026-12-02 Blockfrost became a migration like Maestro: any shipped call to it is now a gap on era identity,
+transactions and protocol parameters, so its consumers were re-decided per tool rather than per endpoint (56 confirmed,
+7 not reached because they serve a Blockfrost-compatible API or only mention it, 1 undetermined). Tools that only read
+UTxOs or submitted through it, and so were clear before, now have to move too. Moving off Blockfrost is the first step,
+and the 17 steps unlock 73 tools; its critical-path box has a dashed border like Maestro's.
 
 Tools that are boundary components with a gap of their own (Mesh, Lucid
 Evolution, Evolution SDK, Blaze, yaci-store, Adder, Hydra and others) are never

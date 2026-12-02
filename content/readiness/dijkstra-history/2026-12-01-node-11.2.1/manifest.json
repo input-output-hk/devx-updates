@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-01-node-11.2.1",
+  "repositoryRevision": "f3b5ba2493d69c839578029b46c169c6297bf465",
+  "nodeRevision": "90bc1cd9380a78a63091ff673f8c5693152c8f60",
+  "files": {
+    "README.md": "ae226436dc4578e7c477d32104aea6b96e7e2cff6d84e1a604544b2f09bb1652",
+    "boundary.json": "6231a2524b2bf8d028e233355f798b4112dcea9598e7ccbb5f3dc2d6b046f81d",
+    "changes.json": "a82259d951382cfa441d28a978bccd8646c8846f0bbbc8c0d3bea582c1f5b5b9",
+    "classification.json": "1f64a89928c80c4c1f4770da7fd53b9329e31dedf233ebaa0cc7acee78e88fc5",
+    "critical-path.json": "e0d810761f8ad6955b55ce9670dfa57967818b2fd656624dad169a504cd1e0b9",
+    "devnet.json": "0e5734715bf870ef11b6b2638ded35e3c837ea613acd248e885b4bb91a9d72af",
+    "leads.json": "3c1bf2f738ed81d11753f0e2b882e5dc61763f3c36bbeddc76601c4ee626fd9c",
+    "tracking-state.json": "d90994d9eb74674e9c5781117298da41c77508f4ffabe5e0e67e6ce59e38ec1b",
+    "tracking.yaml": "4f41f53709cc432cbd59814064dbf1ff06f9408a766fb12798fedd1563477826",
+    "transitive.json": "1635679694ac046ba7992b7493dab2d689f6f844bc56e6f051515af649052807",
+    "unlocks.json": "0a60219d5205c4bad2dfb32de9a6b9ddd53014a9519d95a283994f538e45c321",
+    "upgrades.json": "f598a3e661143d2e6cb6ad518c9120efd5455de9b65896d29d3326d509a48fd4"
+  }
+}
