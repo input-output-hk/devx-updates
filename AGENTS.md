@@ -50,8 +50,11 @@ behavior or content model:
 - **Critical path** means every box on the `/map/dijkstra` graph, including the
   standalone fixes, not just the bold longest chain. Every tracking issue
   carries the `critical-path` label.
-- **Status values:** Not reached out → Reached out → Work in progress → Ready
-  for hard fork, plus Dismissed for components that turn out not to be needed.
+- **Status values:** Not reached out → Reached out → Work in progress → Fixed
+  but unreleased → Ready for hard fork, plus Dismissed for components that turn
+  out not to be needed. "Fixed but unreleased" means the work covers the
+  component's Dijkstra gaps but is only in a prerelease, a branch or a fork (the
+  site's `unreleased` or `ready` entries in `tracking.yaml`).
   Changing the Status options through the API clears every item's status, so
   save the statuses first and restore them afterwards.
 - **Access to the project and the tracking repo:** the default `gh` login can't
