@@ -149,12 +149,15 @@
   slug: contracts-library
   title: Contracts Library
   quarter: Q3-2026
-  status: in-progress
-  statusUpdatedAt: 2026-07-16
+  status: done
+  statusUpdatedAt: 2026-12-01
   updates:
     - date: "2026-06-17"
       description: "First complete contract shipped: Linear Vesting (on-chain, off-chain, and specs)."
       week: "2026-W25"
+    - date: "2026-12-01"
+      description: Contracts Library delivered — the v0.1.0 beta release published six contracts with Aiken validators, a MeshJS SDK and specifications, and the documentation site went live, completing milestone DX.07.
+      week: "2026-W49"
   summary: >-
     An OpenZeppelin-style library of battle-tested, ready-to-use Cardano smart
     contracts as building blocks, references, or ready-to-go implementations.
@@ -184,7 +187,8 @@
     - id: DX.07
       title: Beta release
       dueDate: "2026-11-30"
-      status: not-started
+      deliveredDate: "2026-12-01"
+      status: done
       description: >-
         First contracts completed with at least 1 on-chain and 2 off-chain
         implementations each and documentation.
@@ -258,7 +262,7 @@
   milestones:
     - id: DX.06
       title: Hackathon & Community Bounties & Developer Outreach
-      dueDate: "2026-11-30"
+      dueDate: "2026-12-30" # moved one month later (was 2026-11-30)
       status: not-started
       description: >-
         Run developer hackathon; publish bounty programme for community repo
@@ -292,7 +296,7 @@
   milestones:
     - id: DX.08
       title: KPI & Proposal Outcome Achievement
-      dueDate: "2027-01-15"
+      dueDate: "2027-02-15" # moved one month later (was 2027-01-15)
       status: not-started
       description: "Demonstrate measurable MAU uplift; final close-out report."
       evidence: "Developer NPS survey; MAU tracking data; final report"
