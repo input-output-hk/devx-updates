@@ -4,13 +4,13 @@ import type { Deliverable, DeliverableUpdate } from "@/lib/types";
 import { formatShort } from "@/lib/format";
 import { StatusBadge } from "./status-badge";
 
-// The program window the whole timeline is scaled to: Jun 1 2026 → Jan 31 2027.
+// The program window the whole timeline is scaled to: Jun 1 2026 → Feb 28 2027.
 // Starts in June to cover the pre-funding backfill weeks (the last milestone,
-// DX.08, is due 15 Jan 2027).
+// DX.08, is due 15 Feb 2027).
 const WIN_START = Date.UTC(2026, 5, 1);
-const WIN_END = Date.UTC(2027, 0, 31);
+const WIN_END = Date.UTC(2027, 1, 28);
 const SPAN = WIN_END - WIN_START;
-const MONTHS = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan"];
+const MONTHS = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb"];
 
 // Leave a small gutter at each end so markers/labels never sit on the track edge.
 const EDGE = 3;
@@ -48,7 +48,7 @@ function monthMarks() {
   });
 }
 // Date.UTC normalizes month overflow (e.g. month 12 → Jan of next year), so the
-// Jul→Jan window maps correctly without special-casing the year boundary.
+// Jun→Feb window maps correctly without special-casing the year boundary.
 
 /** Keep marker labels inside the track edges. */
 function labelStyle(p: number): React.CSSProperties {
@@ -214,7 +214,7 @@ function Track({ d, ticks, today }: { d: Deliverable; ticks: number[]; today: nu
 }
 
 /**
- * Each deliverable rendered as a track on a shared Jun 2026→Jan 2027 timeline: thin
+ * Each deliverable rendered as a track on a shared Jun 2026→Feb 2027 timeline: thin
  * ticks mark weeks; the amber line is the committed deadline; the green line is
  * when it actually shipped (we aim to ship before the deadline); blue dots are
  * intermediate improvements that link to their weekly update.

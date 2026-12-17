@@ -18,12 +18,34 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  # The gatherer searches issues. Without this scope the token sees none, and
+  # the search returns no results instead of an error, so the scheduled runs
+  # reported 0 issues opened or closed.
+  issues: read
 
 jobs:
   gather:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the carry-forward step needs the merge base
+
+      # create-pull-request rebuilds `weekly-update` from main on every run, so
+      # a week whose PR wasn't merged before the next Monday would be dropped
+      # (this lost 2026-W49). Bring back every weekly file the open branch
+      # changed since it left main, including any Highlights written there,
+      # before gathering the new week.
+      - name: Carry forward unmerged weekly updates
+        run: |
+          if git fetch origin weekly-update 2>/dev/null; then
+            base=$(git merge-base origin/main FETCH_HEAD)
+            files=$(git diff --name-only --diff-filter=AM "$base" FETCH_HEAD -- 'content/weekly/*.md')
+            if [ -n "$files" ]; then
+              echo "Carrying forward: $files"
+              git checkout FETCH_HEAD -- $files
+            fi
+          fi
 
       - uses: actions/setup-node@v4
         with:
