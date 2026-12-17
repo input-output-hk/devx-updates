@@ -180,6 +180,14 @@ async function gh<T>(path: string): Promise<T> {
       let waitMs = 0;
       if (retryAfter) waitMs = Number(retryAfter) * 1000;
       else if (remaining === "0" && reset) waitMs = Number(reset) * 1000 - Date.now();
+      // A secondary rate limit (common with the Search API's per-author fan-out
+      // for teamOnly repos) answers 403 without retry-after and with quota left,
+      // so neither header gives a wait. GitHub asks clients to wait at least a
+      // minute before retrying.
+      if (waitMs <= 0 && remaining !== "0") {
+        const body = await res.clone().text();
+        if (/secondary rate limit/i.test(body)) waitMs = 60_000;
+      }
       if (waitMs > 0 && waitMs <= 120_000) {
         console.error(`  ⏳ rate limited; waiting ${Math.ceil(waitMs / 1000)}s before retrying…`);
         await sleep(waitMs + 1000); // small buffer past the reset instant
@@ -261,8 +269,12 @@ async function gatherRepo(
   const range = `${ymd(start)}..${ymd(end)}`;
   const items: ActivityItem[] = [];
 
-  const push = (type: ActivityItem["type"], raw: { title: string; html_url: string; login: string }) => {
-    if (isBot(raw.login)) return;
+  const push = (
+    type: ActivityItem["type"],
+    raw: { title: string; html_url: string; login: string },
+    { allowBots = false } = {},
+  ) => {
+    if (!allowBots && isBot(raw.login)) return;
     items.push({ type, title: raw.title, url: raw.html_url, repo: slug, author: raw.login });
   };
 
@@ -307,9 +319,13 @@ async function gatherRepo(
     if (r.draft || !r.published_at) continue;
     const when = new Date(r.published_at);
     if (when < start || when > endOfDay(end)) continue;
+    // Release workflows publish as github-actions[bot], so a bot author is the
+    // normal case and must not drop the release. In a teamOnly repo a bot
+    // release can't be attributed to the team, so the roster check still
+    // applies there.
     const login = r.author?.login ?? "";
     if (repo.teamOnly && !roster.includes(login)) continue;
-    push("release", { title: r.name || r.tag_name, html_url: r.html_url, login });
+    push("release", { title: r.name || r.tag_name, html_url: r.html_url, login }, { allowBots: true });
   }
 
   // Commits (REST) — summarized as a per-repo count (ADR-7), bots/merges excluded.
