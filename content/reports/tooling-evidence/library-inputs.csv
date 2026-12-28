@@ -1,0 +1,306 @@
+id,name,category,status,community_usage_percent,stars,degree
+blockfrost,Blockfrost,api,active,72,85,13
+koios,Koios,api,active,23,22,11
+maestro,Maestro,api,deprecated,21,0,3
+taptools-api,TapTools API,api,maintenance,19,0,1
+nmkr-studio-api,NMKR Studio API,api,active,7,0,0
+anvil,Anvil,api,active,,0,1
+cardano-on-bigquery,Cardano on BigQuery,api,active,,0,0
+dandelion-apis,Dandelion APIs,api,abandoned,,13,4
+dexhunter,DexHunter,api,active,,0,1
+getblock,GetBlock,api,active,,0,0
+nftcdn,NFTCDN,api,active,,0,0
+nownodes,NOWNodes,api,active,,0,1
+sundaeswap-api,SundaeSwap API,api,unknown,,,1
+tangocrypto,TangoCrypto,api,active,,0,0
+app-5am.earth,5am.earth,dapp,unknown,,,0
+app-cswap,CSWAP,dapp,unknown,,,1
+app-dano-finance,Dano Finance,dapp,unknown,,,2
+app-fms-by-trivolve,FMS by Trivolve,dapp,unknown,,,0
+app-hosky,Hosky,dapp,unknown,,,1
+app-indianchain-by-trivolve,Indianchain by Trivolve,dapp,unknown,,,0
+app-indigo-protocol,Indigo Protocol,dapp,unknown,,,0
+app-liqwid-finance,Liqwid Finance,dapp,unknown,,,1
+app-minswap,Minswap,dapp,unknown,,,7
+app-muesliswap,MuesliSwap,dapp,unknown,,,8
+app-shadowbook,Shadowbook,dapp,unknown,,,0
+app-spectrum-finance,Spectrum Finance,dapp,unknown,,,3
+app-splash,Splash Protocol,dapp,unknown,,,6
+app-sundaeswap,SundaeSwap,dapp,unknown,,,4
+app-uverify,UVerify,dapp,unknown,,,4
+app-vyfinance,VyFinance,dapp,unknown,,,0
+app-wayup,Wayup,dapp,unknown,,,1
+app-wingriders,WingRiders,dapp,unknown,,,6
+demeter,Demeter,dev,active,34,0,5
+yaci-devkit,Yaci DevKit,dev,active,23,69,3
+aiken-fuzz,Aiken Fuzz,dev,active,,12,4
+blockfrost-cardano-cli,Blockfrost cardano-cli,dev,abandoned,,24,1
+cardano-academy,Cardano Academy,dev,active,,0,0
+cardano-caniuse,Cardano CanIUse,dev,abandoned,,15,0
+cardano-cli-guru,Cardano CLI Guru,dev,abandoned,,1,1
+cardano-ctf,Cardano CTF,dev,active,,34,1
+cardano-dev-wallet,Cardano Dev Wallet,dev,maintenance,,13,1
+cardano-launcher,cardano-launcher,dev,active,,34,2
+cardano-mcp,Cardano MCP,dev,active,,0,1
+cardano-testnet,cardano-testnet,dev,active,,0,1
+cardanovsc,CardanoVSC,dev,maintenance,,1,1
+cbor-app,cbor.app,dev,active,,0,0
+clb,CLB Emulator,dev,active,,10,1
+cquisitor,CQuisitor,dev,active,,38,4
+create-evolution-app,create-evolution-app,dev,maintenance,,5,1
+datum-explorer,Datum Explorer,dev,active,,1,0
+de-uplc,de-uplc,dev,active,,6,1
+de-uplc-web,de-uplc-web,dev,active,,2,2
+devx,devx,dev,active,,51,0
+frankenwallet,Frankenwallet,dev,active,,0,0
+hypothesis,Hypothesis,dev,unknown,,,1
+intelliada,IntelliADA,dev,active,,0,1
+jambhala,Jambhala,dev,maintenance,,26,1
+koios-cli,Koios CLI,dev,abandoned,,6,1
+kuberide,KuberIDE,dev,active,,0,1
+lace-anatomy,Lace Anatomy,dev,maintenance,,23,0
+marlowe-playground,Marlowe Playground,dev,active,,0,1
+mesh-mimir,Mesh Mimir,dev,active,,2,1
+metadraft,MetaDraft,dev,maintenance,,4,0
+mockfrost,Mockfrost,dev,active,,21,0
+naumachia,Naumachia,dev,abandoned,,55,0
+pix,Pix,dev,abandoned,,37,0
+plutarch-context-builder,plutarch-context-builder,dev,unknown,,,0
+plutarch-quickcheck,plutarch-quickcheck,dev,unknown,,,0
+plutarch-unit,plutarch-unit,dev,unknown,,,0
+plutip,Plutip,dev,maintenance,,55,3
+plutus-cborhex-automation,plutus-cborhex-automation,dev,abandoned,,16,0
+plutus-pioneer-program,Plutus Pioneer Program,dev,active,,1369,1
+plutus-playground,Plutus Playground,dev,active,,0,1
+pytest,pytest,dev,unknown,,,1
+quickcheck-contractmodel,quickcheck-contractmodel,dev,active,,7,0
+quickcheck-dynamic,quickcheck-dynamic,dev,active,,35,0
+sorbet,Sorbet,dev,active,,16,0
+testnet-faucet,Testnet Faucet,dev,active,,0,0
+toolkit-for-cardano,Toolkit for Cardano,dev,abandoned,,134,2
+uplc-wasm,UPLC WASM,dev,unknown,,0,2
+vodka,Vodka,dev,active,,30,1
+vscode-aiken,Aiken for VS Code,dev,active,,20,1
+1694-io,1694.io,gov,active,,0,0
+cardano-governance-voting-tool,Cardano Governance Voting Tool,gov,active,,14,1
+catalyst-core,catalyst-core,gov,active,,0,2
+catalyst-toolbox,catalyst-toolbox,gov,active,,0,1
+catalyst-voices,Catalyst Voices,gov,active,,40,1
+govtool,GovTool,gov,active,,20,1
+zhuli,ZhuLi,gov,maintenance,,7,1
+cardano-db-sync,cardano-db-sync,idx,active,30,317,9
+kupo,Kupo,idx,active,25,138,6
+yaci-store,Yaci Store,idx,active,18,49,6
+dolos,Dolos,idx,active,14,133,1
+oura,Oura,idx,active,7,289,3
+cardano-graphql,cardano-graphql,idx,active,6,263,2
+scrolls,Scrolls,idx,maintenance,4,105,1
+adder,Adder,idx,active,3,38,1
+iris,Iris,idx,active,2,0,0
+argus-cardano-sync,Argus (Cardano.Sync),idx,active,,8,1
+carp,Carp,idx,maintenance,,107,2
+cf-ledger-sync,cf-ledger-sync,idx,maintenance,,27,1
+marconi,Marconi,idx,active,,14,1
+minswap-self-hosted-syncer,Minswap self-hosted syncer,idx,unknown,,,1
+mumak,Mumak,idx,maintenance,,19,1
+ogmiosdotnet-blockchainevents,OgmiosDotnet.BlockchainEvents,idx,active,,5,2
+pg-cardano,pg_cardano,idx,active,,12,0
+yano,Yano,idx,active,,3,1
+cexplorer,Cexplorer,infra,active,35,0,0
+cardanoscan-api,Cardanoscan API,infra,active,30,0,0
+cardano-token-registry,Cardano Token Registry,infra,active,13,304,0
+ada-handle,ADA Handle,infra,active,14,0,0
+offchain-metadata-tools,offchain-metadata-tools,infra,active,4,50,0
+cardano-rosetta-java,cardano-rosetta-java,infra,active,1,27,2
+adapools-xyz,adapools.xyz,infra,experimental,,0,1
+adastat-api,AdaStat,infra,active,,11,0
+cardano-name-service-cns,Cardano Name Service (CNS),infra,active,,0,0
+cardano-rosetta-legacy,cardano-rosetta (legacy),infra,archived,,97,2
+cardanopress,Cardanopress,infra,active,,0,0
+gimbalabs,Gimbalabs,infra,active,,0,2
+hyperledger-identus,Hyperledger Identus,infra,active,,94,1
+keria,KERIA,infra,active,,0,1
+masumi,Masumi,infra,active,,14,9
+masumi-registry-service,Masumi Registry Service,infra,active,,6,2
+odatano,ODATANO,infra,active,,11,1
+pool-pm,pool.pm,infra,active,,0,0
+sokosumi,Sokosumi,infra,active,,11,2
+veridian-wallet,Veridian Wallet,infra,active,,143,1
+x402-cardano,x402 Cardano,infra,active,,2,1
+hydra,Hydra,l2,active,18,337,4
+mithril,Mithril,l2,active,18,152,3
+balius,Balius,l2,maintenance,,35,1
+cardano-ibc-incubator,Cardano IBC Incubator,l2,active,,30,1
+hydra-pay,Hydra Pay,l2,abandoned,,39,1
+leios-peras,Leios / Peras,l2,research,,0,1
+metis,Metis,l2,active,,20,1
+midgard,Midgard,l2,active,,24,3
+midnight,Midnight,l2,active,,0,1
+milkomeda-c1,Milkomeda C1,l2,active,,0,1
+partner-chains,Partner Chains,l2,active,,0,1
+cardano-cli,cardano-cli,node,active,73,72,6
+ogmios,Ogmios,node,active,35,326,13
+cardano-wallet,cardano-wallet,node,maintenance,19,822,5
+yaci,Yaci,node,active,17,32,5
+gouroboros,gOuroboros,node,active,9,83,6
+dingo,Dingo,node,active,4,45,3
+amaru,Amaru,node,active,,105,2
+boros,Boros,node,active,,19,1
+cardano-node,cardano-node,node,active,,3200,39
+cardano-node-api,Cardano Node API,node,active,,16,2
+cardano-submit-api,cardano-submit-api,node,active,,0,1
+gerolamo,Gerolamo,node,active,,5,1
+kogmios,Kogmios,node,active,,7,1
+ogmiosdotnet,OgmiosDotnet,node,active,,0,2
+ouroboros-miniprotocols-ts,ouroboros-miniprotocols-ts,node,active,,15,2
+ouroboros-network-js,ouroboros-network-js,node,active,,19,1
+utxorpc,UTxORPC,node,active,,34,4
+xogmios,Xogmios,node,active,,0,1
+cardano-signer,cardano-signer,ops,active,16,55,0
+cncli,cncli,ops,active,7,57,1
+cardano-up,cardano-up,ops,active,7,25,1
+nview,nview,ops,active,6,40,1
+txtop,txtop,ops,active,3,25,1
+cardano-node-audit,Cardano Node Audit,ops,maintenance,,7,1
+cf-java-rewards-calculation,cf-java-rewards-calculation,ops,active,,21,0
+guild-operators-suite,Guild Operators Suite,ops,active,,365,1
+stakepool-operator-scripts,StakePool Operator Scripts,ops,active,,281,1
+charli3,Charli3,oracle,abandoned,5,0,0
+orcfax,Orcfax,oracle,active,5,0,0
+cardano-open-oracle-protocol,Cardano Open Oracle Protocol (COOP),oracle,abandoned,,21,1
+pyth-lazer-cardano,Pyth Lazer (Cardano),oracle,active,,0,1
+aiken,Aiken,sc,active,76,584,27
+opshin,OpShin,sc,active,7,168,4
+scalus,Scalus,sc,active,9,105,3
+plutarch,Plutarch,sc,active,6,134,4
+plu-ts,plu-ts,sc,active,9,0,3
+plinth-plutus-tx,Plinth (Plutus Tx),sc,active,8,0,3
+helios,Helios,sc,active,6,148,1
+marlowe,Marlowe,sc,active,3,99,3
+gastronomy,Gastronomy,sc,active,3,21,2
+aicone,Aicone,sc,active,,10,1
+aiken-design-patterns,Aiken Design Patterns,sc,active,,54,4
+aiken-linked-list,Aiken Linked List,sc,abandoned,,4,1
+aiken-stdlib,Aiken Standard Library,sc,active,,59,4
+cardinal,Cardinal,sc,maintenance,,17,0
+gnark-cardano,gnark-cardano,sc,active,,0,1
+hebi,Hebi,sc,archived,,5,2
+imperator,Imperator,sc,archived,,28,1
+julc,JuLC,sc,active,,7,1
+merkle-patricia-forestry,Merkle Patricia Forestry,sc,active,,43,3
+pebble,Pebble,sc,active,,179,1
+pluthon,Pluthon,sc,active,,8,1
+plutigo,Plutigo,sc,active,,38,1
+pluto,Pluto,sc,experimental,,32,1
+plutonomy,Plutonomy,sc,abandoned,,39,1
+plutus-halo2-verifier-gen,plutus-halo2-verifier-gen,sc,active,,12,2
+plutus-plutus-core,Plutus / Plutus Core,sc,active,,1600,29
+plutus-simple-model,plutus-simple-model,sc,archived,,31,1
+purus,Purus,sc,maintenance,,8,1
+shrinker,Shrinker,sc,abandoned,,5,1
+smartcode-verifier,SmartCode Verifier,sc,active,,9,0
+telchar,Telchar,sc,maintenance,,13,1
+uplc-turbo,uplc-turbo,sc,active,,7,1
+zeroj,ZeroJ,sc,active,,2,0
+meshjs-mesh-sdk,MeshJS (Mesh SDK),sdk,active,37,270,9
+lucid-evolution,Lucid Evolution,sdk,active,33,87,7
+lucid,Lucid,sdk,maintenance,27,359,9
+cardano-serialization-lib-csl,cardano-serialization-lib (CSL),sdk,active,17,250,13
+cardano-js-sdk,cardano-js-sdk,sdk,active,28,238,4
+pallas,Pallas,sdk,active,17,203,7
+cardano-multiplatform-lib-cml,cardano-multiplatform-lib (CML),sdk,active,15,105,9
+bech32,bech32,sdk,active,25,49,1
+cardano-addresses,cardano-addresses,sdk,active,19,161,1
+pycardano,PyCardano,sdk,active,13,253,2
+blaze,Blaze,sdk,active,11,66,4
+cardano-transaction-lib-ctl,cardano-transaction-lib (CTL),sdk,active,10,93,4
+bloxbean-cardano-client-library,Bloxbean Cardano Client Library,sdk,active,4,132,8
+tx3,Tx3,sdk,active,12,69,1
+evolution-sdk,Evolution SDK,sdk,active,8,18,3
+apollo,Apollo,sdk,active,7,28,0
+elm-cardano,Elm Cardano,sdk,active,3,27,3
+atlas,Atlas,sdk,active,3,74,2
+cardano-c,Cardano-C,sdk,active,2,25,1
+dexter,Dexter,sdk,active,4,0,0
+buildooor,buildooor,sdk,active,1,9,1
+cometa-js,Cometa.js,sdk,active,1,0,1
+sutra,Sutra,sdk,active,1,0,1
+bip32ed25519,bip32ed25519,sdk,active,,18,1
+blockfrost-go,Blockfrost Go SDK,sdk,active,,25,1
+blockfrost-js,Blockfrost JS SDK,sdk,active,,108,3
+blockfrost-python,Blockfrost Python SDK,sdk,active,,75,1
+bot-plutus-interface,Bot Plutus Interface,sdk,abandoned,,21,0
+cab,CAB (Cardano App Backend),sdk,maintenance,,6,0
+cardano-api-haskell,Cardano API,sdk,unknown,,,1
+cardano-client-bindings,Cardano Client Lib Native Bindings,sdk,active,,3,1
+cardano-crypto-js,cardano-crypto.js,sdk,active,,0,0
+cardano-data-lite,cardano-data-lite,sdk,active,,4,1
+cardano-go,cardano-go,sdk,abandoned,,58,0
+cardano-python-emesik,cardano-python (emesik),sdk,abandoned,,112,0
+cardano-wallet-js,cardano-wallet-js,sdk,abandoned,,0,1
+cardano-wallet-sdk-dart,Cardano Wallet SDK (Dart),sdk,abandoned,,38,0
+cardano-web3-js,cardano-web3-js,sdk,active,,47,1
+cardanocli-js,cardanocli-js,sdk,abandoned,,177,1
+cardanokit,CardanoKit,sdk,active,,17,1
+cardanosharp,CardanoSharp,sdk,maintenance,,0,4
+cardanosharp-koios,CardanoSharp.Koios,sdk,abandoned,,6,2
+cddl-codegen,cddl-codegen,sdk,active,,0,2
+chrysalis,Chrysalis,sdk,active,,9,0
+cquisitor-lib,cquisitor-lib,sdk,active,,2,4
+csl-mobile-bridge,CSL Mobile Bridge,sdk,active,,21,1
+dab,DAB,sdk,abandoned,,36,1
+geniusyield-sdk,GeniusYield SDK (dex-lucid),sdk,active,,1,1
+gin,gin,sdk,active,,7,1
+go-cardano-serialization,go-cardano-serialization,sdk,abandoned,,35,0
+hydra-sdk,hydra-sdk,sdk,active,,0,1
+koios-go-client,Koios Go Client,sdk,abandoned,,11,1
+koios-java-client,Koios Java Client,sdk,maintenance,,19,1
+koios-python,Koios Python,sdk,abandoned,,19,1
+kuber,Kuber,sdk,active,,54,3
+lambda-buffers,LambdaBuffers,sdk,active,,32,0
+libcardano,libcardano,sdk,active,,3,0
+maestro-typescript-sdk,Maestro TypeScript SDK,sdk,unknown,,,1
+marlowe-ts-sdk,Marlowe TS SDK,sdk,maintenance,,23,1
+minswap-sdk,Minswap SDK,sdk,active,,0,1
+muesliswap-cardano-python-utilities,MuesliSwap Cardano Python utilities,sdk,unknown,,,1
+ogmios-client-schema,Ogmios client/schema,sdk,unknown,,,2
+ogmios-python-client,Ogmios Python client,sdk,unknown,,,1
+plutus-chain-index-ledger-libraries,Plutus chain-index/ledger libraries,sdk,unknown,,,1
+rum,rum,sdk,active,,12,1
+sc-tools,sc-tools (Convex),sdk,active,,20,1
+spectrum-dex-sdk,Spectrum DEX SDK (Haskell),sdk,abandoned,,0,0
+splash-cml-fork,CML fork,sdk,unknown,,,1
+sundae-sdk,SundaeSwap SDK,sdk,active,,19,1
+typhonjs,Typhonjs,sdk,active,,64,2
+whisky,whisky,sdk,active,,16,4
+wingriders-dex-serializer,WingRiders dex-serializer,sdk,unknown,,,1
+yaci-bridge,Yaci Bridge,sdk,active,,2,1
+cardano-hw-cli,cardano-hw-cli,wallet,active,14,73,2
+weld,Weld,wallet,active,1,31,3
+bursa,Bursa,wallet,active,1,10,1
+adalite,AdaLite,wallet,active,,231,1
+begin,Begin,wallet,active,,0,1
+cardaminal,Cardaminal,wallet,active,,10,0
+cardano-connect-with-wallet,Cardano Connect with Wallet,wallet,active,,90,9
+cardano-dapp-wallet-connector,cardano-dapp-wallet-connector,wallet,active,,9,2
+cardano-hw-interop-lib,cardano-hw-interop-lib,wallet,active,,5,1
+cardano-peer-connect,Cardano Peer Connect,wallet,active,,18,1
+cardano-wallet-interface,cardano-wallet-interface,wallet,abandoned,,38,0
+cardanosharp-blazor,CardanoSharp Blazor,wallet,maintenance,,14,1
+cscli,cscli,wallet,abandoned,,17,1
+cshell,CShell,wallet,active,,19,0
+daedalus,Daedalus,wallet,active,,1243,2
+epora-wallet,Epora,wallet,experimental,,1,1
+eternl,Eternl,wallet,active,,0,4
+flint,Flint,wallet,archived,,0,1
+gamechanger-gcscript,GameChanger / GCScript,wallet,active,,4,0
+gero-wallet,Gero Wallet,wallet,active,,0,1
+lace,Lace,wallet,active,,50,3
+ledgerjs-hw-app-cardano,ledgerjs-hw-app-cardano,wallet,active,,30,0
+nami,Nami,wallet,archived,,372,4
+nufi,NuFi,wallet,active,,9,1
+typhon,Typhon,wallet,active,,0,2
+use-cardano,use-cardano,wallet,abandoned,,16,1
+utxos,UTxOS,wallet,active,,0,0
+vespr,Vespr,wallet,active,,0,1
+yoroi,Yoroi,wallet,active,,179,2
